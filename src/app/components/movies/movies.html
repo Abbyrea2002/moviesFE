@@ -1,1 +1,139 @@
-<h1> movies directory </h1>
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Movie Directory</h2>
+    <span class="text-muted">{{ totalItems }} movies found</span>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-5">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by keyword..."
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="applySearchAndFilter()"
+      />
+    </div>
+    <div class="col-md-4">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedGenre"
+        (change)="applySearchAndFilter()"
+      >
+        <option value="">All Genres</option>
+        @for (genre of genres; track genre) {
+          <option [value]="genre">{{ genre }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button class="btn btn-primary w-100" (click)="applySearchAndFilter()">
+        Search
+      </button>
+      <button class="btn btn-outline-secondary" (click)="setMode('all')">
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="mb-4 d-flex flex-wrap gap-2">
+    <button
+      class="btn btn-sm"
+      [class.btn-dark]="activeMode === 'all'"
+      [class.btn-outline-dark]="activeMode !== 'all'"
+      (click)="setMode('all')"
+    >
+      All Movies
+    </button>
+    <button
+      class="btn btn-sm"
+      [class.btn-dark]="activeMode === 'popular'"
+      [class.btn-outline-dark]="activeMode !== 'popular'"
+      (click)="setMode('popular')"
+    >
+      Popular
+    </button>
+    <button
+      class="btn btn-sm"
+      [class.btn-dark]="activeMode === 'descending'"
+      [class.btn-outline-dark]="activeMode !== 'descending'"
+      (click)="setMode('descending')"
+    >
+      Newest Movies
+    </button>
+    <button
+      class="btn btn-sm"
+      [class.btn-dark]="activeMode === 'ascending'"
+      [class.btn-outline-dark]="activeMode !== 'ascending'"
+      (click)="setMode('ascending')"
+    >
+      Older Movies
+    </button>
+    <button
+      class="btn btn-sm"
+      [class.btn-dark]="activeMode === 'has-reviews'"
+      [class.btn-outline-dark]="activeMode !== 'has-reviews'"
+      (click)="setMode('has-reviews')"
+    >
+      Has Reviews
+    </button>
+  </div>
+
+  @if (movie_list.length === 0) {
+    <div class="alert alert-info">
+      No movies matched your search or filter criteria.
+    </div>
+  } @else {
+    <div class="movie-rows">
+      @for (movie of movie_list; track movie._id) {
+        <div class="movie-row" [routerLink]="['/movies', movie._id]">
+          <div class="movie-main">
+            <div class="movie-title-line">
+              <h4 class="movie-title">{{ movie.title }}</h4>
+              <span class="movie-year">{{ movie.release_year }} * {{ movie.runtime }} min</span>
+            </div>
+
+            <p class="movie-overview">{{ movie.overview }}</p>
+
+            <div class="movie-genres">
+             
+            </div>
+          </div>
+
+          <div class="movie-stats">
+            <div class="rating-box">
+              <span class="rating-score">{{ movie.vote_average }}</span>
+              <span class="rating-max">/ 10</span>
+            </div>
+            <small class="vote-count">{{ movie.vote_count }} votes</small>
+            <span class="view-link">View details →</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="row align-items-center my-4">
+    <div class="col-4">
+      <button
+        class="btn btn-primary"
+        [disabled]="page <= 1"
+        (click)="previousPage()"
+      >
+        Previous
+      </button>
+    </div>
+    <div class="col-4 text-center">
+      Page {{ page }} of {{ totalPages }}
+    </div>
+    <div class="col-4 text-end">
+      <button
+        class="btn btn-primary"
+        [disabled]="page >= totalPages"
+        (click)="nextPage()"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+</div>
