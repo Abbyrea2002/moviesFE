@@ -1,7 +1,14 @@
 @if (movie_list().length > 0) {
   @for (movie of movie_list(); track movie._id) {
     <main class="movie-detail container">
-      <header class="movie-header">
+      <div class="movie-detail-header">
+         @if (posterUrl()) {
+        <img class="detail-poster" [src]="posterUrl()" [alt]="movie.title" />
+      } @else {
+        <div class="detail-poster-placeholder">No poster</div>
+      }
+
+      <header class="movie-detail-info">
         <p class="page-title">MOVIE DETAILS</p>
         <h1>{{ movie.title }}</h1>
         <p class="movie-meta">
@@ -20,7 +27,7 @@
           </ul>
         }
       </header>
-
+    </div>
       <section class="detail-section overview-section">
         <h2>Overview</h2>
         <p>{{ movie.overview || 'No overview available.' }}</p>
@@ -103,6 +110,32 @@
       }
 
       <app-reviews [movieId]="movie._id" [initialReviews]="movie.reviews || []" />
+
+    @if (similar_movies().length > 0) {
+  <section class="detail-section">
+    <h2>Similar Movies</h2>
+    <ul class="similar-list">
+      @for (sim of similar_movies(); track sim._id) {
+        <li class="similar-item">
+          <a class="similar-link" [routerLink]="['/movies', sim._id]">
+            @if (sim.posterUrl) {
+              <img class="similar-poster" [src]="sim.posterUrl" [alt]="sim.title" />
+            } @else {
+              <div class="similar-poster-placeholder">No poster</div>
+            }
+            <span class="similar-title">{{ sim.title }}</span>
+
+            <div class="similar-caption">
+              @if (sim.statistics?.tmdb_rating != null) {
+                <span class="similar-rating">★ {{ sim.statistics.tmdb_rating | number:'1.1-1' }}</span>
+              }
+            </div>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}
     </main>
   }
 } @else {

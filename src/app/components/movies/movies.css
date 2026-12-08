@@ -8,13 +8,14 @@
 .movie-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 1.5rem;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 0;
   background-color: #ffffff;
   border: 1px solid #d0d7de;
   border-radius: 8px;
   cursor: pointer;
+  overflow: hidden;
 }
 
 .movie-row:hover {
@@ -27,6 +28,7 @@
 .movie-main {
   flex: 1;
   min-width: 0;
+  padding: 1.25rem 0;
 }
 
 .movie-title-line {
@@ -78,3 +80,41 @@
   color: #ffffff;
 }
 
+.movie-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.movie-poster,
+.movie-poster-placeholder {
+  width: 100px;
+  height: auto;
+  border-radius: 7px 0 0 7px;
+  flex-shrink: 0;
+}
+
+.movie-poster {
+  object-fit: cover;
+}
+
+.movie-poster-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #656d76;
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  padding: 0.5rem;
+}
+
+.movie-stats {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+}

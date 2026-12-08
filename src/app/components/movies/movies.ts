@@ -3,10 +3,11 @@ import { MovieService } from '../../services/movie-service';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { formatRuntime } from '../../utils/format-runtime';
+import { PosterService } from '../../services/poster-service';
 
 @Component({
   imports: [FormsModule, RouterModule],
-  providers: [MovieService],
+  providers: [MovieService, PosterService],
   selector: 'app-movies',
   styleUrl: './movies.css',
   templateUrl: './movies.html',
@@ -28,6 +29,7 @@ export class Movies {
 
   constructor(
     protected movieService: MovieService,
+    private posterService: PosterService,
     private changeDetector: ChangeDetectorRef,
   ) {}
 
@@ -66,18 +68,26 @@ export class Movies {
         request = this.movieService.getMovies(this.page);
         break;
     }
-    request.subscribe((response: any) => {
-      if (Array.isArray(response)) {
-        this.movie_list = response;
-      } else {
-        this.movie_list = response.results;
-        this.totalItems = response.total_items;
-        this.totalPages =
-          response.total_pages || 1;
-      }
+
+request.subscribe((response: any) => {
+  if (Array.isArray(response)) {
+    this.movie_list = response;
+  } else {
+    this.movie_list = response.results || [];
+    this.totalItems = response.total_items;
+    this.totalPages = response.total_pages || 1;
+  }
+
+  this.movie_list.forEach((movie) => {
+    this.posterService.getPosterUrl(movie.title, movie.release_year).subscribe((url) => {
+      movie.posterUrl = url;
       this.changeDetector.markForCheck();
     });
-  }
+  });
+
+  this.changeDetector.markForCheck();
+});
+}
 
   applySearchAndFilter(): void {
     if (!this.searchQuery.trim() && !this.selectedGenre.trim()) {

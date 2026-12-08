@@ -87,6 +87,11 @@
     <div class="movie-rows">
       @for (movie of movie_list; track movie._id) {
         <div class="movie-row" [routerLink]="['/movies', movie._id]">
+           @if (movie.posterUrl) {
+             <img class="movie-poster" [src]="movie.posterUrl" [alt]="movie.title" />
+            } @else {
+              <div class="movie-poster-placeholder">No poster available</div>
+            }
           <div class="movie-main">
             <div class="movie-title-line">
               <h4 class="movie-title">{{ movie.title }}</h4>
