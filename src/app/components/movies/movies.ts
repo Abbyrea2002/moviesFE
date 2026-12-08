@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component } from '@angular/core';
 import { MovieService } from '../../services/movie-service';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { formatRuntime } from '../../utils/format-runtime';
 
 @Component({
   imports: [FormsModule, RouterModule],
@@ -11,6 +12,7 @@ import { RouterModule } from '@angular/router';
   templateUrl: './movies.html',
 })
 export class Movies {
+  readonly formatRuntime = formatRuntime;
   
   movie_list: any[] = [];
   page: number = 1;

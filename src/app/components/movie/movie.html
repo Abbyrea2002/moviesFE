@@ -1,1 +1,112 @@
-<p>movie works!</p>
+@if (movie_list().length > 0) {
+  @for (movie of movie_list(); track movie._id) {
+    <main class="movie-detail container">
+      <header class="movie-header">
+        <p class="page-title">MOVIE DETAILS</p>
+        <h1>{{ movie.title }}</h1>
+        <p class="movie-meta">
+          {{ movie.release_year }} <span aria-hidden="true">·</span>
+          {{ formatRuntime(movie.runtime) }}
+          @if (movie.statistics?.tmdb_rating != null) {
+            <span aria-hidden="true">·</span>
+            <strong class="movie-rating">★ {{ movie.statistics.tmdb_rating | number:'1.1-1' }} / 10</strong>
+          }
+        </p>
+        @if (movie.genres?.length) {
+          <ul class="genre-list" aria-label="Genres">
+            @for (genre of movie.genres; track genre) {
+              <li>{{ genre }}</li>
+            }
+          </ul>
+        }
+      </header>
+
+      <section class="detail-section overview-section">
+        <h2>Overview</h2>
+        <p>{{ movie.overview || 'No overview available.' }}</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>At a glance</h2>
+        <dl class="facts-grid">
+          <div>
+            <dt>Release year</dt>
+            <dd>{{ movie.release_year || 'Not listed' }}</dd>
+          </div>
+          <div>
+            <dt>Runtime</dt>
+            <dd>{{ formatRuntime(movie.runtime) }}</dd>
+          </div>
+          <div>
+            <dt>TMDB rating</dt>
+            <dd>
+              @if (movie.statistics?.tmdb_rating != null) {
+                {{ movie.statistics.tmdb_rating }} / 10
+                @if (movie.statistics?.vote_count != null) {
+                  <span class="fact-note">({{ movie.statistics.vote_count }} votes)</span>
+                }
+              } @else {
+                Not rated
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Popularity</dt>
+            <dd>{{ movie.statistics?.popularity != null ? (movie.statistics.popularity | number:'1.1-1') : 'Not listed' }}</dd>
+          </div>
+          <div>
+            <dt>Budget</dt>
+            <dd>{{ movie.statistics?.budget != null ? (movie.statistics.budget | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
+          </div>
+          <div>
+            <dt>Box office</dt>
+            <dd>{{ movie.statistics?.revenue != null ? (movie.statistics.revenue | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      @if (movie.directors?.length || movie.cast?.length) {
+        <section class="detail-section">
+          <h2>Director & Cast</h2>
+          @if (movie.directors?.length) {
+            <p class="people-line"><strong>Directed by</strong>
+              @for (director of movie.directors; track $index) {
+                {{ director.name }}@if (!$last) {, }
+              }
+            </p>
+          }
+          @if (movie.cast?.length) {
+            <h3>Cast</h3>
+            <ul class="cast-list">
+              @for (actor of movie.cast; track $index) {
+                <li>
+                  <strong>{{ actor.name }}</strong>
+                  @if (actor.character) {
+                    <span> as {{ actor.character }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+
+      @if (movie.production_companies?.length) {
+        <section class="detail-section">
+          <h2>Production</h2>
+          <ul class="plain-list">
+            @for (company of movie.production_companies; track $index) {
+              <li>{{ company.name }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      <app-reviews [movieId]="movie._id" [initialReviews]="movie.reviews || []" />
+    </main>
+  }
+} @else {
+  <main class="movie-detail container">
+    <p class="loading-message">Loading movie details...</p>
+  </main>
+}

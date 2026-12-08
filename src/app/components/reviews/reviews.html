@@ -1,0 +1,61 @@
+<section class="detail-section reviews-section">
+  <h2>Audience reviews <span class="section-count">{{ review_list().length }}</span></h2>
+
+  <form class="review-form" [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+    <div class="review-form-row">
+
+      <fieldset class="star-input">
+        <legend>Rating</legend>
+        <div>
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <label [attr.aria-label]="star + ' out of 5 stars'">
+              <input type="radio" formControlName="stars" [value]="star" />
+              <span [class.selected]="star <= (reviewForm.controls['stars'].value || 0)">★</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+    </div>
+
+    <label>
+      Review
+      <textarea
+        formControlName="comment"
+        rows="4"
+        maxlength="1000"
+      ></textarea>
+    </label>
+
+    @if (isInvalid('comment')) {
+      <p class="review-error" role="alert">Review comment is required.</p>
+    }
+    @if (isInvalid('stars')) {
+      <p class="review-error" role="alert">Please select a star rating.</p>
+    }
+    @if (errorMessage()) {
+      <div class="alert alert-danger mt-3">{{ errorMessage() }}</div>
+    }
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Submitting...' : 'Submit review' }}
+    </button>
+  </form>
+
+  <div class="review-list" tabindex="0" aria-label="Audience reviews, scroll horizontally">
+    @if (review_list().length) {
+      @for (review of review_list(); track review._id || $index) {
+        <article class="review">
+          <div class="review-heading">
+            <h3>{{ review.username || review.name }}</h3>
+            <span class="review-rating" [attr.aria-label]="review.stars + ' out of 5 stars'">
+              {{ review.stars }} / 5
+            </span>
+          </div>
+          <p>{{ review.comment }}</p>
+        </article>
+      }
+    } @else {
+      <p class="no-reviews">Be the first to review this movie.</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,141 @@
+.movie-detail {
+  max-width: 960px;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+  color: #242424;
+}
+
+.movie-header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #dedede;
+}
+
+.page-title {
+  margin-bottom: 0.6rem;
+  color: #9a4c18;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.movie-header h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  font-weight: 750;
+}
+
+.movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: #626262;
+}
+
+.movie-rating {
+  color: #8a4b08;
+}
+
+.genre-list,
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.genre-list li {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #d5a77d;
+  border-radius: 999px;
+  color: #713e18;
+  font-size: 0.9rem;
+}
+
+.detail-section {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid #dedede;
+}
+
+.detail-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.overview-section p {
+  max-width: 75ch;
+  margin-bottom: 0;
+  color: #4c4c4c;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+}
+
+.facts-grid dt {
+  margin-bottom: 0.25rem;
+  color: #737373;
+  font-size: 0.85rem;
+}
+
+.facts-grid dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.fact-note {
+  display: block;
+  color: #737373;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.detail-section h3 {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.people-line {
+  margin-bottom: 0.75rem;
+}
+
+.cast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cast-list span {
+  color: #737373;
+}
+
+.plain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  padding-left: 1.2rem;
+  margin-bottom: 0;
+}
+
+.keyword-list li {
+  color: #5f5f5f;
+  font-size: 0.9rem;
+}
+
+.loading-message {
+  padding: 2rem 0;
+  color: #666;
+}

@@ -90,7 +90,7 @@
           <div class="movie-main">
             <div class="movie-title-line">
               <h4 class="movie-title">{{ movie.title }}</h4>
-              <span class="movie-year">{{ movie.release_year }} * {{ movie.runtime }} min</span>
+              <span class="movie-year">{{ movie.release_year }} · {{ formatRuntime(movie.runtime) }}</span>
             </div>
 
             <p class="movie-overview">{{ movie.overview }}</p>
@@ -102,10 +102,9 @@
 
           <div class="movie-stats">
             <div class="rating-box">
-              <span class="rating-score">{{ movie.vote_average }}</span>
-              <span class="rating-max">/ 10</span>
+
             </div>
-            <small class="vote-count">{{ movie.vote_count }} votes</small>
+            
             <span class="view-link">View details →</span>
           </div>
         </div>

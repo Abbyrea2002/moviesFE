@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { API_HOST } from '../constants';
+import { API_HOST } from '../utils/constants';
 
 @Injectable({
   providedIn: 'root'

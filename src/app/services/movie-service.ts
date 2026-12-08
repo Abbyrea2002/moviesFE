@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { API_HOST } from '../constants';
+import { API_HOST } from '../utils/constants';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,10 @@ export class MovieService {
 
   getMovies(page: number) {
     return this.http.get<any>(this.baserUrl + '?page_num=' + page + '&per_page=' + this.pageSize);
+  }
+
+  getMovieById(id: any) {
+    return this.http.get<any>(this.baserUrl + '/' + id);
   }
 
   searchMovies(page: number, keyword: string, genre: string) {
