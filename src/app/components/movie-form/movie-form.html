@@ -1,0 +1,192 @@
+<section class="form-container">
+  <header class="form-header">
+    <p class="page-title">{{ isEditMode() ? 'EDIT MOVIE' : 'ADD MOVIE' }}</p>
+  </header>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input id="title" type="text" name="title" [(ngModel)]="title" required />
+      </div>
+
+      <div class="form-group">
+        <label for="release_year">Release Year</label>
+        <input id="release_year" type="number" name="release_year" [(ngModel)]="release_year" required />
+      </div>
+
+      <div class="form-group">
+        <label for="runtime">Runtime (mins)</label>
+        <input id="runtime" type="number" step="0.1" name="runtime" [(ngModel)]="runtime" required />
+      </div>
+
+      <div class="form-group form-group-full">
+        <label for="overview">Overview</label>
+        <textarea id="overview" name="overview" rows="4" [(ngModel)]="overview" required></textarea>
+      </div>
+
+      <fieldset class="form-section form-group-full">
+        <legend>Statistics</legend>
+        <div class="stats-grid">
+          <div class="form-group">
+            <label for="budget">Budget ($)</label>
+            <input id="budget" type="number" name="budget" [(ngModel)]="budget" />
+          </div>
+          <div class="form-group">
+            <label for="revenue">Revenue ($)</label>
+            <input id="revenue" type="number" name="revenue" [(ngModel)]="revenue" />
+          </div>
+          <div class="form-group">
+            <label for="popularity">Popularity</label>
+            <input id="popularity" type="number" step="0.01" name="popularity" [(ngModel)]="popularity" />
+          </div>
+          <div class="form-group">
+            <label for="tmdb_rating">TMDb Rating</label>
+            <input id="tmdb_rating" type="number" step="0.1" min="0" max="10" name="tmdb_rating" [(ngModel)]="tmdb_rating" />
+          </div>
+          <div class="form-group">
+            <label for="vote_count">Vote Count</label>
+            <input id="vote_count" type="number" name="vote_count" [(ngModel)]="vote_count" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-group">
+        <label>Genres</label>
+        <div class="tag-list">
+          @for (genre of genres(); track $index) {
+            <span class="tag-pill">
+              {{ genre }}
+              <button type="button" (click)="removeItem(genres, $index)">×</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newGenre"
+            [(ngModel)]="newGenre"
+            placeholder="Add genre..."
+            (keydown.enter)="$event.preventDefault(); addTag('genre')"
+          />
+          <button type="button" (click)="addTag('genre')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Directors</label>
+        <div class="tag-list">
+          @for (director of directors(); track $index) {
+            <span class="tag-pill">
+              {{ director }}
+              <button type="button" (click)="removeItem(directors, $index)">×</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newDirector"
+            [(ngModel)]="newDirector"
+            placeholder="Add director..."
+            (keydown.enter)="$event.preventDefault(); addTag('director')"
+          />
+          <button type="button" (click)="addTag('director')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Production Companies</label>
+        <div class="tag-list">
+          @for (company of productionCompanies(); track $index) {
+            <span class="tag-pill">
+              {{ company }}
+              <button type="button" (click)="removeItem(productionCompanies, $index)">×</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newCompany"
+            [(ngModel)]="newCompany"
+            placeholder="Add production company..."
+            (keydown.enter)="$event.preventDefault(); addTag('company')"
+          />
+          <button type="button" (click)="addTag('company')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Keywords</label>
+        <div class="tag-list">
+          @for (keyword of keywords(); track $index) {
+            <span class="tag-pill">
+              {{ keyword }}
+              <button type="button" (click)="removeItem(keywords, $index)">×</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newKeyword"
+            [(ngModel)]="newKeyword"
+            placeholder="Add keyword..."
+            (keydown.enter)="$event.preventDefault(); addTag('keyword')"
+          />
+          <button type="button" (click)="addTag('keyword')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group form-group-full">
+        <label>Cast</label>
+        <div class="tag-list">
+          @for (member of cast(); track $index) {
+            <span class="tag-pill">
+              <strong>{{ member.name }}</strong> as {{ member.character }}
+              <button type="button" (click)="removeItem(cast, $index)">×</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newActorName"
+            [(ngModel)]="newActorName"
+            placeholder="Actor name..."
+            (keydown.enter)="$event.preventDefault(); addCastMember()"
+          />
+          <input
+            type="text"
+            name="newCharacterName"
+            [(ngModel)]="newCharacterName"
+            placeholder="Character name..."
+            (keydown.enter)="$event.preventDefault(); addCastMember()"
+          />
+          <button type="button" (click)="addCastMember()">Add</button>
+        </div>
+      </div>
+    </div>
+
+   @if (errorMessage()) {
+  <div class="error-banner" role="alert">
+    <p>{{ errorMessage() }}</p>
+    @if (fieldErrors().length > 0) {
+      <ul>
+        @for (field of fieldErrors(); track field) {
+          <li>{{ field }}</li>
+        }
+      </ul>
+    }
+  </div>
+}
+      <button type="submit" class="btn-save">
+        {{ isEditMode() ? 'Save Changes' : 'Create Movie' }}
+      </button>
+
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        Cancel
+      </button>
+  </form>
+</section>

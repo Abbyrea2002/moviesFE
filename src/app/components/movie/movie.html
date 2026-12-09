@@ -2,144 +2,184 @@
   @for (movie of movie_list(); track movie._id) {
     <main class="movie-detail container">
       <div class="movie-detail-header">
-         @if (posterUrl()) {
-        <img class="detail-poster" [src]="posterUrl()" [alt]="movie.title" />
-      } @else {
-        <div class="detail-poster-placeholder">No poster</div>
-      }
-
-      <header class="movie-detail-info">
-        <p class="page-title">MOVIE DETAILS</p>
-        <h1>{{ movie.title }}</h1>
-        <p class="movie-meta">
-          {{ movie.release_year }} <span aria-hidden="true">·</span>
-          {{ formatRuntime(movie.runtime) }}
-          @if (movie.statistics?.tmdb_rating != null) {
-            <span aria-hidden="true">·</span>
-            <strong class="movie-rating">★ {{ movie.statistics.tmdb_rating | number:'1.1-1' }} / 10</strong>
+        <div class="movie-poster-actions">
+          @if (posterUrl()) {
+            <img class="detail-poster" [src]="posterUrl()" [alt]="movie.title" />
+          } @else {
+            <div class="detail-poster-placeholder">No poster</div>
           }
-        </p>
-        @if (movie.genres?.length) {
-          <ul class="genre-list" aria-label="Genres">
-            @for (genre of movie.genres; track genre) {
-              <li>{{ genre }}</li>
+
+          @if (!isEditing()) {
+            <div class="movie-actions">
+              <button type="button" class="btn btn-primary" (click)="isEditing.set(true); clearActionMessage()">
+                  Edit
+              </button>
+              <button type="button" class="btn btn-danger" (click)="deleteMovie(movie._id)">
+                Delete
+              </button>
+            </div>
+          }
+
+@if (actionMessage()) {
+            <div class="action-message" [class.success]="actionSuccess()" role="alert">
+              <span>{{ actionMessage() }}</span>
+              <button
+                type="button"
+                class="action-message-close"
+                aria-label="Dismiss message"
+                (click)="clearActionMessage()"
+              >
+                ×
+              </button>
+            </div>
+          }
+      </div>
+
+        <header class="movie-detail-info">
+          <p class="page-title">MOVIE DETAILS</p>
+          <h1>{{ movie.title }}</h1>
+          <p class="movie-meta">
+            {{ movie.release_year }} <span aria-hidden="true">·</span>
+            {{ formatRuntime(movie.runtime) }}
+            @if (movie.statistics?.tmdb_rating != null) {
+              <span aria-hidden="true">·</span>
+              <strong class="movie-rating">★ {{ movie.statistics.tmdb_rating | number:'1.1-1' }} / 10</strong>
             }
-          </ul>
-        }
-      </header>
-    </div>
-      <section class="detail-section overview-section">
-        <h2>Overview</h2>
-        <p>{{ movie.overview || 'No overview available.' }}</p>
-      </section>
-
-      <section class="detail-section">
-        <h2>At a glance</h2>
-        <dl class="facts-grid">
-          <div>
-            <dt>Release year</dt>
-            <dd>{{ movie.release_year || 'Not listed' }}</dd>
-          </div>
-          <div>
-            <dt>Runtime</dt>
-            <dd>{{ formatRuntime(movie.runtime) }}</dd>
-          </div>
-          <div>
-            <dt>TMDB rating</dt>
-            <dd>
-              @if (movie.statistics?.tmdb_rating != null) {
-                {{ movie.statistics.tmdb_rating }} / 10
-                @if (movie.statistics?.vote_count != null) {
-                  <span class="fact-note">({{ movie.statistics.vote_count }} votes)</span>
-                }
-              } @else {
-                Not rated
-              }
-            </dd>
-          </div>
-          <div>
-            <dt>Popularity</dt>
-            <dd>{{ movie.statistics?.popularity != null ? (movie.statistics.popularity | number:'1.1-1') : 'Not listed' }}</dd>
-          </div>
-          <div>
-            <dt>Budget</dt>
-            <dd>{{ movie.statistics?.budget != null ? (movie.statistics.budget | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
-          </div>
-          <div>
-            <dt>Box office</dt>
-            <dd>{{ movie.statistics?.revenue != null ? (movie.statistics.revenue | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
-          </div>
-        </dl>
-      </section>
-
-      @if (movie.directors?.length || movie.cast?.length) {
-        <section class="detail-section">
-          <h2>Director & Cast</h2>
-          @if (movie.directors?.length) {
-            <p class="people-line"><strong>Directed by</strong>
-              @for (director of movie.directors; track $index) {
-                {{ director.name }}@if (!$last) {, }
-              }
-            </p>
-          }
-          @if (movie.cast?.length) {
-            <h3>Cast</h3>
-            <ul class="cast-list">
-              @for (actor of movie.cast; track $index) {
-                <li>
-                  <strong>{{ actor.name }}</strong>
-                  @if (actor.character) {
-                    <span> as {{ actor.character }}</span>
-                  }
-                </li>
+          </p>
+          @if (movie.genres?.length) {
+            <ul class="genre-list" aria-label="Genres">
+              @for (genre of movie.genres; track genre) {
+                <li>{{ genre }}</li>
               }
             </ul>
           }
-        </section>
-      }
+        </header>
+      </div>
 
-      @if (movie.production_companies?.length) {
+      @if (isEditing()) {
+        <app-movie-form
+          [movie]="movie"
+          (saved)="onMovieSaved()"
+          (cancelled)="isEditing.set(false)"
+        />
+      } @else {
+        <section class="detail-section overview-section">
+          <h2>Overview</h2>
+          <p>{{ movie.overview || 'No overview available.' }}</p>
+        </section>
+
         <section class="detail-section">
-          <h2>Production</h2>
-          <ul class="plain-list">
-            @for (company of movie.production_companies; track $index) {
-              <li>{{ company.name }}</li>
-            }
-          </ul>
-        </section>
-      }
-
-      <app-reviews [movieId]="movie._id" [initialReviews]="movie.reviews || []" />
-
-    @if (similar_movies().length > 0) {
-  <section class="detail-section">
-    <h2>Similar Movies</h2>
-    <ul class="similar-list">
-      @for (sim of similar_movies(); track sim._id) {
-        <li class="similar-item">
-          <a class="similar-link" [routerLink]="['/movies', sim._id]">
-            @if (sim.posterUrl) {
-              <img class="similar-poster" [src]="sim.posterUrl" [alt]="sim.title" />
-            } @else {
-              <div class="similar-poster-placeholder">No poster</div>
-            }
-            <span class="similar-title">{{ sim.title }}</span>
-
-            <div class="similar-caption">
-              @if (sim.statistics?.tmdb_rating != null) {
-                <span class="similar-rating">★ {{ sim.statistics.tmdb_rating | number:'1.1-1' }}</span>
-              }
+          <h2>At a glance</h2>
+          <dl class="facts-grid">
+            <div>
+              <dt>Release year</dt>
+              <dd>{{ movie.release_year || 'Not listed' }}</dd>
             </div>
-          </a>
-        </li>
+            <div>
+              <dt>Runtime</dt>
+              <dd>{{ formatRuntime(movie.runtime) }}</dd>
+            </div>
+            <div>
+              <dt>TMDB rating</dt>
+              <dd>
+                @if (movie.statistics?.tmdb_rating != null) {
+                  {{ movie.statistics.tmdb_rating }} / 10
+                  @if (movie.statistics?.vote_count != null) {
+                    <span class="fact-note">({{ movie.statistics.vote_count }} votes)</span>
+                  }
+                } @else {
+                  Not rated
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Popularity</dt>
+              <dd>{{ movie.statistics?.popularity != null ? (movie.statistics.popularity | number:'1.1-1') : 'Not listed' }}</dd>
+            </div>
+            <div>
+              <dt>Budget</dt>
+              <dd>{{ movie.statistics?.budget != null ? (movie.statistics.budget | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
+            </div>
+            <div>
+              <dt>Box office</dt>
+              <dd>{{ movie.statistics?.revenue != null ? (movie.statistics.revenue | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        @if (movie.directors?.length || movie.cast?.length) {
+          <section class="detail-section">
+            <h2>Director & Cast</h2>
+            @if (movie.directors?.length) {
+              <p class="people-line"><strong>Directed by</strong>
+                @for (director of movie.directors; track $index) {
+                  {{ director.name }}@if (!$last) {, }
+                }
+              </p>
+            }
+            @if (movie.cast?.length) {
+              <h3>Cast</h3>
+              <ul class="cast-list">
+                @for (actor of movie.cast; track $index) {
+                  <li>
+                    <strong>{{ actor.name }}</strong>
+                    @if (actor.character) {
+                      <span> as {{ actor.character }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+
+        @if (movie.production_companies?.length) {
+          <section class="detail-section">
+            <h2>Production</h2>
+            <ul class="plain-list">
+              @for (company of movie.production_companies; track $index) {
+                <li>{{ company.name }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        <app-reviews [movieId]="movie._id" [initialReviews]="movie.reviews || []" />
+
+        @if (similar_movies().length > 0) {
+          <section class="detail-section">
+            <h2>Similar Movies</h2>
+            <ul class="similar-list">
+              @for (sim of similar_movies(); track sim._id) {
+                <li class="similar-item">
+                  <a class="similar-link" [routerLink]="['/movies', sim._id]">
+                    @if (sim.posterUrl) {
+                      <img class="similar-poster" [src]="sim.posterUrl" [alt]="sim.title" />
+                    } @else {
+                      <div class="similar-poster-placeholder">No poster</div>
+                    }
+                    <span class="similar-title">{{ sim.title }}</span>
+
+                    <div class="similar-caption">
+                      @if (sim.statistics?.tmdb_rating != null) {
+                        <span class="similar-rating">★ {{ sim.statistics.tmdb_rating | number:'1.1-1' }}</span>
+                      }
+                    </div>
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
       }
-    </ul>
-  </section>
-}
     </main>
   }
 } @else {
   <main class="movie-detail container">
-    <p class="loading-message">Loading movie details...</p>
+    @if (actionMessage()) {
+      <p class="action-message" role="alert">{{ actionMessage() }}</p>
+    } @else {
+      <p class="loading-message">Loading movie details...</p>
+    }
   </main>
 }

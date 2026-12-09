@@ -3,7 +3,6 @@
 
   <form class="review-form" [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
     <div class="review-form-row">
-
       <fieldset class="star-input">
         <legend>Rating</legend>
         <div>
@@ -27,13 +26,47 @@
     </label>
 
     @if (isInvalid('comment')) {
-      <p class="review-error" role="alert">Review comment is required.</p>
+      <p class="review-error" role="alert">Review comment is required (minimum 5 characters).</p>
     }
     @if (isInvalid('stars')) {
       <p class="review-error" role="alert">Please select a star rating.</p>
     }
+
     @if (errorMessage()) {
-      <div class="alert alert-danger mt-3">{{ errorMessage() }}</div>
+      <div class="error-banner" role="alert">
+        <div class="error-banner-header">
+          <p>{{ errorMessage() }}</p>
+          <button
+            type="button"
+            class="banner-close"
+            aria-label="Dismiss error"
+            (click)="errorMessage.set(''); fieldErrors.set([])"
+          >
+            ×
+          </button>
+        </div>
+        @if (fieldErrors().length > 0) {
+          <ul>
+            @for (field of fieldErrors(); track field) {
+              <li>{{ field }}</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    @if (successMessage()) {
+      <div class="success-banner" role="status">
+        <span>{{ successMessage() }}</span>
+        <button
+          type="button"
+          class="banner-close"
+          aria-label="Dismiss message"
+          (click)="successMessage.set('')"
+        >
+          ×
+        </button>
+      </div>
     }
 
     <button type="submit" [disabled]="submitting()">
@@ -45,13 +78,128 @@
     @if (review_list().length) {
       @for (review of review_list(); track review._id || $index) {
         <article class="review">
-          <div class="review-heading">
-            <h3>{{ review.username || review.name }}</h3>
-            <span class="review-rating" [attr.aria-label]="review.stars + ' out of 5 stars'">
-              {{ review.stars }} / 5
-            </span>
-          </div>
-          <p>{{ review.comment }}</p>
+          @if (editingReviewId() === review._id) {
+            <form class="review-edit-form" [formGroup]="editForm" (ngSubmit)="saveEdit(review._id)">
+              <div class="review-heading">
+                <h3>{{ review.username || review.name }}</h3>
+              </div>
+
+              <fieldset class="star-input">
+                <legend>Rating</legend>
+                <div>
+                  @for (star of [1, 2, 3, 4, 5]; track star) {
+                    <label [attr.aria-label]="star + ' out of 5 stars'">
+                      <input type="radio" formControlName="stars" [value]="star" />
+                      <span [class.selected]="star <= (editForm.controls['stars'].value || 0)">★</span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+
+              <label>
+                Comment
+                <textarea
+                  formControlName="comment"
+                  rows="3"
+                  maxlength="1000"
+                ></textarea>
+              </label>
+
+              @if (isEditInvalid('comment')) {
+                <p class="review-error" role="alert">Review comment is required (minimum 5 characters).</p>
+              }
+              @if (isEditInvalid('stars')) {
+                <p class="review-error" role="alert">Please select a star rating.</p>
+              }
+
+              @if (reviewActionError()?.reviewId === review._id) {
+                <div class="error-banner" role="alert">
+                  <div class="error-banner-header">
+                    <p>{{ reviewActionError()?.message }}</p>
+                    <button
+                      type="button"
+                      class="banner-close"
+                      aria-label="Dismiss error"
+                      (click)="clearReviewActionError()"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  @if (reviewActionError()?.fields?.length) {
+                    <ul>
+                      @for (field of reviewActionError()!.fields; track field) {
+                        <li>{{ field }}</li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
+
+              <div class="review-actions">
+                <button type="submit" class="btn-review-save" [disabled]="savingEdit()">
+                  {{ savingEdit() ? 'Saving...' : 'Save' }}
+                </button>
+                <button type="button" class="btn-review-cancel" (click)="cancelEdit()">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="review-heading">
+              <h3>{{ review.username || review.name }}</h3>
+              <span class="review-rating" [attr.aria-label]="review.stars + ' out of 5 stars'">
+                {{ review.stars }} / 5
+              </span>
+            </div>
+
+            <p>{{ review.comment }}</p>
+
+            @if (review._id) {
+              @if (confirmingDeleteId() === review._id) {
+                <div class="review-delete-confirm" role="alert">
+                  <span>Delete this review?</span>
+                  <div class="review-actions">
+                    <button
+                      type="button"
+                      class="btn-review-delete"
+                      [disabled]="deletingReviewId() === review._id"
+                      (click)="confirmDelete(review._id)"
+                    >
+                      {{ deletingReviewId() === review._id ? 'Deleting...' : 'Confirm' }}
+                    </button>
+                    <button type="button" class="btn-review-cancel" (click)="cancelDelete()">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                <div class="review-actions">
+                  <button type="button" class="btn-review-edit" (click)="startEdit(review)">
+                    Edit
+                  </button>
+                  <button type="button" class="btn-review-delete" (click)="promptDelete(review._id)">
+                    Delete
+                  </button>
+                </div>
+              }
+            }
+
+            @if (reviewActionError()?.reviewId === review._id) {
+              <div class="error-banner" role="alert">
+                <div class="error-banner-header">
+                  <p>{{ reviewActionError()?.message }}</p>
+                  <button
+                    type="button"
+                    class="banner-close"
+                    aria-label="Dismiss error"
+                    (click)="clearReviewActionError()"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+            }
+          }
         </article>
       }
     } @else {

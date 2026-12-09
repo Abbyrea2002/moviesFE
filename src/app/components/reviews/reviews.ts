@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ReviewService } from '../../services/review-service';
+import { parseApiError } from '../../utils/api-error';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule],
@@ -16,11 +17,22 @@ export class Reviews implements OnInit {
   @Input() initialReviews: any[] = [];
 
   review_list = signal<any[]>([]);
+
+  // Add review form state
   submitting = signal<boolean>(false);
   errorMessage = signal<string>('');
+  fieldErrors = signal<string[]>([]);
   successMessage = signal<string>('');
 
+  // Per-review inline edit & delete state
+  editingReviewId = signal<string | null>(null);
+  savingEdit = signal<boolean>(false);
+  confirmingDeleteId = signal<string | null>(null);
+  deletingReviewId = signal<string | null>(null);
+  reviewActionError = signal<{ reviewId: string; message: string; fields: string[] } | null>(null);
+
   reviewForm!: FormGroup;
+  editForm!: FormGroup;
 
   private formBuilder = inject(FormBuilder);
   private reviewService = inject(ReviewService);
@@ -30,7 +42,12 @@ export class Reviews implements OnInit {
 
     this.reviewForm = this.formBuilder.group({
       comment: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]],
-      stars: [null, [Validators.required, Validators.min(1)]]
+      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]]
+    });
+
+    this.editForm = this.formBuilder.group({
+      comment: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]],
+      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]]
     });
 
     if (this.movieId) {
@@ -46,6 +63,7 @@ export class Reviews implements OnInit {
 
     this.submitting.set(true);
     this.errorMessage.set('');
+    this.fieldErrors.set([]);
     this.successMessage.set('');
 
     this.reviewService.addReview(this.movieId, this.reviewForm.value).subscribe({
@@ -57,7 +75,9 @@ export class Reviews implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.submitting.set(false);
-        this.errorMessage.set(this.extractBackendError(err, 'Unable to submit review.'));
+        const parsed = parseApiError(err);
+        this.errorMessage.set(parsed.message);
+        this.fieldErrors.set(parsed.fields);
       }
     });
   }
@@ -69,30 +89,103 @@ export class Reviews implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         if (this.review_list().length === 0) {
-          this.errorMessage.set(this.extractBackendError(err, 'Unable to load reviews.'));
+          const parsed = parseApiError(err);
+          this.errorMessage.set(parsed.message);
+          this.fieldErrors.set(parsed.fields);
         }
       }
     });
   }
 
-  private extractBackendError(err: HttpErrorResponse, fallback: string): string {
-    const apiError = err.error?.error || err.error?.message;
-    const fields: string[] = err.error?.fields || [];
+  // --- Inline Edit Review ---
+  startEdit(review: any): void {
+    this.confirmingDeleteId.set(null);
+    this.reviewActionError.set(null);
+    this.editingReviewId.set(review._id);
+    this.editForm.reset({
+      comment: review.comment ?? '',
+      stars: review.stars ?? null
+    });
+  }
 
-    if (err.status === 401) {
-      return 'You must be logged in to submit a review.';
+  cancelEdit(): void {
+    this.editingReviewId.set(null);
+    this.reviewActionError.set(null);
+  }
+
+  saveEdit(reviewId: string): void {
+    this.editForm.markAllAsTouched();
+    if (this.editForm.invalid) {
+      return;
     }
-    if (apiError === 'Invalid review fields' && fields.length) {
-      return `Please check your review input (${fields.join(', ')}).`;
-    }
-    if (apiError === 'Missing fields' && fields.length) {
-      return `Please complete all required fields (${fields.join(', ')}).`;
-    }
-    return apiError || fallback;
+
+    this.savingEdit.set(true);
+    this.reviewActionError.set(null);
+
+    this.reviewService.editReview(this.movieId, reviewId, this.editForm.value).subscribe({
+      next: () => {
+        this.savingEdit.set(false);
+        this.editingReviewId.set(null);
+        this.getReviews();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.savingEdit.set(false);
+        const parsed = parseApiError(err);
+        this.reviewActionError.set({
+          reviewId,
+          message: parsed.message,
+          fields: parsed.fields
+        });
+      }
+    });
+  }
+
+  // --- Inline Delete Review ---
+  promptDelete(reviewId: string): void {
+    this.editingReviewId.set(null);
+    this.reviewActionError.set(null);
+    this.confirmingDeleteId.set(reviewId);
+  }
+
+  cancelDelete(): void {
+    this.confirmingDeleteId.set(null);
+    this.reviewActionError.set(null);
+  }
+
+  confirmDelete(reviewId: string): void {
+    this.deletingReviewId.set(reviewId);
+    this.reviewActionError.set(null);
+
+    this.reviewService.deleteReview(this.movieId, reviewId).subscribe({
+      next: () => {
+        this.deletingReviewId.set(null);
+        this.confirmingDeleteId.set(null);
+        this.getReviews();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.deletingReviewId.set(null);
+        this.confirmingDeleteId.set(null);
+        const parsed = parseApiError(err);
+        this.reviewActionError.set({
+          reviewId,
+          message: parsed.message,
+          fields: parsed.fields
+        });
+      }
+    });
+  }
+
+  clearReviewActionError(): void {
+    this.reviewActionError.set(null);
   }
 
   isInvalid(control: 'comment' | 'stars'): boolean {
     const formControl = this.reviewForm.controls[control];
+    return formControl.invalid && formControl.touched;
+  }
+
+  isEditInvalid(control: 'comment' | 'stars'): boolean {
+    const formControl = this.editForm.controls[control];
     return formControl.invalid && formControl.touched;
   }
 }

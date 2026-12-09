@@ -1,9 +1,22 @@
 <div class="container">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="mb-0">Movie Directory</h2>
+    <div class="d-flex align-items-center gap-3">
     <span class="text-muted">{{ totalItems }} movies found</span>
-  </div>
 
+    @if (!isAdding()) {
+        <button type="button" class="btn btn-primary btn-sm" (click)="isAdding.set(true)">
+           Add Movie
+        </button>
+      }
+  </div>
+</div>
+
+@if (isAdding()) {
+    <app-movie-form
+      (saved)="onMovieAdded()"
+      (cancelled)="isAdding.set(false)"
+    />} @else{
   <div class="row g-2 mb-3">
     <div class="col-md-5">
       <input
@@ -140,4 +153,5 @@
       </button>
     </div>
   </div>
+}
 </div>

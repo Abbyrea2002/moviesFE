@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Movies } from './components/movies/movies';
 import { Movie } from './components/movie/movie';
+import { MovieForm } from './components/movie-form/movie-form';
 import { Home } from './components/home/home';
 
 export const routes: Routes = [
@@ -11,6 +12,10 @@ export const routes: Routes = [
     {
         path: 'movies',
         component: Movies,
+    },
+    {
+        path: 'movies/:id/edit',
+        component: MovieForm,
     },
     {
         path: 'movies/:id',

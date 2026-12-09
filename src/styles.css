@@ -1,1 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
+.error-banner,
+.success-banner {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.88rem;
+  border-radius: 6px;
+}
+
+.error-banner {
+  color: #842029;
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
+}
+
+.success-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border: 1px solid #badbcc;
+}
+
+.error-banner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.error-banner p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.error-banner ul {
+  margin: 0.35rem 0 0 1.2rem;
+  padding: 0;
+}
+
+.banner-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  opacity: 0.75;
+}
+
+.banner-close:hover {
+  opacity: 1;
+}

@@ -1,12 +1,13 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, signal } from '@angular/core';
 import { MovieService } from '../../services/movie-service';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { formatRuntime } from '../../utils/format-runtime';
 import { PosterService } from '../../services/poster-service';
+import { MovieForm } from '../movie-form/movie-form';
 
 @Component({
-  imports: [FormsModule, RouterModule],
+  imports: [FormsModule, RouterModule, MovieForm],
   providers: [MovieService, PosterService],
   selector: 'app-movies',
   styleUrl: './movies.css',
@@ -87,6 +88,13 @@ request.subscribe((response: any) => {
 
   this.changeDetector.markForCheck();
 });
+}
+
+isAdding = signal(false);
+
+onMovieAdded() {
+  this.isAdding.set(false);
+  this.loadMovies(); 
 }
 
   applySearchAndFilter(): void {
