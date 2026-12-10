@@ -6,20 +6,20 @@ import { API_HOST } from '../utils/constants';
   providedIn: 'root'
 })
 export class MovieService {
-  private baserUrl = API_HOST + '/api/v1.0/movies';
+  private baseUrl = API_HOST + '/api/v1.0/movies';
   pageSize: number = 10;
   constructor(private http: HttpClient) {}
 
   getMovies(page: number) {
-    return this.http.get<any>(this.baserUrl + '?page_num=' + page + '&per_page=' + this.pageSize);
+    return this.http.get<any>(this.baseUrl + '?page_num=' + page + '&per_page=' + this.pageSize);
   }
 
   getMovieById(id: any) {
-    return this.http.get<any>(this.baserUrl + '/' + id);
+    return this.http.get<any>(this.baseUrl + '/' + id);
   }
 
   searchMovies(page: number, keyword: string, genre: string) {
-    let url = this.baserUrl + '/search?page_num=' + page + '&per_page=' + this.pageSize;
+    let url = this.baseUrl + '/search?page_num=' + page + '&per_page=' + this.pageSize;
 
     if (keyword && keyword.trim() !== '') {
       url += '&keyword=' + keyword.trim();
@@ -34,31 +34,33 @@ export class MovieService {
 
   getMoviesDescending(page: number) {
     return this.http.get<any>(
-      this.baserUrl + '/descending?page_num=' + page + '&per_page=' + this.pageSize
+      this.baseUrl + '/descending?page_num=' + page + '&per_page=' + this.pageSize
     );
   }
 
   getMoviesAscending(page: number) {
     return this.http.get<any>(
-      this.baserUrl + '/ascending?page_num=' + page + '&per_page=' + this.pageSize
+      this.baseUrl + '/ascending?page_num=' + page + '&per_page=' + this.pageSize
     );
   }
 
   getPopularMovies(page: number) {
     return this.http.get<any>(
-      this.baserUrl + '/popular?page_num=' + page + '&per_page=' + this.pageSize
+      this.baseUrl + '/popular?page_num=' + page + '&per_page=' + this.pageSize
     );
   }
 
   getMoviesWithReviews(page: number) {
     return this.http.get<any>(
-      this.baserUrl + '/has-reviews?page_num=' + page + '&per_page=' + this.pageSize
+      this.baseUrl + '/has-reviews?page_num=' + page + '&per_page=' + this.pageSize
     );
   }
 
-  getMovieByTitle(title: string) {
-    return this.http.get<any>(this.baserUrl + '/title?title=' + title.trim());
-  }
+ getMovieByTitle(title: string) {
+  return this.http.get<any>(`${this.baseUrl}/title`, {
+    params: { title },
+  });
+}
 
   addMovie(movieData: any) {
     const token = localStorage.getItem('token') || '';
@@ -66,7 +68,7 @@ export class MovieService {
       'x-access-token': token
     });
 
-    return this.http.post<any>(this.baserUrl, movieData, { headers: headers });
+    return this.http.post<any>(this.baseUrl, movieData, { headers: headers });
   }
 
   editMovie(id: string, movieData: any) {
@@ -75,7 +77,7 @@ export class MovieService {
       'x-access-token': token
     });
 
-    return this.http.patch<any>(this.baserUrl + '/' + id, movieData, { headers: headers });
+    return this.http.patch<any>(this.baseUrl + '/' + id, movieData, { headers: headers });
   }
 
   deleteMovie(id: string) {
@@ -84,6 +86,6 @@ export class MovieService {
       'x-access-token': token
     });
 
-    return this.http.delete<any>(this.baserUrl + '/' + id, { headers: headers });
+    return this.http.delete<any>(this.baseUrl + '/' + id, { headers: headers });
   }
 }

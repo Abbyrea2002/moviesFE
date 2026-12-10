@@ -13,4 +13,60 @@
          routerLinkActive="active">Movies</a>
     </li>
   </ul>
+ <div class="nav-search me-auto">
+    <form class="nav-search-form" (ngSubmit)="onSearchSubmit($event)" role="search">
+      <div class="nav-search-input-wrap">
+        <input
+          type="search"
+          class="form-control form-control-sm nav-search-input"
+          placeholder="Search movies by title..."
+          aria-label="Search movies by title"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchInput($event)"
+          (focus)="searchResults().length > 0 || searchError() ? dropdownOpen.set(true) : null"
+          name="navSearch"
+          autocomplete="off"
+        />
+        @if (searchQuery()) {
+          <button
+            type="button"
+            class="nav-search-clear"
+            aria-label="Clear search"
+            (click)="clearSearch()"
+          >
+            ×
+          </button>
+        }
+      </div>
+      <button type="submit" class="btn btn-light btn-sm nav-search-btn" [disabled]="searching()">
+        Search
+      </button>
+    </form>
+
+    @if (dropdownOpen()) {
+      <div class="nav-search-dropdown" role="listbox">
+        @if (searching()) {
+          <p class="nav-search-status">Searching...</p>
+        } @else if (searchError()) {
+          <p class="nav-search-status error">{{ searchError() }}</p>
+        } @else {
+          @for (movie of searchResults(); track movie._id) {
+            <button
+              type="button"
+              class="nav-search-item"
+              (click)="selectMovie(movie._id)"
+            >
+              <span class="nav-search-title">{{ movie.title }}</span>
+              <span class="nav-search-meta">
+                {{ movie.release_year }}
+                @if (movie.statistics?.tmdb_rating != null) {
+                  · ★ {{ movie.statistics.tmdb_rating | number:'1.1-1' }}
+                }
+              </span>
+            </button>
+          }
+        }
+      </div>
+    }
+  </div>
 </nav>

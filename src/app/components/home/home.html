@@ -1,1 +1,109 @@
-<p>home works!</p>
+<main class="home-page">
+  @if (errorMessage()) {
+    <div class="error-banner" role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button
+        type="button"
+        class="banner-close"
+        aria-label="Dismiss error"
+        (click)="clearError()"
+      >
+        ×
+      </button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="home-status">Loading movie collections...</p>
+  } @else {
+    @if (featuredMovie(); as hero) {
+      <section class="home-hero">
+        @if (hero.posterUrl) {
+          <img
+            [src]="hero.posterUrl"
+            [alt]="hero.title + ' poster'"
+            class="hero-poster"
+          />
+        }
+        <div class="hero-content">
+          <span class="hero-badge">Featured Spotlight</span>
+          <h1>{{ hero.title }}</h1>
+          <p class="hero-meta">
+            {{ hero.release_year }}
+            @if (hero.runtime) {
+              · {{ hero.runtime }} mins
+            }
+            @if (hero.statistics?.tmdb_rating != null) {
+              · ★ {{ hero.statistics.tmdb_rating | number:'1.1-1' }}
+            }
+          </p>
+          @if (hero.overview || hero.synopsis) {
+            <p class="hero-overview">{{ hero.overview || hero.synopsis }}</p>
+          }
+          <div class="hero-actions">
+            <a [routerLink]="['/movies', hero._id]" class="btn-hero-primary">
+              View Movie Details
+            </a>
+            <a [routerLink]="['/movies']" class="btn-hero-secondary">
+              Browse Full Directory
+            </a>
+          </div>
+        </div>
+      </section>
+    }
+
+    @for (row of rows(); track row.title) {
+      <section class="shelf-section">
+        <div class="shelf-header">
+          <div>
+            <h2>{{ row.title }}</h2>
+            <p class="shelf-subtitle">{{ row.subtitle }}</p>
+          </div>
+          <div class="shelf-controls">
+            <button
+              type="button"
+              class="shelf-arrow"
+              aria-label="Scroll left"
+              (click)="scrollRow(track, 'left')"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              class="shelf-arrow"
+              aria-label="Scroll right"
+              (click)="scrollRow(track, 'right')"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div class="shelf-track" #track>
+          @for (movie of row.movies; track movie._id) {
+            <a [routerLink]="['/movies', movie._id]" class="poster-item">
+              <div class="poster-frame">
+                @if (movie.posterUrl) {
+                  <img
+                    [src]="movie.posterUrl"
+                    [alt]="movie.title"
+                    loading="lazy"
+                  />
+                } @else {
+                  <div class="poster-fallback">{{ movie.title }}</div>
+                }
+              </div>
+              <h3 class="poster-title">{{ movie.title }}</h3>
+              <span class="poster-meta">
+                {{ movie.release_year }}
+                @if (movie.statistics?.tmdb_rating != null) {
+                  · ★ {{ movie.statistics.tmdb_rating | number:'1.1-1' }}
+                }
+              </span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  }
+</main>
