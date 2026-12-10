@@ -41,12 +41,12 @@ export class Reviews implements OnInit {
 
     this.reviewForm = this.formBuilder.group({
       comment: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]],
-      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]]
+      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]],
     });
 
     this.editForm = this.formBuilder.group({
       comment: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]],
-      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]]
+      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]],
     });
 
     if (this.movieId) {
@@ -77,7 +77,7 @@ export class Reviews implements OnInit {
         const parsed = parseApiError(err);
         this.errorMessage.set(parsed.message);
         this.fieldErrors.set(parsed.fields);
-      }
+      },
     });
   }
 
@@ -92,7 +92,7 @@ export class Reviews implements OnInit {
           this.errorMessage.set(parsed.message);
           this.fieldErrors.set(parsed.fields);
         }
-      }
+      },
     });
   }
 
@@ -102,7 +102,7 @@ export class Reviews implements OnInit {
     this.editingReviewId.set(review._id);
     this.editForm.reset({
       comment: review.comment ?? '',
-      stars: review.stars ?? null
+      stars: review.stars ?? null,
     });
   }
 
@@ -132,9 +132,9 @@ export class Reviews implements OnInit {
         this.reviewActionError.set({
           reviewId,
           message: parsed.message,
-          fields: parsed.fields
+          fields: parsed.fields,
         });
-      }
+      },
     });
   }
 
@@ -166,9 +166,9 @@ export class Reviews implements OnInit {
         this.reviewActionError.set({
           reviewId,
           message: parsed.message,
-          fields: parsed.fields
+          fields: parsed.fields,
         });
-      }
+      },
     });
   }
 
@@ -187,10 +187,10 @@ export class Reviews implements OnInit {
   }
 
   canModifyReview(review: any): boolean {
-  if (!this.authService.isLoggedIn()) return false;
-  return (
-    this.authService.currentUser().trim().toLowerCase() ===
-    (review?.username || '').trim().toLowerCase()
-  );
-}
+    if (!this.authService.isLoggedIn()) return false;
+    return (
+      this.authService.currentUser().trim().toLowerCase() ===
+      (review?.username || '').trim().toLowerCase()
+    );
+  }
 }

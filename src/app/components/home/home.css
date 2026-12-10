@@ -10,7 +10,6 @@
   font-size: 1rem;
 }
 
-/* Featured Spotlight Banner */
 .home-hero {
   display: flex;
   align-items: center;
@@ -108,7 +107,6 @@
   background-color: #f8ece0;
 }
 
-/* Horizontal Poster Shelves */
 .shelf-section {
   padding: 1.35rem 0;
   border-bottom: 1px solid #e5e5e5;

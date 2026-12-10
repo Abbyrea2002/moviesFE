@@ -29,10 +29,10 @@ export class PosterService {
 
     return this.http.get<any>(url).pipe(
       map((res) =>
-        res?.Response === 'True' && res?.Poster && res.Poster !== 'N/A' ? res.Poster : null
+        res?.Response === 'True' && res?.Poster && res.Poster !== 'N/A' ? res.Poster : null,
       ),
       tap((posterUrl) => this.cache.set(cacheKey, posterUrl)),
-      catchError(() => of(null))
+      catchError(() => of(null)),
     );
   }
 }

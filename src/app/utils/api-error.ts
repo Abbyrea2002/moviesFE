@@ -37,7 +37,10 @@ export function parseApiError(err: any): ParsedApiError {
         return { message: 'This movie could not be found.', fields: [] };
       }
       if (msg.includes('user')) {
-        return { message: 'Your user account could not be found. Please log in again.', fields: [] };
+        return {
+          message: 'Your user account could not be found. Please log in again.',
+          fields: [],
+        };
       }
       return {
         message: backendMsg || 'The requested item could not be found.',

@@ -29,7 +29,7 @@ export class Movie {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private posterService = inject(PosterService);
-  private authService = inject(AuthService);
+  protected authService = inject(AuthService);
   readonly formatRuntime = formatRuntime;
   private messageTimeout: any;
 
@@ -43,12 +43,11 @@ export class Movie {
       this.movie_list.set([response]);
       this.posterUrl.set('');
 
-      this.posterService.getPosterUrl(response.title, response.release_year)
-        .subscribe((url) => {
-          if (url) {
-            this.posterUrl.set(url);
-          }
-        });
+      this.posterService.getPosterUrl(response.title, response.release_year).subscribe((url) => {
+        if (url) {
+          this.posterUrl.set(url);
+        }
+      });
 
       if (response.genres?.length) {
         this.loadSimilarMovies(response);
@@ -61,27 +60,22 @@ export class Movie {
 
     this.movieService.searchMovies(1, '', mainGenre).subscribe((response: any) => {
       const movies = response.results || [];
-      const filtered = movies
-        .filter((m: any) => m._id !== currentMovie._id)
-        .slice(0, 4);
+      const filtered = movies.filter((m: any) => m._id !== currentMovie._id).slice(0, 4);
 
       this.similar_movies.set(filtered);
 
       filtered.forEach((movie: any) => {
-        this.posterService.getPosterUrl(movie.title, movie.release_year)
-          .subscribe((url) => {
-            if (url) {
-              movie.posterUrl = url;
-              this.similar_movies.set([...this.similar_movies()]);
-            }
-          });
+        this.posterService.getPosterUrl(movie.title, movie.release_year).subscribe((url) => {
+          if (url) {
+            movie.posterUrl = url;
+            this.similar_movies.set([...this.similar_movies()]);
+          }
+        });
       });
     });
   }
 
- 
-
- deleteMovie(id: string) {
+  deleteMovie(id: string) {
     this.confirmingDelete.set(false);
     this.clearActionMessage();
 
@@ -95,7 +89,7 @@ export class Movie {
       error: (err) => {
         const parsed = parseApiError(err);
         this.showActionMessage(parsed.message);
-      }
+      },
     });
   }
 
@@ -115,7 +109,6 @@ export class Movie {
     clearTimeout(this.messageTimeout);
     this.actionMessage.set('');
   }
-  
 
   onMovieSaved() {
     this.isEditing.set(false);

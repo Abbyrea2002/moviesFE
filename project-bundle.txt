@@ -1,0 +1,4245 @@
+﻿===== C:\Users\abbyr\Repos\moviesFE\src\app\components\auth\auth.css =====
+.auth-page {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 6rem 1.25rem 3rem;
+}
+
+.auth-panel {
+  padding: 1.75rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+}
+
+.auth-panel h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2328;
+}
+
+.auth-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: #656d76;
+}
+
+.auth-success {
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.form-field input {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: #9a4c18;
+}
+
+.btn-auth-submit {
+  margin-top: 0.35rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #9a4c18;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-auth-submit:hover:not(:disabled) {
+  background-color: #7d3c11;
+}
+
+.btn-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin: 1.15rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.btn-link-inline {
+  padding: 0;
+  margin-left: 0.2rem;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  color: #9a4c18;
+  cursor: pointer;
+}
+
+.btn-link-inline:hover {
+  text-decoration: underline;
+}
+
+.auth-back {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.auth-back a {
+  color: #713e18;
+  text-decoration: none;
+}
+
+.auth-back a:hover {
+  text-decoration: underline;
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\auth\auth.html =====
+<main class="auth-page">
+  <section class="auth-panel">
+    <h1>{{ mode() === 'login' ? 'Welcome Back' : 'Create an Account' }}</h1>
+    <p class="auth-subtitle">
+      {{
+        mode() === 'login'
+          ? 'Sign in to manage movies and post reviews on Stream Ledger.'
+          : 'Join Stream Ledger to rate, review, and curate movies.'
+      }}
+    </p>
+
+    @if (errorMessage()) {
+      <div class="error-banner" role="alert">
+        <span>{{ errorMessage() }}</span>
+        <button
+          type="button"
+          class="banner-close"
+          aria-label="Dismiss error"
+          (click)="errorMessage.set('')"
+        >
+          Ã—
+        </button>
+      </div>
+    }
+
+    @if (successMessage()) {
+      <div class="auth-success" role="status">
+        {{ successMessage() }}
+      </div>
+    }
+
+    <form class="auth-form" (ngSubmit)="onSubmit($event)">
+      @if (mode() === 'register') {
+        <div class="form-field">
+          <label for="name">Full Name</label>
+          <input
+            id="name"
+            type="text"
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)"
+            name="name"
+            autocomplete="name"
+            required
+          />
+        </div>
+      }
+
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          [ngModel]="username()"
+          (ngModelChange)="username.set($event)"
+          name="username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      @if (mode() === 'register') {
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+            autocomplete="email"
+            required
+          />
+        </div>
+      }
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          name="password"
+          [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+          required
+        />
+      </div>
+
+      @if (mode() === 'register') {
+        <div class="form-field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            [ngModel]="confirmPassword()"
+            (ngModelChange)="confirmPassword.set($event)"
+            name="confirmPassword"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+      }
+
+      <button type="submit" class="btn-auth-submit" [disabled]="submitting()">
+        {{
+          submitting()
+            ? 'Please wait...'
+            : mode() === 'login'
+              ? 'Log In'
+              : 'Create Account'
+        }}
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      @if (mode() === 'login') {
+        Don't have an account?
+        <button type="button" class="btn-link-inline" (click)="switchMode('register')">
+          Register
+        </button>
+      } @else {
+        Already have an account?
+        <button type="button" class="btn-link-inline" (click)="switchMode('login')">
+          Log In
+        </button>
+      }
+    </p>
+
+  </section>
+</main>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\auth\auth.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Auth } from './auth';
+
+describe('Auth', () => {
+  let component: Auth;
+  let fixture: ComponentFixture<Auth>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Auth],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Auth);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\auth\auth.ts =====
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth-service';
+import { parseApiError } from '../../utils/api-error';
+
+@Component({
+  selector: 'app-auth',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './auth.html',
+  styleUrl: './auth.css',
+})
+export class Auth implements OnInit {
+  mode = signal<'login' | 'register'>('login');
+
+  name = signal<string>('');
+  username = signal<string>('');
+  email = signal<string>('');
+  password = signal<string>('');
+  confirmPassword = signal<string>('');
+
+  submitting = signal<boolean>(false);
+  errorMessage = signal<string>('');
+  successMessage = signal<string>('');
+
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  ngOnInit(): void {
+    const path = this.route.snapshot.routeConfig?.path;
+    if (path === 'register') {
+      this.mode.set('register');
+    }
+  }
+
+  switchMode(newMode: 'login' | 'register'): void {
+    this.mode.set(newMode);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+    this.password.set('');
+    this.confirmPassword.set('');
+  }
+
+  onSubmit(event: Event): void {
+    event.preventDefault();
+    this.errorMessage.set('');
+    this.successMessage.set('');
+
+    const trimmedUser = this.username().trim();
+    const rawPassword = this.password();
+
+    if (this.mode() === 'register') {
+      const trimmedName = this.name().trim();
+      const trimmedEmail = this.email().trim();
+
+      if (!trimmedName || !trimmedUser || !trimmedEmail || !rawPassword) {
+        this.errorMessage.set('Please fill in your name, username, email, and password.');
+        return;
+      }
+
+      if (rawPassword.length < 6) {
+        this.errorMessage.set('Password must be at least 6 characters.');
+        return;
+      }
+
+      if (rawPassword !== this.confirmPassword()) {
+        this.errorMessage.set('Passwords do not match.');
+        return;
+      }
+
+      this.submitting.set(true);
+      this.authService
+        .register({
+          name: trimmedName,
+          username: trimmedUser,
+          email: trimmedEmail,
+          password: rawPassword,
+        })
+        .subscribe({
+          next: () => {
+            this.submitting.set(false);
+            this.name.set('');
+            this.email.set('');
+            this.switchMode('login');
+            this.successMessage.set('Account created! Please sign in.');
+          },
+          error: (err) => {
+            this.submitting.set(false);
+            this.errorMessage.set(parseApiError(err).message);
+          },
+        });
+      return;
+    }
+
+    if (!trimmedUser || !rawPassword) {
+      this.errorMessage.set('Please enter both a username and password.');
+      return;
+    }
+
+    this.submitting.set(true);
+    this.authService.login(trimmedUser, rawPassword).subscribe({
+      next: () => {
+        this.submitting.set(false);
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        this.submitting.set(false);
+        this.errorMessage.set(parseApiError(err).message);
+      },
+    });
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\home\home.css =====
+.home-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 5rem 1.25rem 3rem;
+}
+
+.home-status {
+  padding: 2rem 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Featured Spotlight Banner */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  margin-bottom: 2.25rem;
+  background-color: #fdf6ef;
+  border: 1px solid #e6cdb5;
+  border-radius: 10px;
+}
+
+.hero-poster {
+  width: 145px;
+  height: 218px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hero-badge {
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #713e18;
+  background-color: #ffffff;
+  border: 1px solid #d5a77d;
+  border-radius: 999px;
+}
+
+.hero-content h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2328;
+}
+
+.hero-meta {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #713e18;
+}
+
+.hero-overview {
+  margin: 0.25rem 0 0.5rem;
+  color: #3d3d3d;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-hero-primary {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #9a4c18;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-hero-primary:hover {
+  background-color: #7d3c11;
+}
+
+.btn-hero-secondary {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #713e18;
+  background-color: #ffffff;
+  border: 1px solid #d5a77d;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-hero-secondary:hover {
+  background-color: #f8ece0;
+}
+
+/* Horizontal Poster Shelves */
+.shelf-section {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.shelf-section:last-child {
+  border-bottom: none;
+}
+
+.shelf-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.shelf-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2328;
+}
+
+.shelf-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: #656d76;
+}
+
+.shelf-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.shelf-arrow {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #333;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.shelf-arrow:hover {
+  border-color: #9a4c18;
+  color: #9a4c18;
+}
+
+.shelf-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.65rem;
+  scroll-snap-type: x mandatory;
+}
+
+.poster-item {
+  flex: 0 0 165px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  scroll-snap-align: start;
+}
+
+.poster-frame {
+  width: 165px;
+  height: 245px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  border: 1px solid #e2e2e2;
+  margin-bottom: 0.5rem;
+}
+
+.poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.18s ease;
+}
+
+.poster-item:hover .poster-frame img {
+  transform: scale(1.03);
+}
+
+.poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.poster-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1f2328;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poster-item:hover .poster-title {
+  color: #9a4c18;
+}
+
+.poster-meta {
+  font-size: 0.8rem;
+  color: #656d76;
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\home\home.html =====
+<main class="home-page">
+  @if (errorMessage()) {
+    <div class="error-banner" role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button
+        type="button"
+        class="banner-close"
+        aria-label="Dismiss error"
+        (click)="clearError()"
+      >
+        Ã—
+      </button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="home-status">Loading movie collections...</p>
+  } @else {
+    @if (featuredMovie(); as hero) {
+      <section class="home-hero">
+        @if (hero.posterUrl) {
+          <img
+            [src]="hero.posterUrl"
+            [alt]="hero.title + ' poster'"
+            class="hero-poster"
+          />
+        }
+        <div class="hero-content">
+          <span class="hero-badge">Featured Spotlight</span>
+          <h1>{{ hero.title }}</h1>
+          <p class="hero-meta">
+            {{ hero.release_year }}
+            @if (hero.runtime) {
+              Â· {{ hero.runtime }} mins
+            }
+            @if (hero.statistics?.tmdb_rating != null) {
+              Â· â˜… {{ hero.statistics.tmdb_rating | number:'1.1-1' }}
+            }
+          </p>
+          @if (hero.overview || hero.synopsis) {
+            <p class="hero-overview">{{ hero.overview || hero.synopsis }}</p>
+          }
+          <div class="hero-actions">
+            <a [routerLink]="['/movies', hero._id]" class="btn-hero-primary">
+              View Movie Details
+            </a>
+            <a [routerLink]="['/movies']" class="btn-hero-secondary">
+              Browse Full Directory
+            </a>
+          </div>
+        </div>
+      </section>
+    }
+
+    @for (row of rows(); track row.title) {
+      <section class="shelf-section">
+        <div class="shelf-header">
+          <div>
+            <h2>{{ row.title }}</h2>
+            <p class="shelf-subtitle">{{ row.subtitle }}</p>
+          </div>
+          <div class="shelf-controls">
+            <button
+              type="button"
+              class="shelf-arrow"
+              aria-label="Scroll left"
+              (click)="scrollRow(track, 'left')"
+            >
+              â€¹
+            </button>
+            <button
+              type="button"
+              class="shelf-arrow"
+              aria-label="Scroll right"
+              (click)="scrollRow(track, 'right')"
+            >
+              â€º
+            </button>
+          </div>
+        </div>
+
+        <div class="shelf-track" #track>
+          @for (movie of row.movies; track movie._id) {
+            <a [routerLink]="['/movies', movie._id]" class="poster-item">
+              <div class="poster-frame">
+                @if (movie.posterUrl) {
+                  <img
+                    [src]="movie.posterUrl"
+                    [alt]="movie.title"
+                    loading="lazy"
+                  />
+                } @else {
+                  <div class="poster-fallback">{{ movie.title }}</div>
+                }
+              </div>
+              <h3 class="poster-title">{{ movie.title }}</h3>
+              <span class="poster-meta">
+                {{ movie.release_year }}
+                @if (movie.statistics?.tmdb_rating != null) {
+                  Â· â˜… {{ movie.statistics.tmdb_rating | number:'1.1-1' }}
+                }
+              </span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  }
+</main>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\home\home.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Home } from './home';
+
+describe('Home', () => {
+  let component: Home;
+  let fixture: ComponentFixture<Home>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Home],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Home);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\home\home.ts =====
+import { ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { MovieService } from '../../services/movie-service';
+import { PosterService } from '../../services/poster-service';
+import { parseApiError } from '../../utils/api-error';
+
+interface MovieRow {
+  title: string;
+  subtitle: string;
+  movies: any[];
+}
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  providers: [PosterService],
+  templateUrl: './home.html',
+  styleUrl: './home.css',
+})
+export class Home implements OnInit {
+  rows = signal<MovieRow[]>([]);
+  featuredMovie = signal<any | null>(null);
+  loading = signal<boolean>(true);
+  errorMessage = signal<string>('');
+
+  private movieService = inject(MovieService);
+  private posterService = inject(PosterService);
+  private changeDetector = inject(ChangeDetectorRef);
+
+  ngOnInit(): void {
+    this.loadHomeRows();
+  }
+
+  private extractMovies(response: any): any[] {
+    if (Array.isArray(response)) {
+      return response;
+    }
+    return response?.movies || response?.results || [];
+  }
+
+  private attachPosters(movies: any[]): void {
+    movies.forEach((movie) => {
+      if (movie.posterUrl) {
+        return;
+      }
+      this.posterService.getPosterUrl(movie.title, movie.release_year).subscribe({
+        next: (url) => {
+          movie.posterUrl = url;
+          this.changeDetector.markForCheck();
+        },
+        error: () => {
+          movie.posterUrl = '';
+        },
+      });
+    });
+  }
+
+  loadHomeRows(): void {
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    forkJoin({
+      popular: this.movieService.getPopularMovies(1),
+      newest: this.movieService.getMoviesDescending(1),
+      family: this.movieService.searchMovies(1, '', 'Family'),
+      horror: this.movieService.searchMovies(1, '', 'Horror'),
+      sciFi: this.movieService.searchMovies(1, '', 'Science Fiction'),
+      action: this.movieService.searchMovies(1, '', 'Action'),
+    }).subscribe({
+      next: (res) => {
+        const popularMovies = this.extractMovies(res.popular);
+        const newestMovies = this.extractMovies(res.newest);
+        const familyMovies = this.extractMovies(res.family);
+        const horrorMovies = this.extractMovies(res.horror);
+        const sciFiMovies = this.extractMovies(res.sciFi);
+        const actionMovies = this.extractMovies(res.action);
+
+        const builtRows: MovieRow[] = [
+          {
+            title: 'Most Popular',
+            subtitle: 'Trending titles across Stream Ledger',
+            movies: popularMovies,
+          },
+          {
+            title: 'Newest Releases',
+            subtitle: 'Sorted from newest to oldest',
+            movies: newestMovies,
+          },
+          {
+            title: 'Family Favourites',
+            subtitle: 'Great picks for all ages',
+            movies: familyMovies,
+          },
+          {
+            title: 'Horror',
+            subtitle: 'Thrills, chills & late-night scares',
+            movies: horrorMovies,
+          },
+          {
+            title: 'Sci-Fi Spotlight',
+            subtitle: 'Future worlds & space epics',
+            movies: sciFiMovies,
+          },
+          {
+            title: 'Action & Adventure',
+            subtitle: 'High-energy picks',
+            movies: actionMovies,
+          },
+        ].filter((row) => row.movies.length > 0);
+
+        builtRows.forEach((row) => this.attachPosters(row.movies));
+
+        if (popularMovies.length > 0) {
+          this.featuredMovie.set(popularMovies[0]);
+        }
+
+        this.rows.set(builtRows);
+        this.loading.set(false);
+      },
+      error: (err) => {
+        this.loading.set(false);
+        this.errorMessage.set(parseApiError(err).message);
+      },
+    });
+  }
+
+  clearError(): void {
+    this.errorMessage.set('');
+  }
+
+  scrollRow(container: HTMLElement, direction: 'left' | 'right'): void {
+    const distance = direction === 'left' ? -560 : 560;
+    container.scrollBy({ left: distance, behavior: 'smooth' });
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movie\movie.css =====
+.movie-detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.movie-detail-info {
+  flex: 1;
+}
+
+.page-title {
+  margin-bottom: 0.6rem;
+  color: #9a4c18;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: #626262;
+}
+
+.movie-rating {
+  color: #8a4b08;
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.genre-list li {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #d5a77d;
+  border-radius: 999px;
+  color: #713e18;
+  font-size: 0.9rem;
+}
+
+.detail-section {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid #dedede;
+}
+
+.detail-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.overview-section p {
+  max-width: 75ch;
+  margin-bottom: 0;
+  color: #4c4c4c;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+}
+
+.facts-grid dt {
+  margin-bottom: 0.25rem;
+  color: #737373;
+  font-size: 0.85rem;
+}
+
+.facts-grid dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.fact-note {
+  display: block;
+  color: #737373;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.detail-section h3 {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.people-line {
+  margin-bottom: 0.75rem;
+}
+
+.cast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cast-list span {
+  color: #737373;
+}
+
+.plain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  padding-left: 1.2rem;
+  margin-bottom: 0;
+}
+
+.loading-message {
+  padding: 2rem 0;
+  color: #666;
+}
+
+.detail-poster,
+.detail-poster-placeholder {
+  width: 130px;
+  height: 195px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.detail-poster {
+  object-fit: cover;
+  border: 1px solid #d0d7de;
+}
+
+.detail-poster-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #656d76;
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+}
+
+
+.similar-list {
+  display: flex;
+  gap: 1rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-left: 0;
+  list-style: none;
+}
+
+.similar-item {
+  display: flex;
+  width: 100%;
+}
+
+.similar-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.similar-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.similar-poster,
+.similar-poster-placeholder {
+  width: 100%;
+  height: 220px;
+  border-radius: 8px 8px 0 0;
+  display: block;
+}
+
+.similar-poster {
+  object-fit: cover;
+}
+
+.similar-poster-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #656d76;
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-bottom: none;
+}
+
+.similar-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1f2328;
+  background-color: #ffffff;
+  border-left: 1px solid #d0d7de;
+  border-right: 1px solid #d0d7de;
+  padding: 0.6rem 0.7rem 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+.similar-caption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.25rem 0.7rem 0.65rem;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.similar-rating {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #8a4b08;
+  margin: 0;
+}
+
+.movie-poster-actions {
+  width: 130px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.movie-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.movie-actions .btn {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.action-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 480px;
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #842029;
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
+  border-radius: 6px;
+}
+
+.action-message.success {
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border-color: #badbcc;
+}
+
+.action-message-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  opacity: 0.75;
+}
+
+.action-message-close:hover {
+  opacity: 1;
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movie\movie.html =====
+@if (movie_list().length > 0) {
+  @for (movie of movie_list(); track movie._id) {
+    <main class="movie-detail container">
+      <div class="movie-detail-header">
+        <div class="movie-poster-actions">
+          @if (posterUrl()) {
+            <img class="detail-poster" [src]="posterUrl()" [alt]="movie.title" />
+          } @else {
+            <div class="detail-poster-placeholder">No poster</div>
+          }
+
+          @if (!isEditing() && authService.isAdmin()) {
+            <div class="movie-actions">
+              <button type="button" class="btn btn-primary" (click)="isEditing.set(true); clearActionMessage()">
+                  Edit
+              </button>
+              <button type="button" class="btn btn-danger" (click)="deleteMovie(movie._id)">
+                Delete
+              </button>
+            </div>
+          }
+
+@if (actionMessage()) {
+            <div class="action-message" [class.success]="actionSuccess()" role="alert">
+              <span>{{ actionMessage() }}</span>
+              <button
+                type="button"
+                class="action-message-close"
+                aria-label="Dismiss message"
+                (click)="clearActionMessage()"
+              >
+                Ã—
+              </button>
+            </div>
+          }
+      </div>
+
+        <header class="movie-detail-info">
+          <p class="page-title">MOVIE DETAILS</p>
+          <h1>{{ movie.title }}</h1>
+          <p class="movie-meta">
+            {{ movie.release_year }} <span aria-hidden="true">Â·</span>
+            {{ formatRuntime(movie.runtime) }}
+            @if (movie.statistics?.tmdb_rating != null) {
+              <span aria-hidden="true">Â·</span>
+              <strong class="movie-rating">â˜… {{ movie.statistics.tmdb_rating | number:'1.1-1' }} / 10</strong>
+            }
+          </p>
+          @if (movie.genres?.length) {
+            <ul class="genre-list" aria-label="Genres">
+              @for (genre of movie.genres; track genre) {
+                <li>{{ genre }}</li>
+              }
+            </ul>
+          }
+        </header>
+      </div>
+
+      @if (isEditing()) {
+        <app-movie-form
+          [movie]="movie"
+          (saved)="onMovieSaved()"
+          (cancelled)="isEditing.set(false)"
+        />
+      } @else {
+        <section class="detail-section overview-section">
+          <h2>Overview</h2>
+          <p>{{ movie.overview || 'No overview available.' }}</p>
+        </section>
+
+        <section class="detail-section">
+          <h2>At a glance</h2>
+          <dl class="facts-grid">
+            <div>
+              <dt>Release year</dt>
+              <dd>{{ movie.release_year || 'Not listed' }}</dd>
+            </div>
+            <div>
+              <dt>Runtime</dt>
+              <dd>{{ formatRuntime(movie.runtime) }}</dd>
+            </div>
+            <div>
+              <dt>TMDB rating</dt>
+              <dd>
+                @if (movie.statistics?.tmdb_rating != null) {
+                  {{ movie.statistics.tmdb_rating }} / 10
+                  @if (movie.statistics?.vote_count != null) {
+                    <span class="fact-note">({{ movie.statistics.vote_count }} votes)</span>
+                  }
+                } @else {
+                  Not rated
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Popularity</dt>
+              <dd>{{ movie.statistics?.popularity != null ? (movie.statistics.popularity | number:'1.1-1') : 'Not listed' }}</dd>
+            </div>
+            <div>
+              <dt>Budget</dt>
+              <dd>{{ movie.statistics?.budget != null ? (movie.statistics.budget | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
+            </div>
+            <div>
+              <dt>Box office</dt>
+              <dd>{{ movie.statistics?.revenue != null ? (movie.statistics.revenue | currency:'USD':'symbol':'1.0-0') : 'Not listed' }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        @if (movie.directors?.length || movie.cast?.length) {
+          <section class="detail-section">
+            <h2>Director & Cast</h2>
+            @if (movie.directors?.length) {
+              <p class="people-line"><strong>Directed by</strong>
+                @for (director of movie.directors; track $index) {
+                  {{ director.name }}@if (!$last) {, }
+                }
+              </p>
+            }
+            @if (movie.cast?.length) {
+              <h3>Cast</h3>
+              <ul class="cast-list">
+                @for (actor of movie.cast; track $index) {
+                  <li>
+                    <strong>{{ actor.name }}</strong>
+                    @if (actor.character) {
+                      <span> as {{ actor.character }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+
+        @if (movie.production_companies?.length) {
+          <section class="detail-section">
+            <h2>Production</h2>
+            <ul class="plain-list">
+              @for (company of movie.production_companies; track $index) {
+                <li>{{ company.name }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        <app-reviews [movieId]="movie._id" [initialReviews]="movie.reviews || []" />
+
+        @if (similar_movies().length > 0) {
+          <section class="detail-section">
+            <h2>Similar Movies</h2>
+            <ul class="similar-list">
+              @for (sim of similar_movies(); track sim._id) {
+                <li class="similar-item">
+                  <a class="similar-link" [routerLink]="['/movies', sim._id]">
+                    @if (sim.posterUrl) {
+                      <img class="similar-poster" [src]="sim.posterUrl" [alt]="sim.title" />
+                    } @else {
+                      <div class="similar-poster-placeholder">No poster</div>
+                    }
+                    <span class="similar-title">{{ sim.title }}</span>
+
+                    <div class="similar-caption">
+                      @if (sim.statistics?.tmdb_rating != null) {
+                        <span class="similar-rating">â˜… {{ sim.statistics.tmdb_rating | number:'1.1-1' }}</span>
+                      }
+                    </div>
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      }
+    </main>
+  }
+} @else {
+  <main class="movie-detail container">
+    @if (actionMessage()) {
+      <p class="action-message" role="alert">{{ actionMessage() }}</p>
+    } @else {
+      <p class="loading-message">Loading movie details...</p>
+    }
+  </main>
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movie\movie.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Movie } from './movie';
+
+describe('Movie', () => {
+  let component: Movie;
+  let fixture: ComponentFixture<Movie>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Movie],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Movie);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movie\movie.ts =====
+import { Component, signal, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MovieService } from '../../services/movie-service';
+import { PosterService } from '../../services/poster-service';
+import { formatRuntime } from '../../utils/format-runtime';
+import { Reviews } from '../reviews/reviews';
+import { MovieForm } from '../movie-form/movie-form';
+import { parseApiError } from '../../utils/api-error';
+import { AuthService } from '../../services/auth-service';
+
+@Component({
+  imports: [CommonModule, Reviews, RouterLink, MovieForm],
+  providers: [MovieService, PosterService],
+  selector: 'app-movie',
+  styleUrl: './movie.css',
+  templateUrl: './movie.html',
+})
+export class Movie {
+  movie_list = signal<any[]>([]);
+  posterUrl = signal<string>('');
+  similar_movies = signal<any[]>([]);
+  isEditing = signal(false);
+  confirmingDelete = signal(false);
+  actionMessage = signal('');
+  actionSuccess = signal(false);
+
+  private movieService = inject(MovieService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private posterService = inject(PosterService);
+  private authService = inject(AuthService);
+  readonly formatRuntime = formatRuntime;
+  private messageTimeout: any;
+
+  ngOnInit() {
+    this.loadMovie();
+  }
+
+  loadMovie() {
+    const id = this.route.snapshot.paramMap.get('id');
+    this.movieService.getMovieById(id).subscribe((response: any) => {
+      this.movie_list.set([response]);
+      this.posterUrl.set('');
+
+      this.posterService.getPosterUrl(response.title, response.release_year)
+        .subscribe((url) => {
+          if (url) {
+            this.posterUrl.set(url);
+          }
+        });
+
+      if (response.genres?.length) {
+        this.loadSimilarMovies(response);
+      }
+    });
+  }
+
+  loadSimilarMovies(currentMovie: any) {
+    const mainGenre = currentMovie.genres[0];
+
+    this.movieService.searchMovies(1, '', mainGenre).subscribe((response: any) => {
+      const movies = response.results || [];
+      const filtered = movies
+        .filter((m: any) => m._id !== currentMovie._id)
+        .slice(0, 4);
+
+      this.similar_movies.set(filtered);
+
+      filtered.forEach((movie: any) => {
+        this.posterService.getPosterUrl(movie.title, movie.release_year)
+          .subscribe((url) => {
+            if (url) {
+              movie.posterUrl = url;
+              this.similar_movies.set([...this.similar_movies()]);
+            }
+          });
+      });
+    });
+  }
+
+ 
+
+ deleteMovie(id: string) {
+    this.confirmingDelete.set(false);
+    this.clearActionMessage();
+
+    this.movieService.deleteMovie(id).subscribe({
+      next: () => {
+        this.showActionMessage('Movie deleted successfully.', true, 1200);
+        setTimeout(() => {
+          this.router.navigate(['/movies']);
+        }, 1200);
+      },
+      error: (err) => {
+        const parsed = parseApiError(err);
+        this.showActionMessage(parsed.message);
+      }
+    });
+  }
+
+  private showActionMessage(msg: string, isSuccess = false, autoHideMs = 5000) {
+    clearTimeout(this.messageTimeout);
+    this.actionSuccess.set(isSuccess);
+    this.actionMessage.set(msg);
+
+    if (autoHideMs > 0) {
+      this.messageTimeout = setTimeout(() => {
+        this.actionMessage.set('');
+      }, autoHideMs);
+    }
+  }
+
+  clearActionMessage() {
+    clearTimeout(this.messageTimeout);
+    this.actionMessage.set('');
+  }
+  
+
+  onMovieSaved() {
+    this.isEditing.set(false);
+    this.loadMovie();
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movie-form\movie-form.css =====
+.form-container {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0.5rem 0;
+}
+
+.form-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.page-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d6efd;
+}
+
+.error-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.error-banner ul {
+  margin: 0.4rem 0 0 1.25rem;
+  padding: 0;
+}
+
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-section {
+  margin: 0;
+  padding: 1rem 0;
+  border: none;
+  border-top: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.form-section legend {
+  padding: 0 0.5rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #343a40;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.form-group label {
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #343a40;
+}
+
+.stats-grid .form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #495057;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  color: #212529;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+
+.form-group input[type="number"]::-webkit-outer-spin-button,
+.form-group input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form-group input[type="number"] {
+  
+  appearance: textfield;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  min-height: 1.85rem;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #084298;
+  background-color: #cfe2ff;
+  border: 1px solid #b6d4fe;
+  border-radius: 999px;
+}
+
+.tag-pill button {
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  color: #084298;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.tag-pill button:hover {
+  color: #dc3545;
+}
+
+.tag-input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.tag-input-row input {
+  flex: 1;
+}
+
+.tag-input-row button {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0d6efd;
+  background-color: #ffffff;
+  border: 1px solid #0d6efd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tag-input-row button:hover {
+  color: #ffffff;
+  background-color: #0d6efd;
+}
+
+
+.btn-save,
+.btn-cancel {
+  padding: 0.6rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-save {
+  color: #ffffff;
+  background-color: #0d6efd;
+  border: 1px solid #0d6efd;
+}
+
+.btn-save:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.btn-cancel {
+  color: #495057;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+}
+
+.btn-cancel:hover {
+  background-color: #e9ecef;
+}
+
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movie-form\movie-form.html =====
+<section class="form-container">
+  <header class="form-header">
+    <p class="page-title">{{ isEditMode() ? 'EDIT MOVIE' : 'ADD MOVIE' }}</p>
+  </header>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input id="title" type="text" name="title" [(ngModel)]="title" required />
+      </div>
+
+      <div class="form-group">
+        <label for="release_year">Release Year</label>
+        <input id="release_year" type="number" name="release_year" [(ngModel)]="release_year" required />
+      </div>
+
+      <div class="form-group">
+        <label for="runtime">Runtime (mins)</label>
+        <input id="runtime" type="number" step="0.1" name="runtime" [(ngModel)]="runtime" required />
+      </div>
+
+      <div class="form-group form-group-full">
+        <label for="overview">Overview</label>
+        <textarea id="overview" name="overview" rows="4" [(ngModel)]="overview" required></textarea>
+      </div>
+
+      <fieldset class="form-section form-group-full">
+        <legend>Statistics</legend>
+        <div class="stats-grid">
+          <div class="form-group">
+            <label for="budget">Budget ($)</label>
+            <input id="budget" type="number" name="budget" [(ngModel)]="budget" />
+          </div>
+          <div class="form-group">
+            <label for="revenue">Revenue ($)</label>
+            <input id="revenue" type="number" name="revenue" [(ngModel)]="revenue" />
+          </div>
+          <div class="form-group">
+            <label for="popularity">Popularity</label>
+            <input id="popularity" type="number" step="0.01" name="popularity" [(ngModel)]="popularity" />
+          </div>
+          <div class="form-group">
+            <label for="tmdb_rating">TMDb Rating</label>
+            <input id="tmdb_rating" type="number" step="0.1" min="0" max="10" name="tmdb_rating" [(ngModel)]="tmdb_rating" />
+          </div>
+          <div class="form-group">
+            <label for="vote_count">Vote Count</label>
+            <input id="vote_count" type="number" name="vote_count" [(ngModel)]="vote_count" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-group">
+        <label>Genres</label>
+        <div class="tag-list">
+          @for (genre of genres(); track $index) {
+            <span class="tag-pill">
+              {{ genre }}
+              <button type="button" (click)="removeItem(genres, $index)">Ã—</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newGenre"
+            [(ngModel)]="newGenre"
+            placeholder="Add genre..."
+            (keydown.enter)="$event.preventDefault(); addTag('genre')"
+          />
+          <button type="button" (click)="addTag('genre')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Directors</label>
+        <div class="tag-list">
+          @for (director of directors(); track $index) {
+            <span class="tag-pill">
+              {{ director }}
+              <button type="button" (click)="removeItem(directors, $index)">Ã—</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newDirector"
+            [(ngModel)]="newDirector"
+            placeholder="Add director..."
+            (keydown.enter)="$event.preventDefault(); addTag('director')"
+          />
+          <button type="button" (click)="addTag('director')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Production Companies</label>
+        <div class="tag-list">
+          @for (company of productionCompanies(); track $index) {
+            <span class="tag-pill">
+              {{ company }}
+              <button type="button" (click)="removeItem(productionCompanies, $index)">Ã—</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newCompany"
+            [(ngModel)]="newCompany"
+            placeholder="Add production company..."
+            (keydown.enter)="$event.preventDefault(); addTag('company')"
+          />
+          <button type="button" (click)="addTag('company')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Keywords</label>
+        <div class="tag-list">
+          @for (keyword of keywords(); track $index) {
+            <span class="tag-pill">
+              {{ keyword }}
+              <button type="button" (click)="removeItem(keywords, $index)">Ã—</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newKeyword"
+            [(ngModel)]="newKeyword"
+            placeholder="Add keyword..."
+            (keydown.enter)="$event.preventDefault(); addTag('keyword')"
+          />
+          <button type="button" (click)="addTag('keyword')">Add</button>
+        </div>
+      </div>
+
+      <div class="form-group form-group-full">
+        <label>Cast</label>
+        <div class="tag-list">
+          @for (member of cast(); track $index) {
+            <span class="tag-pill">
+              <strong>{{ member.name }}</strong> as {{ member.character }}
+              <button type="button" (click)="removeItem(cast, $index)">Ã—</button>
+            </span>
+          }
+        </div>
+        <div class="tag-input-row">
+          <input
+            type="text"
+            name="newActorName"
+            [(ngModel)]="newActorName"
+            placeholder="Actor name..."
+            (keydown.enter)="$event.preventDefault(); addCastMember()"
+          />
+          <input
+            type="text"
+            name="newCharacterName"
+            [(ngModel)]="newCharacterName"
+            placeholder="Character name..."
+            (keydown.enter)="$event.preventDefault(); addCastMember()"
+          />
+          <button type="button" (click)="addCastMember()">Add</button>
+        </div>
+      </div>
+    </div>
+
+   @if (errorMessage()) {
+  <div class="error-banner" role="alert">
+    <p>{{ errorMessage() }}</p>
+    @if (fieldErrors().length > 0) {
+      <ul>
+        @for (field of fieldErrors(); track field) {
+          <li>{{ field }}</li>
+        }
+      </ul>
+    }
+  </div>
+}
+      <button type="submit" class="btn-save">
+        {{ isEditMode() ? 'Save Changes' : 'Create Movie' }}
+      </button>
+
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        Cancel
+      </button>
+  </form>
+</section>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movie-form\movie-form.ts =====
+import { Component, WritableSignal, computed, effect, inject, input, output, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MovieService } from '../../services/movie-service';
+import { parseApiError } from '../../utils/api-error';
+
+@Component({
+  selector: 'app-movie-form',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './movie-form.html',
+  styleUrl: './movie-form.css'
+})
+export class MovieForm {
+  private movieService = inject(MovieService);
+
+  movie = input<any>(null);
+  saved = output<void>();
+  cancelled = output<void>();
+
+  isEditMode = computed(() => !!this.movie()?._id);
+  errorMessage = signal('');
+  fieldErrors = signal<string[]>([]);
+
+
+  title = '';
+  overview = '';
+  release_year: number | null = null;
+  runtime: number | null = null;
+
+  budget: number | null = 0;
+  revenue: number | null = 0;
+  popularity: number | null = 0;
+  tmdb_rating: number | null = 0;
+  vote_count: number | null = 0;
+
+
+  genres = signal<string[]>([]);
+  keywords = signal<string[]>([]);
+  productionCompanies = signal<string[]>([]);
+  directors = signal<string[]>([]);
+
+  
+  cast = signal<{ name: string; character: string }[]>([]);
+
+  private existingFlags: any = {};
+
+
+  newGenre = '';
+  newKeyword = '';
+  newCompany = '';
+  newDirector = '';
+  newActorName = '';
+  newCharacterName = '';
+
+  constructor() {
+    effect(() => {
+      const m = this.movie();
+      if (m) {
+        this.title = m.title || '';
+        this.overview = m.overview || '';
+        this.release_year = m.release_year ?? null;
+        this.runtime = m.runtime ?? null;
+
+        this.budget = m.statistics?.budget ?? 0;
+        this.revenue = m.statistics?.revenue ?? 0;
+        this.popularity = m.statistics?.popularity ?? 0;
+        this.tmdb_rating = m.statistics?.tmdb_rating ?? 0;
+        this.vote_count = m.statistics?.vote_count ?? 0;
+
+        this.genres.set([...(m.genres || [])]);
+        this.keywords.set([...(m.keywords || [])]);
+        this.directors.set(
+          (m.directors || []).map((d: any) => (typeof d === 'string' ? d : d.name))
+        );
+        this.productionCompanies.set(
+          (m.production_companies || []).map((c: any) => (typeof c === 'string' ? c : c.name))
+        );
+        this.cast.set(
+          (m.cast || []).map((member: any) => ({
+            name: member.name || '',
+            character: member.character || ''
+          }))
+        );
+
+        this.existingFlags = m.flags || {};
+      }
+    });
+  }
+
+  addTag(field: 'genre' | 'keyword' | 'company' | 'director') {
+    if (field === 'genre') {
+      this.addItem(this.genres, this.newGenre, () => (this.newGenre = ''));
+    } else if (field === 'keyword') {
+      this.addItem(this.keywords, this.newKeyword, () => (this.newKeyword = ''));
+    } else if (field === 'company') {
+      this.addItem(this.productionCompanies, this.newCompany, () => (this.newCompany = ''));
+    } else if (field === 'director') {
+      this.addItem(this.directors, this.newDirector, () => (this.newDirector = ''));
+    }
+  }
+
+  private addItem(list: WritableSignal<string[]>, value: string, clearFn: () => void) {
+    const trimmed = value.trim();
+    if (trimmed && !list().includes(trimmed)) {
+      list.update(items => [...items, trimmed]);
+    }
+    clearFn();
+  }
+
+  removeItem(list: WritableSignal<any[]>, index: number) {
+    list.update(items => items.filter((_, i) => i !== index));
+  }
+
+  addCastMember() {
+    const name = this.newActorName.trim();
+    const character = this.newCharacterName.trim();
+    if (name && character) {
+      this.cast.update(items => [...items, { name, character }]);
+      this.newActorName = '';
+      this.newCharacterName = '';
+    }
+  }
+
+  onCancel() {
+    this.cancelled.emit();
+  }
+
+onSubmit() {
+    this.errorMessage.set('');
+    this.fieldErrors.set([]);
+
+    const errors: string[] = [];
+
+    if (!this.title.trim()) {
+      errors.push('Title is required.');
+    }
+    if (!this.overview.trim()) {
+      errors.push('Overview is required.');
+    }
+    if (
+      this.release_year === null ||
+      this.release_year === undefined ||
+      Number.isNaN(Number(this.release_year)) ||
+      Number(this.release_year) < 1888
+    ) {
+      errors.push('Please enter a valid release year (1888 or later).');
+    }
+    if (
+      this.runtime === null ||
+      this.runtime === undefined ||
+      Number.isNaN(Number(this.runtime)) ||
+      Number(this.runtime) <= 0
+    ) {
+      errors.push('Runtime must be greater than 0 minutes.');
+    }
+    if (this.genres().length === 0) {
+      errors.push('Please add at least one genre.');
+    }
+    if (this.keywords().length === 0) {
+      errors.push('Please add at least one keyword.');
+    }
+    if (this.productionCompanies().length === 0) {
+      errors.push('Please add at least one production company.');
+    }
+    if (this.directors().length === 0) {
+      errors.push('Please add at least one director.');
+    }
+    if (this.cast().length === 0) {
+      errors.push('Please add at least one cast member.');
+    }
+
+    const toZero = (val: number | null) => Number(val ?? 0);
+    const budget = toZero(this.budget);
+    const revenue = toZero(this.revenue);
+    const popularity = toZero(this.popularity);
+    const tmdbRating = toZero(this.tmdb_rating);
+    const voteCount = toZero(this.vote_count);
+
+    if (budget < 0 || revenue < 0 || popularity < 0 || voteCount < 0) {
+      errors.push('Budget, revenue, popularity, and vote count cannot be negative.');
+    }
+    if (tmdbRating < 0 || tmdbRating > 10) {
+      errors.push('TMDB rating must be between 0 and 10.');
+    }
+
+    if (errors.length > 0) {
+      this.errorMessage.set('Please fix the following errors before saving:');
+      this.fieldErrors.set(errors);
+      return;
+    }
+
+    const payload: any = {
+      title: this.title.trim(),
+      overview: this.overview.trim(),
+      release_year: Number(this.release_year),
+      runtime: Number(this.runtime),
+      production_companies: this.productionCompanies().map(name => ({ name })),
+      genres: this.genres(),
+      keywords: this.keywords(),
+      directors: this.directors().map(name => ({ name })),
+      cast: this.cast(),
+      statistics: {
+        budget,
+        revenue,
+        popularity,
+        tmdb_rating: tmdbRating,
+        vote_count: voteCount
+      },
+      flags: this.existingFlags
+    };
+
+    if (this.isEditMode()) {
+      this.movieService.editMovie(this.movie()._id, payload).subscribe({
+        next: () => this.saved.emit(),
+        error: (err) => this.handleApiError(err)
+      });
+    } else {
+      this.movieService.addMovie(payload).subscribe({
+        next: () => this.saved.emit(),
+        error: (err) => this.handleApiError(err)
+      });
+    }
+  }
+
+ private handleApiError(err: any) {
+  const parsed = parseApiError(err);
+  this.errorMessage.set(parsed.message);
+  this.fieldErrors.set(parsed.fields);
+}
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movies\movies.css =====
+.movie-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+ 
+}
+
+.movie-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 0;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.movie-row:hover {
+  border-color: #0d6efd;
+  background-color: #f8fbff;
+  box-shadow: 0 6px 16px rgba(13, 110, 253, 0.1);
+  transform: translateY(-2px);
+}
+
+.movie-main {
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 0;
+}
+
+.movie-title-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.movie-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.movie-year {
+  font-size: 0.88rem;
+  color: #656d76;
+}
+
+.movie-overview {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #424a53;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+.view-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0d6efd;
+  background-color: #eff6ff;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.movie-row:hover .view-link {
+  background-color: #0d6efd;
+  color: #ffffff;
+}
+
+.movie-poster,
+.movie-poster-placeholder {
+  width: 100px;
+  height: auto;
+  border-radius: 7px 0 0 7px;
+  flex-shrink: 0;
+}
+
+.movie-poster {
+  object-fit: cover;
+}
+
+.movie-poster-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #656d76;
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  padding: 0.5rem;
+}
+
+.movie-stats {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movies\movies.html =====
+<div class="container">
+  @if (authService.isAdmin() && isAdding()) {
+    <app-movie-form (saved)="onMovieAdded()" (cancelled)="isAdding.set(false)" />
+  } @else {
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Movie Directory</h2>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-muted">{{ totalItems }} movies found</span>
+        @if (authService.isAdmin()) {
+          <button type="button" class="btn btn-primary btn-sm" (click)="isAdding.set(true)">
+            Add Movie
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-md-5">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by keyword..."
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="applySearchAndFilter()"
+        />
+      </div>
+      <div class="col-md-4">
+        <select class="form-select" [(ngModel)]="selectedGenre" (change)="applySearchAndFilter()">
+          <option value="">All Genres</option>
+          @for (genre of genres; track genre) {
+            <option [value]="genre">{{ genre }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button class="btn btn-primary w-100" (click)="applySearchAndFilter()">Search</button>
+        <button class="btn btn-outline-secondary" (click)="setMode('all')">Reset</button>
+      </div>
+    </div>
+
+    <div class="mb-4 d-flex flex-wrap gap-2">
+      <button
+        class="btn btn-sm"
+        [class.btn-dark]="activeMode === 'all'"
+        [class.btn-outline-dark]="activeMode !== 'all'"
+        (click)="setMode('all')"
+      >
+        All Movies
+      </button>
+      <button
+        class="btn btn-sm"
+        [class.btn-dark]="activeMode === 'popular'"
+        [class.btn-outline-dark]="activeMode !== 'popular'"
+        (click)="setMode('popular')"
+      >
+        Popular
+      </button>
+      <button
+        class="btn btn-sm"
+        [class.btn-dark]="activeMode === 'descending'"
+        [class.btn-outline-dark]="activeMode !== 'descending'"
+        (click)="setMode('descending')"
+      >
+        Newest Movies
+      </button>
+      <button
+        class="btn btn-sm"
+        [class.btn-dark]="activeMode === 'ascending'"
+        [class.btn-outline-dark]="activeMode !== 'ascending'"
+        (click)="setMode('ascending')"
+      >
+        Older Movies
+      </button>
+      <button
+        class="btn btn-sm"
+        [class.btn-dark]="activeMode === 'has-reviews'"
+        [class.btn-outline-dark]="activeMode !== 'has-reviews'"
+        (click)="setMode('has-reviews')"
+      >
+        Has Reviews
+      </button>
+    </div>
+
+    @if (movie_list.length === 0) {
+      <div class="alert alert-info">No movies matched your search or filter criteria.</div>
+    } @else {
+      <div class="movie-rows">
+        @for (movie of movie_list; track movie._id) {
+          <div class="movie-row" [routerLink]="['/movies', movie._id]">
+            @if (movie.posterUrl) {
+              <img class="movie-poster" [src]="movie.posterUrl" [alt]="movie.title" />
+            } @else {
+              <div class="movie-poster-placeholder">No poster available</div>
+            }
+            <div class="movie-main">
+              <div class="movie-title-line">
+                <h4 class="movie-title">{{ movie.title }}</h4>
+                <span class="movie-year"
+                  >{{ movie.release_year }} Â· {{ formatRuntime(movie.runtime) }}</span
+                >
+              </div>
+              <p class="movie-overview">{{ movie.overview }}</p>
+            </div>
+
+            <div class="movie-stats">
+              <span class="view-link">View details â†’</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="row align-items-center my-4">
+      <div class="col-4">
+        <button class="btn btn-primary" [disabled]="page <= 1" (click)="previousPage()">
+          Previous
+        </button>
+      </div>
+      <div class="col-4 text-center">Page {{ page }} of {{ totalPages }}</div>
+      <div class="col-4 text-end">
+        <button class="btn btn-primary" [disabled]="page >= totalPages" (click)="nextPage()">
+          Next
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movies\movies.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Movies } from './movies';
+
+describe('Movies', () => {
+  let component: Movies;
+  let fixture: ComponentFixture<Movies>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Movies],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Movies);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\movies\movies.ts =====
+import { ChangeDetectorRef, Component, signal } from '@angular/core';
+import { MovieService } from '../../services/movie-service';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { formatRuntime } from '../../utils/format-runtime';
+import { PosterService } from '../../services/poster-service';
+import { MovieForm } from '../movie-form/movie-form';
+import { AuthService } from '../../services/auth-service';
+
+@Component({
+  imports: [FormsModule, RouterModule, MovieForm],
+  providers: [MovieService, PosterService],
+  selector: 'app-movies',
+  styleUrl: './movies.css',
+  templateUrl: './movies.html',
+})
+export class Movies {
+  readonly formatRuntime = formatRuntime;
+  
+  movie_list: any[] = [];
+  page: number = 1;
+  totalPages: number = 1;
+  totalItems: number = 0;
+
+  activeMode: string = 'all';
+  searchQuery: string = '';
+  selectedGenre: string = '';
+  genres: string[] = [
+    'Action', 'Adventure', 'Fantasy', 'Comedy', 'Drama', 'Horror', 'Romance', 'Science Fiction', 'Thriller', 'crime', 'Western', 'Family', 'Animation', 'War', 'Mysetry', 'History'
+  ];
+
+  constructor(
+    protected movieService: MovieService,
+    private posterService: PosterService,
+    private changeDetector: ChangeDetectorRef,
+    private authService: AuthService,
+  ) {}
+
+  ngOnInit(): void {
+    if (sessionStorage['page']) {
+      this.page = Number(sessionStorage['page']);
+    }
+    this.loadMovies();
+  }
+
+  loadMovies(): void {
+    sessionStorage['page'] = this.page;
+    let request;
+
+    switch (this.activeMode) {
+      case 'search':
+        request = this.movieService.searchMovies(
+          this.page,
+          this.searchQuery,
+          this.selectedGenre
+        );
+        break;
+      case 'popular':
+        request = this.movieService.getPopularMovies(this.page);
+        break;
+      case 'descending':
+        request = this.movieService.getMoviesDescending(this.page);
+        break;
+      case 'ascending':
+        request = this.movieService.getMoviesAscending(this.page);
+        break;
+      case 'has-reviews':
+        request = this.movieService.getMoviesWithReviews(this.page);
+        break;
+      default:
+        request = this.movieService.getMovies(this.page);
+        break;
+    }
+
+request.subscribe((response: any) => {
+  if (Array.isArray(response)) {
+    this.movie_list = response;
+  } else {
+    this.movie_list = response.results || [];
+    this.totalItems = response.total_items;
+    this.totalPages = response.total_pages || 1;
+  }
+
+  this.movie_list.forEach((movie) => {
+    this.posterService.getPosterUrl(movie.title, movie.release_year).subscribe((url) => {
+      movie.posterUrl = url;
+      this.changeDetector.markForCheck();
+    });
+  });
+
+  this.changeDetector.markForCheck();
+});
+}
+
+isAdding = signal(false);
+
+onMovieAdded() {
+  this.isAdding.set(false);
+  this.loadMovies(); 
+}
+
+  applySearchAndFilter(): void {
+    if (!this.searchQuery.trim() && !this.selectedGenre.trim()) {
+      this.setMode('all');
+      return;
+    }
+    this.activeMode = 'search';
+    this.page = 1;
+    this.loadMovies();
+  }
+
+  setMode(mode: string): void {
+    this.activeMode = mode;
+    if (mode !== 'search') {
+      this.searchQuery = '';
+      this.selectedGenre = '';
+    }
+    this.page = 1;
+    this.loadMovies();
+  }
+
+  previousPage(): void {
+    if (this.page > 1) {
+      this.page = this.page - 1;
+      this.loadMovies();
+    }
+  }
+
+  nextPage(): void {
+    if (this.page < this.totalPages) {
+      this.page = this.page + 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.loadMovies();
+    }
+  }
+}
+
+
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\navigation\navigation.css =====
+.nav-search {
+  position: relative;
+  width: 340px;
+}
+
+.nav-search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-search-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.nav-search-input {
+  padding-right: 1.85rem;
+  border-radius: 999px;
+}
+
+.nav-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.nav-search-clear {
+  position: absolute;
+  right: 0.55rem;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.nav-search-clear:hover {
+  color: #212529;
+}
+
+.nav-search-btn {
+  border-radius: 999px;
+  font-weight: 500;
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+  flex-shrink: 0;
+}
+
+.nav-search-dropdown {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  width: 340px;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 1050;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.nav-search-status {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  color: #6c757d;
+}
+
+.nav-search-status.error {
+  color: #842029;
+}
+
+.nav-search-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+
+.nav-search-item:last-child {
+  border-bottom: none;
+}
+
+.nav-search-item:hover {
+  background-color: #fdf6ef;
+}
+
+.nav-search-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.nav-search-meta {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 0.75rem;
+  flex-shrink: 0;
+}
+
+.nav-user-greeting {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+.nav-auth-btn {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\navigation\navigation.html =====
+<nav class="navbar navbar-expand-sm bg-primary navbar-dark fixed-top px-3">
+  <a class="navbar-brand">Stream Ledger</a>
+  <ul class="navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link" 
+         [routerLink]="['/']" 
+         routerLinkActive="active" 
+         [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" 
+         [routerLink]="['/movies']" 
+         routerLinkActive="active">Movies</a>
+    </li>
+  </ul>
+ <div class="nav-search me-auto">
+    <form class="nav-search-form" (ngSubmit)="onSearchSubmit($event)" role="search">
+      <div class="nav-search-input-wrap">
+        <input
+          type="search"
+          class="form-control form-control-sm nav-search-input"
+          placeholder="Search movies by title..."
+          aria-label="Search movies by title"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchInput($event)"
+          (focus)="searchResults().length > 0 || searchError() ? dropdownOpen.set(true) : null"
+          name="navSearch"
+          autocomplete="off"
+        />
+        @if (searchQuery()) {
+          <button
+            type="button"
+            class="nav-search-clear"
+            aria-label="Clear search"
+            (click)="clearSearch()"
+          >
+            Ã—
+          </button>
+        }
+      </div>
+      <button type="submit" class="btn btn-light btn-sm nav-search-btn" [disabled]="searching()">
+        Search
+      </button>
+    </form>
+
+    @if (dropdownOpen()) {
+      <div class="nav-search-dropdown" role="listbox">
+        @if (searching()) {
+          <p class="nav-search-status">Searching...</p>
+        } @else if (searchError()) {
+          <p class="nav-search-status error">{{ searchError() }}</p>
+        } @else {
+          @for (movie of searchResults(); track movie._id) {
+            <button
+              type="button"
+              class="nav-search-item"
+              (click)="selectMovie(movie)"
+            >
+              <span class="nav-search-title">{{ movie.title }}</span>
+              <span class="nav-search-meta">
+                {{ movie.release_year }}
+                @if (movie.statistics?.tmdb_rating != null) {
+                  Â· â˜… {{ movie.statistics.tmdb_rating | number:'1.1-1' }}
+                }
+              </span>
+            </button>
+          }
+        }
+      </div>
+    }
+  </div>
+  <div class="nav-auth">
+  @if (authService.isLoggedIn()) {
+    <span class="nav-user-greeting">Hi, {{ authService.currentUser() }}</span>
+    <button
+      type="button"
+      class="btn btn-outline-light btn-sm rounded-pill px-3 nav-auth-btn"
+      (click)="logout()"
+    >
+      Log Out
+    </button>
+  } @else {
+    <a
+      [routerLink]="['/login']"
+      class="btn btn-light btn-sm rounded-pill px-3 nav-auth-btn"
+    >
+      Log In
+    </a>
+  }
+</div>
+</nav>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\navigation\navigation.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Navigation } from './navigation';
+
+describe('Navigation', () => {
+  let component: Navigation;
+  let fixture: ComponentFixture<Navigation>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Navigation],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Navigation);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\navigation\navigation.ts =====
+import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule, RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { MovieService } from '../../services/movie-service';
+import { parseApiError } from '../../utils/api-error';
+import { AuthService } from '../../services/auth-service';
+
+@Component({
+  imports: [CommonModule, FormsModule, RouterModule, RouterLink],
+  selector: 'app-navigation',
+  styleUrl: './navigation.css',
+  templateUrl: './navigation.html',
+})
+export class Navigation {
+  searchQuery = signal<string>('');
+  searchResults = signal<any[]>([]);
+  searching = signal<boolean>(false);
+  searchError = signal<string>('');
+  dropdownOpen = signal<boolean>(false);
+
+  private movieService = inject(MovieService);
+  private router = inject(Router);
+  private elementRef = inject(ElementRef);
+  authService = inject(AuthService);
+
+  logout(): void {
+    this.authService.logout().subscribe(() => {
+      this.router.navigate(['/']);
+    });
+  }
+
+  onSearchInput(value: string): void {
+    this.searchQuery.set(value);
+    if (!value.trim()) {
+      this.clearSearch();
+    }
+  }
+
+  onSearchSubmit(event: Event): void {
+    event.preventDefault();
+    const trimmed = this.searchQuery().trim();
+    if (!trimmed) {
+      return;
+    }
+
+    this.searching.set(true);
+    this.searchError.set('');
+    this.dropdownOpen.set(true);
+
+    this.movieService.getMovieByTitle(trimmed).subscribe({
+      next: (response: any) => {
+        this.searching.set(false);
+        const results = Array.isArray(response)
+          ? response
+          : response?.results || (response?._id ? [response] : []);
+
+        this.searchResults.set(results);
+        if (results.length === 0) {
+          this.searchError.set('No matching movies found.');
+        }
+      },
+      error: (err: HttpErrorResponse) => {
+        this.searching.set(false);
+        this.searchResults.set([]);
+        if (err.status === 404) {
+          this.searchError.set('No matching movies found.');
+        } else {
+          this.searchError.set(parseApiError(err).message);
+        }
+      },
+    });
+  }
+
+
+  clearSearch(): void {
+    this.searchQuery.set('');
+    this.searchResults.set([]);
+    this.searchError.set('');
+    this.searching.set(false);
+    this.dropdownOpen.set(false);
+  }
+
+  getMovieId(movie: any): string {
+    if (!movie) return '';
+    if (typeof movie._id === 'string') return movie._id;
+    if (movie._id?.$oid) return movie._id.$oid;
+    return movie.id || '';
+  }
+
+  selectMovie(movie: any): void {
+    const id = this.getMovieId(movie);
+    this.clearSearch();
+    if (id) {
+      this.router.navigate(['/movies', id]);
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as Node | null;
+    if (target && !this.elementRef.nativeElement.contains(target)) {
+      this.dropdownOpen.set(false);
+    }
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\reviews\reviews.css =====
+
+.reviews-section {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid #dedede;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reviews-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.section-count {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #713e18;
+  background-color: #fdf6ef;
+  border: 1px solid #d5a77d;
+  border-radius: 999px;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 600px;
+  margin-bottom: 2rem;
+  padding: 1.15rem;
+  background-color: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+.review-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.review-form textarea,
+.review-edit-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.review-form textarea:focus,
+.review-edit-form textarea:focus {
+  outline: none;
+  border-color: #9a4c18;
+}
+
+.review-form > button[type="submit"] {
+  align-self: flex-start;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #9a4c18;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.review-form > button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.star-input {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.star-input legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.star-input div {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.star-input label {
+  flex-direction: row;
+  cursor: pointer;
+  margin: 0;
+}
+
+.star-input input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.star-input span {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #d1d5db;
+  transition: color 0.12s ease;
+}
+
+.star-input span.selected {
+  color: #d97706;
+}
+
+.review-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #842029;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; 
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-snap-type: x mandatory;
+}
+
+.review {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.15rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  scroll-snap-align: start;
+}
+
+.review-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.review-rating {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #8a4b08;
+  flex-shrink: 0;
+}
+
+.review > p {
+  margin: 0 0 auto;
+  color: #3d3d3d;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.no-reviews {
+  color: #666;
+  font-style: italic;
+}
+
+.review-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.review-actions button {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid #dee2e6;
+  background: #f8f9fa;
+}
+
+.review-actions .btn-review-edit {
+  color: #0d6efd;
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.review-actions .btn-review-save {
+  color: #ffffff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.review-actions .btn-review-save:hover:not(:disabled) {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.review-actions .btn-review-save:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.review-actions .btn-review-delete {
+  color: #dc3545;
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.review-delete-confirm {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: #fff3cd;
+  border: 1px solid #ffe69c;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #664d03;
+}
+
+.review-delete-confirm .review-actions {
+  margin-top: 0.45rem;
+}
+
+.review-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.review-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\reviews\reviews.html =====
+<section class="detail-section reviews-section">
+  <h2>Audience reviews <span class="section-count">{{ review_list().length }}</span></h2>
+@if (authService.isLoggedIn()) {
+  <form class="review-form" [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+    <div class="review-form-row">
+      <fieldset class="star-input">
+        <legend>Rating</legend>
+        <div>
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <label [attr.aria-label]="star + ' out of 5 stars'">
+              <input type="radio" formControlName="stars" [value]="star" />
+              <span [class.selected]="star <= (reviewForm.controls['stars'].value || 0)">â˜…</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+    </div>
+
+    <label>
+      Comment
+      <textarea
+        formControlName="comment"
+        rows="4"
+        maxlength="1000"
+      ></textarea>
+    </label>
+
+    @if (isInvalid('comment')) {
+      <p class="review-error" role="alert">Review comment is required (minimum 5 characters).</p>
+    }
+    @if (isInvalid('stars')) {
+      <p class="review-error" role="alert">Please select a star rating.</p>
+    }
+
+    @if (errorMessage()) {
+      <div class="error-banner" role="alert">
+        <div class="error-banner-header">
+          <p>{{ errorMessage() }}</p>
+          <button
+            type="button"
+            class="banner-close"
+            aria-label="Dismiss error"
+            (click)="errorMessage.set(''); fieldErrors.set([])"
+          >
+            Ã—
+          </button>
+        </div>
+        @if (fieldErrors().length > 0) {
+          <ul>
+            @for (field of fieldErrors(); track field) {
+              <li>{{ field }}</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    @if (successMessage()) {
+      <div class="success-banner" role="status">
+        <span>{{ successMessage() }}</span>
+        <button
+          type="button"
+          class="banner-close"
+          aria-label="Dismiss message"
+          (click)="successMessage.set('')"
+        >
+          Ã—
+        </button>
+      </div>
+    }
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Submitting...' : 'Submit review' }}
+    </button>
+  </form>
+}
+  <div class="review-list" tabindex="0" aria-label="Audience reviews, scroll horizontally">
+    @if (review_list().length) {
+      @for (review of review_list(); track review._id || $index) {
+        <article class="review">
+          @if (editingReviewId() === review._id) {
+            <form class="review-edit-form" [formGroup]="editForm" (ngSubmit)="saveEdit(review._id)">
+              <div class="review-heading">
+                <h3>{{ review.username || review.name }}</h3>
+              </div>
+
+              <fieldset class="star-input">
+                <legend>Rating</legend>
+                <div>
+                  @for (star of [1, 2, 3, 4, 5]; track star) {
+                    <label [attr.aria-label]="star + ' out of 5 stars'">
+                      <input type="radio" formControlName="stars" [value]="star" />
+                      <span [class.selected]="star <= (editForm.controls['stars'].value || 0)">â˜…</span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+
+              <label>
+                Comment
+                <textarea
+                  formControlName="comment"
+                  rows="3"
+                  maxlength="1000"
+                ></textarea>
+              </label>
+
+              @if (isEditInvalid('comment')) {
+                <p class="review-error" role="alert">Review comment is required (minimum 5 characters).</p>
+              }
+              @if (isEditInvalid('stars')) {
+                <p class="review-error" role="alert">Please select a star rating.</p>
+              }
+
+              @if (reviewActionError()?.reviewId === review._id) {
+                <div class="error-banner" role="alert">
+                  <div class="error-banner-header">
+                    <p>{{ reviewActionError()?.message }}</p>
+                    <button
+                      type="button"
+                      class="banner-close"
+                      aria-label="Dismiss error"
+                      (click)="clearReviewActionError()"
+                    >
+                      Ã—
+                    </button>
+                  </div>
+                  @if (reviewActionError()?.fields?.length) {
+                    <ul>
+                      @for (field of reviewActionError()!.fields; track field) {
+                        <li>{{ field }}</li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
+
+              <div class="review-actions">
+                <button type="submit" class="btn-review-save" [disabled]="savingEdit()">
+                  {{ savingEdit() ? 'Saving...' : 'Save' }}
+                </button>
+                <button type="button" class="btn-review-cancel" (click)="cancelEdit()">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="review-heading">
+              <h3>{{ review.username || review.name }}</h3>
+              <span class="review-rating" [attr.aria-label]="review.stars + ' out of 5 stars'">
+                {{ review.stars }} / 5
+              </span>
+            </div>
+
+            <p>{{ review.comment }}</p>
+
+            @if (review._id && canModifyReview(review)) {              
+              @if (confirmingDeleteId() === review._id) {
+                <div class="review-delete-confirm" role="alert">
+                  <span>Delete this review?</span>
+                  <div class="review-actions">
+                    <button
+                      type="button"
+                      class="btn-review-delete"
+                      [disabled]="deletingReviewId() === review._id"
+                      (click)="confirmDelete(review._id)"
+                    >
+                      {{ deletingReviewId() === review._id ? 'Deleting...' : 'Confirm' }}
+                    </button>
+                    <button type="button" class="btn-review-cancel" (click)="cancelDelete()">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                <div class="review-actions">
+                  <button type="button" class="btn-review-edit" (click)="startEdit(review)">
+                    Edit
+                  </button>
+                  <button type="button" class="btn-review-delete" (click)="promptDelete(review._id)">
+                    Delete
+                  </button>
+                </div>
+              }
+            }
+
+            @if (reviewActionError()?.reviewId === review._id) {
+              <div class="error-banner" role="alert">
+                <div class="error-banner-header">
+                  <p>{{ reviewActionError()?.message }}</p>
+                  <button
+                    type="button"
+                    class="banner-close"
+                    aria-label="Dismiss error"
+                    (click)="clearReviewActionError()"
+                  >
+                    Ã—
+                  </button>
+                </div>
+              </div>
+            }
+          }
+        </article>
+      }
+    } @else {
+      <p class="no-reviews">Be the first to review this movie.</p>
+    }
+  </div>
+</section>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\components\reviews\reviews.ts =====
+import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ReviewService } from '../../services/review-service';
+import { parseApiError } from '../../utils/api-error';
+import { AuthService } from '../../services/auth-service';
+
+@Component({
+  imports: [CommonModule, ReactiveFormsModule],
+  providers: [ReviewService],
+  selector: 'app-reviews',
+  styleUrl: './reviews.css',
+  templateUrl: './reviews.html',
+})
+export class Reviews implements OnInit {
+  @Input() movieId = '';
+  @Input() initialReviews: any[] = [];
+
+  review_list = signal<any[]>([]);
+
+  submitting = signal<boolean>(false);
+  errorMessage = signal<string>('');
+  fieldErrors = signal<string[]>([]);
+  successMessage = signal<string>('');
+
+  editingReviewId = signal<string | null>(null);
+  savingEdit = signal<boolean>(false);
+  confirmingDeleteId = signal<string | null>(null);
+  deletingReviewId = signal<string | null>(null);
+  reviewActionError = signal<{ reviewId: string; message: string; fields: string[] } | null>(null);
+
+  reviewForm!: FormGroup;
+  editForm!: FormGroup;
+
+  private formBuilder = inject(FormBuilder);
+  private reviewService = inject(ReviewService);
+  private authService = inject(AuthService);
+  ngOnInit(): void {
+    this.review_list.set(this.initialReviews || []);
+
+    this.reviewForm = this.formBuilder.group({
+      comment: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]],
+      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]]
+    });
+
+    this.editForm = this.formBuilder.group({
+      comment: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]],
+      stars: [null, [Validators.required, Validators.min(1), Validators.max(5)]]
+    });
+
+    if (this.movieId) {
+      this.getReviews();
+    }
+  }
+
+  onSubmit(): void {
+    this.reviewForm.markAllAsTouched();
+    if (this.reviewForm.invalid) {
+      return;
+    }
+
+    this.submitting.set(true);
+    this.errorMessage.set('');
+    this.fieldErrors.set([]);
+    this.successMessage.set('');
+
+    this.reviewService.addReview(this.movieId, this.reviewForm.value).subscribe({
+      next: (response: any) => {
+        this.reviewForm.reset({ comment: '', stars: null });
+        this.submitting.set(false);
+        this.successMessage.set(response?.message || 'Review added successfully.');
+        this.getReviews();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.submitting.set(false);
+        const parsed = parseApiError(err);
+        this.errorMessage.set(parsed.message);
+        this.fieldErrors.set(parsed.fields);
+      }
+    });
+  }
+
+  getReviews(): void {
+    this.reviewService.getAllReviews(this.movieId, 1, 1000).subscribe({
+      next: (response: any) => {
+        this.review_list.set(response.results || []);
+      },
+      error: (err: HttpErrorResponse) => {
+        if (this.review_list().length === 0) {
+          const parsed = parseApiError(err);
+          this.errorMessage.set(parsed.message);
+          this.fieldErrors.set(parsed.fields);
+        }
+      }
+    });
+  }
+
+  startEdit(review: any): void {
+    this.confirmingDeleteId.set(null);
+    this.reviewActionError.set(null);
+    this.editingReviewId.set(review._id);
+    this.editForm.reset({
+      comment: review.comment ?? '',
+      stars: review.stars ?? null
+    });
+  }
+
+  cancelEdit(): void {
+    this.editingReviewId.set(null);
+    this.reviewActionError.set(null);
+  }
+
+  saveEdit(reviewId: string): void {
+    this.editForm.markAllAsTouched();
+    if (this.editForm.invalid) {
+      return;
+    }
+
+    this.savingEdit.set(true);
+    this.reviewActionError.set(null);
+
+    this.reviewService.editReview(this.movieId, reviewId, this.editForm.value).subscribe({
+      next: () => {
+        this.savingEdit.set(false);
+        this.editingReviewId.set(null);
+        this.getReviews();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.savingEdit.set(false);
+        const parsed = parseApiError(err);
+        this.reviewActionError.set({
+          reviewId,
+          message: parsed.message,
+          fields: parsed.fields
+        });
+      }
+    });
+  }
+
+  promptDelete(reviewId: string): void {
+    this.editingReviewId.set(null);
+    this.reviewActionError.set(null);
+    this.confirmingDeleteId.set(reviewId);
+  }
+
+  cancelDelete(): void {
+    this.confirmingDeleteId.set(null);
+    this.reviewActionError.set(null);
+  }
+
+  confirmDelete(reviewId: string): void {
+    this.deletingReviewId.set(reviewId);
+    this.reviewActionError.set(null);
+
+    this.reviewService.deleteReview(this.movieId, reviewId).subscribe({
+      next: () => {
+        this.deletingReviewId.set(null);
+        this.confirmingDeleteId.set(null);
+        this.getReviews();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.deletingReviewId.set(null);
+        this.confirmingDeleteId.set(null);
+        const parsed = parseApiError(err);
+        this.reviewActionError.set({
+          reviewId,
+          message: parsed.message,
+          fields: parsed.fields
+        });
+      }
+    });
+  }
+
+  clearReviewActionError(): void {
+    this.reviewActionError.set(null);
+  }
+
+  isInvalid(control: 'comment' | 'stars'): boolean {
+    const formControl = this.reviewForm.controls[control];
+    return formControl.invalid && formControl.touched;
+  }
+
+  isEditInvalid(control: 'comment' | 'stars'): boolean {
+    const formControl = this.editForm.controls[control];
+    return formControl.invalid && formControl.touched;
+  }
+
+  canModifyReview(review: any): boolean {
+  if (!this.authService.isLoggedIn()) return false;
+  return (
+    this.authService.currentUser().trim().toLowerCase() ===
+    (review?.username || '').trim().toLowerCase()
+  );
+}
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\auth-service.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { AuthService } from './auth-service';
+
+describe('AuthService', () => {
+  let service: AuthService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(AuthService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\auth-service.ts =====
+import { Injectable, signal } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { tap } from 'rxjs';
+import { API_HOST } from '../utils/constants';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+  private baseUrl = API_HOST + '/api/v1.0';
+
+  isLoggedIn = signal<boolean>(!!localStorage.getItem('token'));
+  currentUser = signal<string>(localStorage.getItem('username') || '');
+  isAdmin = signal<boolean>(this.readAdminFromToken());
+
+  constructor(private http: HttpClient) {}
+
+  login(username: string, password: string) {
+    const credentials = btoa(username + ':' + password);
+    const headers = new HttpHeaders({
+      'Authorization': 'Basic ' + credentials
+    });
+
+    return this.http.get<any>(this.baseUrl + '/login', { headers }).pipe(
+      tap((response) => {
+        if (response?.token) {
+          localStorage.setItem('token', response.token);
+          localStorage.setItem('username', response.username || username);
+          this.isLoggedIn.set(true);
+          this.currentUser.set(response.username || username);
+          this.isAdmin.set(
+          response.admin !== undefined ? Boolean(response.admin) : this.readAdminFromToken()
+        );}
+      })
+    );
+  }
+
+  register(userData: { name: string; username: string; email: string; password: string }) {
+    return this.http.post<any>(this.baseUrl + '/register', userData);
+  }
+
+  logout() {
+    const token = localStorage.getItem('token') || '';
+    const headers = new HttpHeaders({
+      'x-access-token': token,
+    });
+
+    return this.http.get<any>(this.baseUrl + '/logout', { headers }).pipe(
+      tap({
+        next: () => this.clearSession(),
+        error: () => this.clearSession(),
+      })
+    );
+  }
+
+  private readAdminFromToken(): boolean {
+  const token = localStorage.getItem('token');
+  if (!token) return false;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return Boolean(payload?.admin);
+  } catch {
+    return localStorage.getItem('admin') === 'true';
+  }
+}
+
+  clearSession(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+    this.isLoggedIn.set(false);
+    this.currentUser.set('');
+    this.isAdmin.set(false);
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\movie-service.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { WebService } from './web-service';
+
+describe('WebService', () => {
+  let service: WebService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(WebService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\movie-service.ts =====
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { API_HOST } from '../utils/constants';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class MovieService {
+  private baseUrl = API_HOST + '/api/v1.0/movies';
+  pageSize: number = 10;
+  constructor(private http: HttpClient) {}
+
+  getMovies(page: number) {
+    return this.http.get<any>(this.baseUrl + '?page_num=' + page + '&per_page=' + this.pageSize);
+  }
+
+  getMovieById(id: any) {
+    return this.http.get<any>(this.baseUrl + '/' + id);
+  }
+
+  searchMovies(page: number, keyword: string, genre: string) {
+    let url = this.baseUrl + '/search?page_num=' + page + '&per_page=' + this.pageSize;
+
+    if (keyword && keyword.trim() !== '') {
+      url += '&keyword=' + keyword.trim();
+    }
+
+    if (genre && genre.trim() !== '') {
+      url += '&genre=' + genre.trim();
+    }
+
+    return this.http.get<any>(url);
+  }
+
+  getMoviesDescending(page: number) {
+    return this.http.get<any>(
+      this.baseUrl + '/descending?page_num=' + page + '&per_page=' + this.pageSize
+    );
+  }
+
+  getMoviesAscending(page: number) {
+    return this.http.get<any>(
+      this.baseUrl + '/ascending?page_num=' + page + '&per_page=' + this.pageSize
+    );
+  }
+
+  getPopularMovies(page: number) {
+    return this.http.get<any>(
+      this.baseUrl + '/popular?page_num=' + page + '&per_page=' + this.pageSize
+    );
+  }
+
+  getMoviesWithReviews(page: number) {
+    return this.http.get<any>(
+      this.baseUrl + '/has-reviews?page_num=' + page + '&per_page=' + this.pageSize
+    );
+  }
+
+ getMovieByTitle(title: string) {
+  return this.http.get<any>(`${this.baseUrl}/title`, {
+    params: { title },
+  });
+}
+
+  addMovie(movieData: any) {
+    const token = localStorage.getItem('token') || '';
+    const headers = new HttpHeaders({
+      'x-access-token': token
+    });
+
+    return this.http.post<any>(this.baseUrl, movieData, { headers: headers });
+  }
+
+  editMovie(id: string, movieData: any) {
+    const token = localStorage.getItem('token') || '';
+    const headers = new HttpHeaders({
+      'x-access-token': token
+    });
+
+    return this.http.patch<any>(this.baseUrl + '/' + id, movieData, { headers: headers });
+  }
+
+  deleteMovie(id: string) {
+    const token = localStorage.getItem('token') || '';
+    const headers = new HttpHeaders({
+      'x-access-token': token
+    });
+
+    return this.http.delete<any>(this.baseUrl + '/' + id, { headers: headers });
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\poster-service.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { PosterService } from './poster-service';
+
+describe('PosterService', () => {
+  let service: PosterService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(PosterService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\poster-service.ts =====
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, of } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class PosterService {
+  private http = inject(HttpClient);
+  private apiKey = '6762a8a9';
+  private baseUrl = 'https://www.omdbapi.com/';
+  private cache = new Map<string, string | null>();
+
+  getPosterUrl(title: string, year: number): Observable<string | null> {
+    if (!title) {
+      return of(null);
+    }
+
+    const cacheKey = `${title.trim().toLowerCase()}_${year ?? ''}`;
+    if (this.cache.has(cacheKey)) {
+      return of(this.cache.get(cacheKey) ?? null);
+    }
+
+    let url = `${this.baseUrl}?apikey=${this.apiKey}&t=${encodeURIComponent(title.trim())}`;
+    if (year) {
+      url += `&y=${year}`;
+    }
+
+    return this.http.get<any>(url).pipe(
+      map((res) =>
+        res?.Response === 'True' && res?.Poster && res.Poster !== 'N/A' ? res.Poster : null
+      ),
+      tap((posterUrl) => this.cache.set(cacheKey, posterUrl)),
+      catchError(() => of(null))
+    );
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\review-service.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { ReviewService } from './review-service';
+
+describe('ReviewService', () => {
+  let service: ReviewService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ReviewService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\services\review-service.ts =====
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { API_HOST } from '../utils/constants';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ReviewService {
+  pageSize: number = 10;
+  private baserUrl = API_HOST + '/api/v1.0/movies';
+
+  constructor(private http: HttpClient) {}
+
+  addReview(movieId: string, reviewData: any) {
+    const token = localStorage.getItem('token') || '';
+    const headers = new HttpHeaders({
+      'x-access-token': token
+    });
+
+    return this.http.post<any>(
+      this.baserUrl + '/' + movieId + '/reviews',
+      reviewData,
+      { headers: headers }
+    );
+  }
+
+  getAllReviews(movieId: string, page: number, pageSize: number = this.pageSize) {
+    return this.http.get<any>(
+      this.baserUrl + '/' + movieId + '/reviews?page_num=' +
+      page + '&per_page=' + pageSize
+    );
+  }
+
+  getReview(movieId: string, reviewId: string) {
+    return this.http.get<any>(
+      this.baserUrl + '/' + movieId + '/reviews/' + reviewId
+    );
+  }
+
+  getMovieReviewStats(movieId: string) {
+    return this.http.get<any>(
+      this.baserUrl + '/' + movieId + '/reviews/stats'
+    );
+  }
+
+  editReview(movieId: string, reviewId: string, reviewData: any) {
+    const token = localStorage.getItem('token') || '';
+    const headers = new HttpHeaders({
+      'x-access-token': token
+    });
+
+    return this.http.patch<any>(
+      this.baserUrl + '/' + movieId + '/reviews/' + reviewId,
+      reviewData,
+      { headers: headers }
+    );
+  }
+
+  deleteReview(movieId: string, reviewId: string) {
+    const token = localStorage.getItem('token') || '';
+    const headers = new HttpHeaders({
+      'x-access-token': token
+    });
+
+    return this.http.delete<any>(
+      this.baserUrl + '/' + movieId + '/reviews/' + reviewId,
+      { headers: headers }
+    );
+  }
+}
+
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\utils\api-error.ts =====
+export interface ParsedApiError {
+  message: string;
+  fields: string[];
+}
+
+export function parseApiError(err: any): ParsedApiError {
+  const status = err?.status;
+  const backendMsg: string = err?.error?.error || err?.error?.message || '';
+  const msg = backendMsg.toLowerCase();
+  const fields: string[] = Array.isArray(err?.error?.fields) ? err.error.fields : [];
+
+  switch (status) {
+    case 400:
+      return {
+        message: backendMsg || 'Invalid data submitted. Please check your inputs.',
+        fields,
+      };
+
+    case 401:
+      if (msg.includes('bad username') || msg.includes('bad password')) {
+        return { message: 'Invalid username or password. Please try again.', fields: [] };
+      }
+      if (msg.includes('authen')) {
+        return { message: 'Please enter both your username and password to log in.', fields: [] };
+      }
+      if (msg.includes('cancel')) {
+        return { message: 'Your session has been logged out. Please log in again.', fields: [] };
+      }
+
+      return {
+        message: backendMsg || 'You must be logged in to perform this action.',
+        fields: [],
+      };
+
+    case 404:
+      if (msg.includes('movie')) {
+        return { message: 'This movie could not be found.', fields: [] };
+      }
+      if (msg.includes('user')) {
+        return { message: 'Your user account could not be found. Please log in again.', fields: [] };
+      }
+      return {
+        message: backendMsg || 'The requested item could not be found.',
+        fields: [],
+      };
+
+    case 500:
+      return {
+        message: 'Server error. Please try again later.',
+        fields: [],
+      };
+
+    default:
+      return {
+        message: backendMsg,
+        fields,
+      };
+  }
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\utils\constants.ts =====
+export const API_HOST = 'http://localhost:5000';
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\utils\format-runtime.spec.ts =====
+import { formatRuntime } from './format-runtime';
+
+describe('formatRuntime', () => {
+  it('formats a runtime as hours and minutes', () => {
+    expect(formatRuntime(162)).toBe('2 hours and 42 mins');
+  });
+
+  it('omits zero minutes and handles missing values', () => {
+    expect(formatRuntime(60)).toBe('1 hour');
+    expect(formatRuntime(null)).toBe('Not listed');
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\utils\format-runtime.ts =====
+export function formatRuntime(runtime: number | null | undefined): string {
+  if (runtime == null || !Number.isFinite(runtime)) {
+    return 'Not listed';
+  }
+
+  const totalMinutes = Math.round(runtime);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const hourText = `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+  const minuteText = `${minutes} ${minutes === 1 ? 'min' : 'mins'}`;
+
+  if (hours === 0) {
+    return minuteText;
+  }
+
+  return minutes === 0 ? hourText : `${hourText} and ${minuteText}`;
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\app.config.ts =====
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { provideHttpClient } from '@angular/common/http';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideHttpClient()
+  ]
+};
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\app.css =====
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\app.html =====
+<app-navigation></app-navigation>
+<div style="padding-top: 70px;">
+  <router-outlet></router-outlet>
+</div>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\app.routes.ts =====
+import { Routes } from '@angular/router';
+import { Movies } from './components/movies/movies';
+import { Movie } from './components/movie/movie';
+import { MovieForm } from './components/movie-form/movie-form';
+import { Home } from './components/home/home';
+import { Auth } from './components/auth/auth';
+
+export const routes: Routes = [
+    {
+        path: '',
+        component: Home,
+    },
+    {
+        path: 'movies',
+        component: Movies,
+    },
+    {
+        path: 'movies/:id/edit',
+        component: MovieForm,
+    },
+    {
+        path: 'movies/:id',
+        component: Movie,
+    },
+    {
+        path: 'login',
+        component: Auth,
+    },
+    {
+        path: 'register',
+        component: Auth,
+    }
+];
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\app.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    })
+      .compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, moviesFE');
+  });
+});
+
+===== C:\Users\abbyr\Repos\moviesFE\src\app\app.ts =====
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Movies } from './components/movies/movies';
+import { Navigation } from './components/navigation/navigation';
+
+@Component({
+  imports: [RouterOutlet, Movies, Navigation],
+  selector: 'app-root',
+  styleUrl: './app.css',
+  templateUrl: './app.html',
+})
+export class App {
+  protected readonly title = signal('moviesFE');
+}
+
+===== C:\Users\abbyr\Repos\moviesFE\src\index.html =====
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MoviesFE</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
+
+===== C:\Users\abbyr\Repos\moviesFE\src\main.ts =====
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
+
+bootstrapApplication(App, appConfig)
+  .catch((err) => console.error(err));
+
+===== C:\Users\abbyr\Repos\moviesFE\src\styles.css =====
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.error-banner,
+.success-banner {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.88rem;
+  border-radius: 6px;
+}
+
+.error-banner {
+  color: #842029;
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
+}
+
+.success-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border: 1px solid #badbcc;
+}
+
+.error-banner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.error-banner p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.error-banner ul {
+  margin: 0.35rem 0 0 1.2rem;
+  padding: 0;
+}
+
+.banner-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  opacity: 0.75;
+}
+
+.banner-close:hover {
+  opacity: 1;
+}
+

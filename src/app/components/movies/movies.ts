@@ -16,7 +16,7 @@ import { AuthService } from '../../services/auth-service';
 })
 export class Movies {
   readonly formatRuntime = formatRuntime;
-  
+
   movie_list: any[] = [];
   page: number = 1;
   totalPages: number = 1;
@@ -26,14 +26,29 @@ export class Movies {
   searchQuery: string = '';
   selectedGenre: string = '';
   genres: string[] = [
-    'Action', 'Adventure', 'Fantasy', 'Comedy', 'Drama', 'Horror', 'Romance', 'Science Fiction', 'Thriller', 'crime', 'Western', 'Family', 'Animation', 'War', 'Mysetry', 'History'
+    'Action',
+    'Adventure',
+    'Fantasy',
+    'Comedy',
+    'Drama',
+    'Horror',
+    'Romance',
+    'Science Fiction',
+    'Thriller',
+    'Crime',
+    'Western',
+    'Family',
+    'Animation',
+    'War',
+    'Mystery',
+    'History',
   ];
 
   constructor(
     protected movieService: MovieService,
     private posterService: PosterService,
     private changeDetector: ChangeDetectorRef,
-    private authService: AuthService,
+    protected authService: AuthService,
   ) {}
 
   ngOnInit(): void {
@@ -49,11 +64,7 @@ export class Movies {
 
     switch (this.activeMode) {
       case 'search':
-        request = this.movieService.searchMovies(
-          this.page,
-          this.searchQuery,
-          this.selectedGenre
-        );
+        request = this.movieService.searchMovies(this.page, this.searchQuery, this.selectedGenre);
         break;
       case 'popular':
         request = this.movieService.getPopularMovies(this.page);
@@ -72,32 +83,32 @@ export class Movies {
         break;
     }
 
-request.subscribe((response: any) => {
-  if (Array.isArray(response)) {
-    this.movie_list = response;
-  } else {
-    this.movie_list = response.results || [];
-    this.totalItems = response.total_items;
-    this.totalPages = response.total_pages || 1;
-  }
+    request.subscribe((response: any) => {
+      if (Array.isArray(response)) {
+        this.movie_list = response;
+      } else {
+        this.movie_list = response.results || [];
+        this.totalItems = response.total_items;
+        this.totalPages = response.total_pages || 1;
+      }
 
-  this.movie_list.forEach((movie) => {
-    this.posterService.getPosterUrl(movie.title, movie.release_year).subscribe((url) => {
-      movie.posterUrl = url;
+      this.movie_list.forEach((movie) => {
+        this.posterService.getPosterUrl(movie.title, movie.release_year).subscribe((url) => {
+          movie.posterUrl = url;
+          this.changeDetector.markForCheck();
+        });
+      });
+
       this.changeDetector.markForCheck();
     });
-  });
+  }
 
-  this.changeDetector.markForCheck();
-});
-}
+  isAdding = signal(false);
 
-isAdding = signal(false);
-
-onMovieAdded() {
-  this.isAdding.set(false);
-  this.loadMovies(); 
-}
+  onMovieAdded() {
+    this.isAdding.set(false);
+    this.loadMovies();
+  }
 
   applySearchAndFilter(): void {
     if (!this.searchQuery.trim() && !this.selectedGenre.trim()) {
@@ -134,5 +145,3 @@ onMovieAdded() {
     }
   }
 }
-
-

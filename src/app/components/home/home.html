@@ -2,12 +2,7 @@
   @if (errorMessage()) {
     <div class="error-banner" role="alert">
       <span>{{ errorMessage() }}</span>
-      <button
-        type="button"
-        class="banner-close"
-        aria-label="Dismiss error"
-        (click)="clearError()"
-      >
+      <button type="button" class="banner-close" aria-label="Dismiss error" (click)="clearError()">
         ×
       </button>
     </div>
@@ -19,11 +14,7 @@
     @if (featuredMovie(); as hero) {
       <section class="home-hero">
         @if (hero.posterUrl) {
-          <img
-            [src]="hero.posterUrl"
-            [alt]="hero.title + ' poster'"
-            class="hero-poster"
-          />
+          <img [src]="hero.posterUrl" [alt]="hero.title + ' poster'" class="hero-poster" />
         }
         <div class="hero-content">
           <span class="hero-badge">Featured Spotlight</span>
@@ -34,7 +25,7 @@
               · {{ hero.runtime }} mins
             }
             @if (hero.statistics?.tmdb_rating != null) {
-              · ★ {{ hero.statistics.tmdb_rating | number:'1.1-1' }}
+              · ★ {{ hero.statistics.tmdb_rating | number: '1.1-1' }}
             }
           </p>
           @if (hero.overview || hero.synopsis) {
@@ -44,9 +35,7 @@
             <a [routerLink]="['/movies', hero._id]" class="btn-hero-primary">
               View Movie Details
             </a>
-            <a [routerLink]="['/movies']" class="btn-hero-secondary">
-              Browse Full Directory
-            </a>
+            <a [routerLink]="['/movies']" class="btn-hero-secondary"> Browse Full Directory </a>
           </div>
         </div>
       </section>
@@ -84,11 +73,7 @@
             <a [routerLink]="['/movies', movie._id]" class="poster-item">
               <div class="poster-frame">
                 @if (movie.posterUrl) {
-                  <img
-                    [src]="movie.posterUrl"
-                    [alt]="movie.title"
-                    loading="lazy"
-                  />
+                  <img [src]="movie.posterUrl" [alt]="movie.title" loading="lazy" />
                 } @else {
                   <div class="poster-fallback">{{ movie.title }}</div>
                 }
@@ -97,7 +82,7 @@
               <span class="poster-meta">
                 {{ movie.release_year }}
                 @if (movie.statistics?.tmdb_rating != null) {
-                  · ★ {{ movie.statistics.tmdb_rating | number:'1.1-1' }}
+                  · ★ {{ movie.statistics.tmdb_rating | number: '1.1-1' }}
                 }
               </span>
             </a>

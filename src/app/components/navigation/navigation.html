@@ -2,18 +2,19 @@
   <a class="navbar-brand">Stream Ledger</a>
   <ul class="navbar-nav">
     <li class="nav-item">
-      <a class="nav-link" 
-         [routerLink]="['/']" 
-         routerLinkActive="active" 
-         [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a
+        class="nav-link"
+        [routerLink]="['/']"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Home</a
+      >
     </li>
     <li class="nav-item">
-      <a class="nav-link" 
-         [routerLink]="['/movies']" 
-         routerLinkActive="active">Movies</a>
+      <a class="nav-link" [routerLink]="['/movies']" routerLinkActive="active">Movies</a>
     </li>
   </ul>
- <div class="nav-search me-auto">
+  <div class="nav-search me-auto">
     <form class="nav-search-form" (ngSubmit)="onSearchSubmit($event)" role="search">
       <div class="nav-search-input-wrap">
         <input
@@ -51,16 +52,12 @@
           <p class="nav-search-status error">{{ searchError() }}</p>
         } @else {
           @for (movie of searchResults(); track movie._id) {
-            <button
-              type="button"
-              class="nav-search-item"
-              (click)="selectMovie(movie)"
-            >
+            <button type="button" class="nav-search-item" (click)="selectMovie(movie)">
               <span class="nav-search-title">{{ movie.title }}</span>
               <span class="nav-search-meta">
                 {{ movie.release_year }}
                 @if (movie.statistics?.tmdb_rating != null) {
-                  · ★ {{ movie.statistics.tmdb_rating | number:'1.1-1' }}
+                  · ★ {{ movie.statistics.tmdb_rating | number: '1.1-1' }}
                 }
               </span>
             </button>
@@ -70,22 +67,19 @@
     }
   </div>
   <div class="nav-auth">
-  @if (authService.isLoggedIn()) {
-    <span class="nav-user-greeting">Hi, {{ authService.currentUser() }}</span>
-    <button
-      type="button"
-      class="btn btn-outline-light btn-sm rounded-pill px-3 nav-auth-btn"
-      (click)="logout()"
-    >
-      Log Out
-    </button>
-  } @else {
-    <a
-      [routerLink]="['/login']"
-      class="btn btn-light btn-sm rounded-pill px-3 nav-auth-btn"
-    >
-      Log In
-    </a>
-  }
-</div>
+    @if (authService.isLoggedIn()) {
+      <span class="nav-user-greeting">Hi, {{ authService.currentUser() }}</span>
+      <button
+        type="button"
+        class="btn btn-outline-light btn-sm rounded-pill px-3 nav-auth-btn"
+        (click)="logout()"
+      >
+        Log Out
+      </button>
+    } @else {
+      <a [routerLink]="['/login']" class="btn btn-light btn-sm rounded-pill px-3 nav-auth-btn">
+        Log In
+      </a>
+    }
+  </div>
 </nav>

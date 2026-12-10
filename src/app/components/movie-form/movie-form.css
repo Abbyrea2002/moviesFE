@@ -29,7 +29,6 @@
   padding: 0;
 }
 
-
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -89,7 +88,9 @@
   background-color: #ffffff;
   border: 1px solid #ced4da;
   border-radius: 6px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .form-group input:focus,
@@ -104,15 +105,13 @@
   min-height: 100px;
 }
 
-
-.form-group input[type="number"]::-webkit-outer-spin-button,
-.form-group input[type="number"]::-webkit-inner-spin-button {
+.form-group input[type='number']::-webkit-outer-spin-button,
+.form-group input[type='number']::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-.form-group input[type="number"] {
-  
+.form-group input[type='number'] {
   appearance: textfield;
 }
 
@@ -170,14 +169,15 @@
   border: 1px solid #0d6efd;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .tag-input-row button:hover {
   color: #ffffff;
   background-color: #0d6efd;
 }
-
 
 .btn-save,
 .btn-cancel {
@@ -186,7 +186,9 @@
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .btn-save {
@@ -209,4 +211,3 @@
 .btn-cancel:hover {
   background-color: #e9ecef;
 }
-

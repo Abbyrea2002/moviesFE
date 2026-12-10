@@ -4,7 +4,7 @@ import { tap } from 'rxjs';
 import { API_HOST } from '../utils/constants';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
   private baseUrl = API_HOST + '/api/v1.0';
@@ -18,7 +18,7 @@ export class AuthService {
   login(username: string, password: string) {
     const credentials = btoa(username + ':' + password);
     const headers = new HttpHeaders({
-      'Authorization': 'Basic ' + credentials
+      Authorization: 'Basic ' + credentials,
     });
 
     return this.http.get<any>(this.baseUrl + '/login', { headers }).pipe(
@@ -29,9 +29,10 @@ export class AuthService {
           this.isLoggedIn.set(true);
           this.currentUser.set(response.username || username);
           this.isAdmin.set(
-          response.admin !== undefined ? Boolean(response.admin) : this.readAdminFromToken()
-        );}
-      })
+            response.admin !== undefined ? Boolean(response.admin) : this.readAdminFromToken(),
+          );
+        }
+      }),
     );
   }
 
@@ -49,20 +50,20 @@ export class AuthService {
       tap({
         next: () => this.clearSession(),
         error: () => this.clearSession(),
-      })
+      }),
     );
   }
 
   private readAdminFromToken(): boolean {
-  const token = localStorage.getItem('token');
-  if (!token) return false;
-  try {
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    return Boolean(payload?.admin);
-  } catch {
-    return localStorage.getItem('admin') === 'true';
+    const token = localStorage.getItem('token');
+    if (!token) return false;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return Boolean(payload?.admin);
+    } catch {
+      return localStorage.getItem('admin') === 'true';
+    }
   }
-}
 
   clearSession(): void {
     localStorage.removeItem('token');

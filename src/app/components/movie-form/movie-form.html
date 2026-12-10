@@ -12,12 +12,25 @@
 
       <div class="form-group">
         <label for="release_year">Release Year</label>
-        <input id="release_year" type="number" name="release_year" [(ngModel)]="release_year" required />
+        <input
+          id="release_year"
+          type="number"
+          name="release_year"
+          [(ngModel)]="release_year"
+          required
+        />
       </div>
 
       <div class="form-group">
         <label for="runtime">Runtime (mins)</label>
-        <input id="runtime" type="number" step="0.1" name="runtime" [(ngModel)]="runtime" required />
+        <input
+          id="runtime"
+          type="number"
+          step="0.1"
+          name="runtime"
+          [(ngModel)]="runtime"
+          required
+        />
       </div>
 
       <div class="form-group form-group-full">
@@ -38,11 +51,25 @@
           </div>
           <div class="form-group">
             <label for="popularity">Popularity</label>
-            <input id="popularity" type="number" step="0.01" name="popularity" [(ngModel)]="popularity" />
+            <input
+              id="popularity"
+              type="number"
+              step="0.01"
+              name="popularity"
+              [(ngModel)]="popularity"
+            />
           </div>
           <div class="form-group">
             <label for="tmdb_rating">TMDb Rating</label>
-            <input id="tmdb_rating" type="number" step="0.1" min="0" max="10" name="tmdb_rating" [(ngModel)]="tmdb_rating" />
+            <input
+              id="tmdb_rating"
+              type="number"
+              step="0.1"
+              min="0"
+              max="10"
+              name="tmdb_rating"
+              [(ngModel)]="tmdb_rating"
+            />
           </div>
           <div class="form-group">
             <label for="vote_count">Vote Count</label>
@@ -169,24 +196,22 @@
       </div>
     </div>
 
-   @if (errorMessage()) {
-  <div class="error-banner" role="alert">
-    <p>{{ errorMessage() }}</p>
-    @if (fieldErrors().length > 0) {
-      <ul>
-        @for (field of fieldErrors(); track field) {
-          <li>{{ field }}</li>
+    @if (errorMessage()) {
+      <div class="error-banner" role="alert">
+        <p>{{ errorMessage() }}</p>
+        @if (fieldErrors().length > 0) {
+          <ul>
+            @for (field of fieldErrors(); track field) {
+              <li>{{ field }}</li>
+            }
+          </ul>
         }
-      </ul>
+      </div>
     }
-  </div>
-}
-      <button type="submit" class="btn-save">
-        {{ isEditMode() ? 'Save Changes' : 'Create Movie' }}
-      </button>
+    <button type="submit" class="btn-save">
+      {{ isEditMode() ? 'Save Changes' : 'Create Movie' }}
+    </button>
 
-      <button type="button" class="btn-cancel" (click)="onCancel()">
-        Cancel
-      </button>
+    <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
   </form>
 </section>

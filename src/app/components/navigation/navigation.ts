@@ -73,7 +73,6 @@ export class Navigation {
     });
   }
 
-
   clearSearch(): void {
     this.searchQuery.set('');
     this.searchResults.set([]);

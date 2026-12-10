@@ -102,13 +102,7 @@
       }
 
       <button type="submit" class="btn-auth-submit" [disabled]="submitting()">
-        {{
-          submitting()
-            ? 'Please wait...'
-            : mode() === 'login'
-              ? 'Log In'
-              : 'Create Account'
-        }}
+        {{ submitting() ? 'Please wait...' : mode() === 'login' ? 'Log In' : 'Create Account' }}
       </button>
     </form>
 
@@ -120,11 +114,8 @@
         </button>
       } @else {
         Already have an account?
-        <button type="button" class="btn-link-inline" (click)="switchMode('login')">
-          Log In
-        </button>
+        <button type="button" class="btn-link-inline" (click)="switchMode('login')">Log In</button>
       }
     </p>
-
   </section>
 </main>
