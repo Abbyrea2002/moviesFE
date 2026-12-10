@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { HttpErrorResponse } from '@angular/common/http';
 import { ReviewService } from '../../services/review-service';
 import { parseApiError } from '../../utils/api-error';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule],
@@ -18,13 +19,11 @@ export class Reviews implements OnInit {
 
   review_list = signal<any[]>([]);
 
-  // Add review form state
   submitting = signal<boolean>(false);
   errorMessage = signal<string>('');
   fieldErrors = signal<string[]>([]);
   successMessage = signal<string>('');
 
-  // Per-review inline edit & delete state
   editingReviewId = signal<string | null>(null);
   savingEdit = signal<boolean>(false);
   confirmingDeleteId = signal<string | null>(null);
@@ -36,7 +35,7 @@ export class Reviews implements OnInit {
 
   private formBuilder = inject(FormBuilder);
   private reviewService = inject(ReviewService);
-
+  private authService = inject(AuthService);
   ngOnInit(): void {
     this.review_list.set(this.initialReviews || []);
 
@@ -83,7 +82,7 @@ export class Reviews implements OnInit {
   }
 
   getReviews(): void {
-    this.reviewService.getAllReviews(this.movieId, 1).subscribe({
+    this.reviewService.getAllReviews(this.movieId, 1, 1000).subscribe({
       next: (response: any) => {
         this.review_list.set(response.results || []);
       },
@@ -97,7 +96,6 @@ export class Reviews implements OnInit {
     });
   }
 
-  // --- Inline Edit Review ---
   startEdit(review: any): void {
     this.confirmingDeleteId.set(null);
     this.reviewActionError.set(null);
@@ -140,7 +138,6 @@ export class Reviews implements OnInit {
     });
   }
 
-  // --- Inline Delete Review ---
   promptDelete(reviewId: string): void {
     this.editingReviewId.set(null);
     this.reviewActionError.set(null);
@@ -188,4 +185,12 @@ export class Reviews implements OnInit {
     const formControl = this.editForm.controls[control];
     return formControl.invalid && formControl.touched;
   }
+
+  canModifyReview(review: any): boolean {
+  if (!this.authService.isLoggedIn()) return false;
+  return (
+    this.authService.currentUser().trim().toLowerCase() ===
+    (review?.username || '').trim().toLowerCase()
+  );
+}
 }

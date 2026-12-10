@@ -5,6 +5,7 @@ import { Router, RouterModule, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MovieService } from '../../services/movie-service';
 import { parseApiError } from '../../utils/api-error';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   imports: [CommonModule, FormsModule, RouterModule, RouterLink],
@@ -22,6 +23,13 @@ export class Navigation {
   private movieService = inject(MovieService);
   private router = inject(Router);
   private elementRef = inject(ElementRef);
+  authService = inject(AuthService);
+
+  logout(): void {
+    this.authService.logout().subscribe(() => {
+      this.router.navigate(['/']);
+    });
+  }
 
   onSearchInput(value: string): void {
     this.searchQuery.set(value);
@@ -65,10 +73,6 @@ export class Navigation {
     });
   }
 
-  selectMovie(movieId: string): void {
-    this.clearSearch();
-    this.router.navigate(['/movies', movieId]);
-  }
 
   clearSearch(): void {
     this.searchQuery.set('');
@@ -78,9 +82,25 @@ export class Navigation {
     this.dropdownOpen.set(false);
   }
 
+  getMovieId(movie: any): string {
+    if (!movie) return '';
+    if (typeof movie._id === 'string') return movie._id;
+    if (movie._id?.$oid) return movie._id.$oid;
+    return movie.id || '';
+  }
+
+  selectMovie(movie: any): void {
+    const id = this.getMovieId(movie);
+    this.clearSearch();
+    if (id) {
+      this.router.navigate(['/movies', id]);
+    }
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    if (!this.elementRef.nativeElement.contains(event.target)) {
+    const target = event.target as Node | null;
+    if (target && !this.elementRef.nativeElement.contains(target)) {
       this.dropdownOpen.set(false);
     }
   }

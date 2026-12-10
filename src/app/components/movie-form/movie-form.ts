@@ -126,9 +126,69 @@ export class MovieForm {
     this.cancelled.emit();
   }
 
-  onSubmit() {
+onSubmit() {
     this.errorMessage.set('');
     this.fieldErrors.set([]);
+
+    const errors: string[] = [];
+
+    if (!this.title.trim()) {
+      errors.push('Title is required.');
+    }
+    if (!this.overview.trim()) {
+      errors.push('Overview is required.');
+    }
+    if (
+      this.release_year === null ||
+      this.release_year === undefined ||
+      Number.isNaN(Number(this.release_year)) ||
+      Number(this.release_year) < 1888
+    ) {
+      errors.push('Please enter a valid release year (1888 or later).');
+    }
+    if (
+      this.runtime === null ||
+      this.runtime === undefined ||
+      Number.isNaN(Number(this.runtime)) ||
+      Number(this.runtime) <= 0
+    ) {
+      errors.push('Runtime must be greater than 0 minutes.');
+    }
+    if (this.genres().length === 0) {
+      errors.push('Please add at least one genre.');
+    }
+    if (this.keywords().length === 0) {
+      errors.push('Please add at least one keyword.');
+    }
+    if (this.productionCompanies().length === 0) {
+      errors.push('Please add at least one production company.');
+    }
+    if (this.directors().length === 0) {
+      errors.push('Please add at least one director.');
+    }
+    if (this.cast().length === 0) {
+      errors.push('Please add at least one cast member.');
+    }
+
+    const toZero = (val: number | null) => Number(val ?? 0);
+    const budget = toZero(this.budget);
+    const revenue = toZero(this.revenue);
+    const popularity = toZero(this.popularity);
+    const tmdbRating = toZero(this.tmdb_rating);
+    const voteCount = toZero(this.vote_count);
+
+    if (budget < 0 || revenue < 0 || popularity < 0 || voteCount < 0) {
+      errors.push('Budget, revenue, popularity, and vote count cannot be negative.');
+    }
+    if (tmdbRating < 0 || tmdbRating > 10) {
+      errors.push('TMDB rating must be between 0 and 10.');
+    }
+
+    if (errors.length > 0) {
+      this.errorMessage.set('Please fix the following errors before saving:');
+      this.fieldErrors.set(errors);
+      return;
+    }
 
     const payload: any = {
       title: this.title.trim(),
@@ -141,11 +201,11 @@ export class MovieForm {
       directors: this.directors().map(name => ({ name })),
       cast: this.cast(),
       statistics: {
-        budget: Number(this.budget ?? 0),
-        revenue: Number(this.revenue ?? 0),
-        popularity: Number(this.popularity ?? 0),
-        tmdb_rating: Number(this.tmdb_rating ?? 0),
-        vote_count: Number(this.vote_count ?? 0)
+        budget,
+        revenue,
+        popularity,
+        tmdb_rating: tmdbRating,
+        vote_count: voteCount
       },
       flags: this.existingFlags
     };

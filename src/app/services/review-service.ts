@@ -24,10 +24,10 @@ export class ReviewService {
     );
   }
 
-  getAllReviews(movieId: string, page: number) {
+  getAllReviews(movieId: string, page: number, pageSize: number = this.pageSize) {
     return this.http.get<any>(
       this.baserUrl + '/' + movieId + '/reviews?page_num=' +
-      page + '&per_page=' + this.pageSize
+      page + '&per_page=' + pageSize
     );
   }
 

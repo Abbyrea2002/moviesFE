@@ -1,0 +1,130 @@
+<main class="auth-page">
+  <section class="auth-panel">
+    <h1>{{ mode() === 'login' ? 'Welcome Back' : 'Create an Account' }}</h1>
+    <p class="auth-subtitle">
+      {{
+        mode() === 'login'
+          ? 'Sign in to manage movies and post reviews on Stream Ledger.'
+          : 'Join Stream Ledger to rate, review, and curate movies.'
+      }}
+    </p>
+
+    @if (errorMessage()) {
+      <div class="error-banner" role="alert">
+        <span>{{ errorMessage() }}</span>
+        <button
+          type="button"
+          class="banner-close"
+          aria-label="Dismiss error"
+          (click)="errorMessage.set('')"
+        >
+          ×
+        </button>
+      </div>
+    }
+
+    @if (successMessage()) {
+      <div class="auth-success" role="status">
+        {{ successMessage() }}
+      </div>
+    }
+
+    <form class="auth-form" (ngSubmit)="onSubmit($event)">
+      @if (mode() === 'register') {
+        <div class="form-field">
+          <label for="name">Full Name</label>
+          <input
+            id="name"
+            type="text"
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)"
+            name="name"
+            autocomplete="name"
+            required
+          />
+        </div>
+      }
+
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          [ngModel]="username()"
+          (ngModelChange)="username.set($event)"
+          name="username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      @if (mode() === 'register') {
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+            autocomplete="email"
+            required
+          />
+        </div>
+      }
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          name="password"
+          [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+          required
+        />
+      </div>
+
+      @if (mode() === 'register') {
+        <div class="form-field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            [ngModel]="confirmPassword()"
+            (ngModelChange)="confirmPassword.set($event)"
+            name="confirmPassword"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+      }
+
+      <button type="submit" class="btn-auth-submit" [disabled]="submitting()">
+        {{
+          submitting()
+            ? 'Please wait...'
+            : mode() === 'login'
+              ? 'Log In'
+              : 'Create Account'
+        }}
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      @if (mode() === 'login') {
+        Don't have an account?
+        <button type="button" class="btn-link-inline" (click)="switchMode('register')">
+          Register
+        </button>
+      } @else {
+        Already have an account?
+        <button type="button" class="btn-link-inline" (click)="switchMode('login')">
+          Log In
+        </button>
+      }
+    </p>
+
+  </section>
+</main>

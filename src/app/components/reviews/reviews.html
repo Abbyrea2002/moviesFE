@@ -1,6 +1,6 @@
 <section class="detail-section reviews-section">
   <h2>Audience reviews <span class="section-count">{{ review_list().length }}</span></h2>
-
+@if (authService.isLoggedIn()) {
   <form class="review-form" [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
     <div class="review-form-row">
       <fieldset class="star-input">
@@ -73,7 +73,7 @@
       {{ submitting() ? 'Submitting...' : 'Submit review' }}
     </button>
   </form>
-
+}
   <div class="review-list" tabindex="0" aria-label="Audience reviews, scroll horizontally">
     @if (review_list().length) {
       @for (review of review_list(); track review._id || $index) {
@@ -154,7 +154,7 @@
 
             <p>{{ review.comment }}</p>
 
-            @if (review._id) {
+            @if (review._id && canModifyReview(review)) {              
               @if (confirmingDeleteId() === review._id) {
                 <div class="review-delete-confirm" role="alert">
                   <span>Delete this review?</span>

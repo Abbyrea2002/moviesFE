@@ -5,6 +5,7 @@ import { RouterModule } from '@angular/router';
 import { formatRuntime } from '../../utils/format-runtime';
 import { PosterService } from '../../services/poster-service';
 import { MovieForm } from '../movie-form/movie-form';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   imports: [FormsModule, RouterModule, MovieForm],
@@ -32,6 +33,7 @@ export class Movies {
     protected movieService: MovieService,
     private posterService: PosterService,
     private changeDetector: ChangeDetectorRef,
+    private authService: AuthService,
   ) {}
 
   ngOnInit(): void {
@@ -127,6 +129,7 @@ onMovieAdded() {
   nextPage(): void {
     if (this.page < this.totalPages) {
       this.page = this.page + 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       this.loadMovies();
     }
   }

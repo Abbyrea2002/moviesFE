@@ -54,7 +54,7 @@
             <button
               type="button"
               class="nav-search-item"
-              (click)="selectMovie(movie._id)"
+              (click)="selectMovie(movie)"
             >
               <span class="nav-search-title">{{ movie.title }}</span>
               <span class="nav-search-meta">
@@ -69,4 +69,23 @@
       </div>
     }
   </div>
+  <div class="nav-auth">
+  @if (authService.isLoggedIn()) {
+    <span class="nav-user-greeting">Hi, {{ authService.currentUser() }}</span>
+    <button
+      type="button"
+      class="btn btn-outline-light btn-sm rounded-pill px-3 nav-auth-btn"
+      (click)="logout()"
+    >
+      Log Out
+    </button>
+  } @else {
+    <a
+      [routerLink]="['/login']"
+      class="btn btn-light btn-sm rounded-pill px-3 nav-auth-btn"
+    >
+      Log In
+    </a>
+  }
+</div>
 </nav>

@@ -7,6 +7,7 @@ import { formatRuntime } from '../../utils/format-runtime';
 import { Reviews } from '../reviews/reviews';
 import { MovieForm } from '../movie-form/movie-form';
 import { parseApiError } from '../../utils/api-error';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   imports: [CommonModule, Reviews, RouterLink, MovieForm],
@@ -28,6 +29,7 @@ export class Movie {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private posterService = inject(PosterService);
+  private authService = inject(AuthService);
   readonly formatRuntime = formatRuntime;
   private messageTimeout: any;
 

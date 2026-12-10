@@ -80,14 +80,6 @@
   color: #ffffff;
 }
 
-.movie-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
 .movie-poster,
 .movie-poster-placeholder {
   width: 100px;

@@ -105,3 +105,23 @@
   font-size: 0.8rem;
   color: #6c757d;
 }
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 0.75rem;
+  flex-shrink: 0;
+}
+
+.nav-user-greeting {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+.nav-auth-btn {
+  font-weight: 500;
+  white-space: nowrap;
+}

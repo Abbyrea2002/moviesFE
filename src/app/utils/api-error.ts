@@ -23,15 +23,8 @@ export function parseApiError(err: any): ParsedApiError {
       if (msg.includes('authen')) {
         return { message: 'Please enter both your username and password to log in.', fields: [] };
       }
-
-      if (msg.includes('admin')) {
-        return { message: 'Admin access is required to perform this action.', fields: [] };
-      }
       if (msg.includes('cancel')) {
         return { message: 'Your session has been logged out. Please log in again.', fields: [] };
-      }
-      if (msg.includes('missing') || msg.includes('invalid')) {
-        return { message: 'You must be logged in to perform this action.', fields: [] };
       }
 
       return {
@@ -39,22 +32,7 @@ export function parseApiError(err: any): ParsedApiError {
         fields: [],
       };
 
-    case 403:
-      if (msg.includes('edit')) {
-        return { message: 'You can only edit your own reviews.', fields: [] };
-      }
-      if (msg.includes('delete')) {
-        return { message: 'You can only delete your own reviews.', fields: [] };
-      }
-      return {
-        message: backendMsg || 'You do not have permission to perform this action.',
-        fields: [],
-      };
-
     case 404:
-    //   if (msg.includes('review')) {
-    //     return { message: 'This review could not be found (it may have already been deleted).', fields: [] };
-    //   }
       if (msg.includes('movie')) {
         return { message: 'This movie could not be found.', fields: [] };
       }

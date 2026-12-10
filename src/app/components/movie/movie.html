@@ -9,7 +9,7 @@
             <div class="detail-poster-placeholder">No poster</div>
           }
 
-          @if (!isEditing()) {
+          @if (!isEditing() && authService.isAdmin()) {
             <div class="movie-actions">
               <button type="button" class="btn btn-primary" (click)="isEditing.set(true); clearActionMessage()">
                   Edit
