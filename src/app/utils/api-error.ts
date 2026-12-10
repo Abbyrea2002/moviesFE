@@ -1,8 +1,16 @@
+/** @description User-facing message and field-level errors parsed from an API response. */
 export interface ParsedApiError {
+  /** @description Message suitable for display in the interface. */
   message: string;
+  /** @description Names of fields rejected by the API, when provided. */
   fields: string[];
 }
 
+/**
+ * Converts a backend or HTTP error into a message and field errors for the UI.
+ * @param err Error object returned by an HTTP request.
+ * @returns Parsed error details with a user-facing message.
+ */
 export function parseApiError(err: any): ParsedApiError {
   const status = err?.status;
   const backendMsg: string = err?.error?.error || err?.error?.message || '';

@@ -1,0 +1,1557 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>movies-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">movies-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Auth</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/auth/auth.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Provides login and registration forms and handles authentication submissions.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-auth</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./auth.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./auth.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./auth.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#confirmPassword" >confirmPassword</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#email" >email</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#mode" >mode</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#name" >name</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#password" >password</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#route" >route</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#submitting" >submitting</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#successMessage" >successMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#username" >username</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#switchMode" >switchMode</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/app/components/auth/auth.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets registration mode when the current route is <code>/register</code>.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSubmit(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">src/app/components/auth/auth.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Validates and submits the current login or registration form.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Form submission event.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="switchMode"></a>
+                    <span class="name">
+                        <span ><b>switchMode</b></span>
+                        <a href="#switchMode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>switchMode(newMode: "login" | "register")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/app/components/auth/auth.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Changes the authentication form mode and clears transient feedback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>newMode</td>
+                                            <td>
+                                                        <code>&quot;login&quot; | &quot;register&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Mode to display.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/auth/auth.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Authentication API service.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmPassword"></a>
+                    <span class="name">
+                        <span ><b>confirmPassword</b></span>
+                        <a href="#confirmPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/auth/auth.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Confirmation password entered during registration.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="email"></a>
+                    <span class="name">
+                        <span ><b>email</b></span>
+                        <a href="#email"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/auth/auth.ts:25</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Email entered for registration.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/auth/auth.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current authentication error message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mode"></a>
+                    <span class="name">
+                        <span ><b>mode</b></span>
+                        <a href="#mode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;&#x27;login&#x27; | &#x27;register&#x27;&gt;(&#x27;login&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/auth/auth.ts:18</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Active authentication form mode.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="name"></a>
+                    <span class="name">
+                        <span ><b>name</b></span>
+                        <a href="#name"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/auth/auth.ts:21</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Name entered for registration.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="password"></a>
+                    <span class="name">
+                        <span ><b>password</b></span>
+                        <a href="#password"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/auth/auth.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Password entered for login or registration.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="route"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>route</b></span>
+                        <a href="#route"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/auth/auth.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current route used to select the initial form mode.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/auth/auth.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Router used to navigate after successful login.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitting"></a>
+                    <span class="name">
+                        <span ><b>submitting</b></span>
+                        <a href="#submitting"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;boolean&gt;(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/auth/auth.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Whether an authentication request is in progress.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="successMessage"></a>
+                    <span class="name">
+                        <span ><b>successMessage</b></span>
+                        <a href="#successMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/auth/auth.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current authentication success message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="username"></a>
+                    <span class="name">
+                        <span ><b>username</b></span>
+                        <a href="#username"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/auth/auth.ts:23</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Username entered for login or registration.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, inject, signal } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../services/auth-service&#x27;;
+import { parseApiError } from &#x27;../../utils/api-error&#x27;;
+
+/** Provides login and registration forms and handles authentication submissions. */
+@Component({
+  selector: &#x27;app-auth&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: &#x27;./auth.html&#x27;,
+  styleUrl: &#x27;./auth.css&#x27;,
+})
+export class Auth implements OnInit {
+  /** @description Active authentication form mode. */
+  mode &#x3D; signal&lt;&#x27;login&#x27; | &#x27;register&#x27;&gt;(&#x27;login&#x27;);
+
+  /** @description Name entered for registration. */
+  name &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+  /** @description Username entered for login or registration. */
+  username &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+  /** @description Email entered for registration. */
+  email &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+  /** @description Password entered for login or registration. */
+  password &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+  /** @description Confirmation password entered during registration. */
+  confirmPassword &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+
+  /** @description Whether an authentication request is in progress. */
+  submitting &#x3D; signal&lt;boolean&gt;(false);
+  /** @description Current authentication error message. */
+  errorMessage &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+  /** @description Current authentication success message. */
+  successMessage &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+
+  /** @description Authentication API service. */
+  private authService &#x3D; inject(AuthService);
+  /** @description Router used to navigate after successful login. */
+  private router &#x3D; inject(Router);
+  /** @description Current route used to select the initial form mode. */
+  private route &#x3D; inject(ActivatedRoute);
+
+  /** Sets registration mode when the current route is &#x60;/register&#x60;. */
+  ngOnInit(): void {
+    const path &#x3D; this.route.snapshot.routeConfig?.path;
+    if (path &#x3D;&#x3D;&#x3D; &#x27;register&#x27;) {
+      this.mode.set(&#x27;register&#x27;);
+    }
+  }
+
+  /**
+   * Changes the authentication form mode and clears transient feedback.
+   * @param newMode Mode to display.
+   */
+  switchMode(newMode: &#x27;login&#x27; | &#x27;register&#x27;): void {
+    this.mode.set(newMode);
+    this.errorMessage.set(&#x27;&#x27;);
+    this.successMessage.set(&#x27;&#x27;);
+    this.password.set(&#x27;&#x27;);
+    this.confirmPassword.set(&#x27;&#x27;);
+  }
+
+  /**
+   * Validates and submits the current login or registration form.
+   * @param event Form submission event.
+   */
+  onSubmit(event: Event): void {
+    event.preventDefault();
+    this.errorMessage.set(&#x27;&#x27;);
+    this.successMessage.set(&#x27;&#x27;);
+
+    const trimmedUser &#x3D; this.username().trim();
+    const rawPassword &#x3D; this.password();
+
+    if (this.mode() &#x3D;&#x3D;&#x3D; &#x27;register&#x27;) {
+      const trimmedName &#x3D; this.name().trim();
+      const trimmedEmail &#x3D; this.email().trim();
+
+      if (!trimmedName || !trimmedUser || !trimmedEmail || !rawPassword) {
+        this.errorMessage.set(&#x27;Please fill in your name, username, email, and password.&#x27;);
+        return;
+      }
+
+      if (rawPassword.length &lt; 6) {
+        this.errorMessage.set(&#x27;Password must be at least 6 characters.&#x27;);
+        return;
+      }
+
+      if (rawPassword !&#x3D;&#x3D; this.confirmPassword()) {
+        this.errorMessage.set(&#x27;Passwords do not match.&#x27;);
+        return;
+      }
+
+      this.submitting.set(true);
+      this.authService
+        .register({
+          name: trimmedName,
+          username: trimmedUser,
+          email: trimmedEmail,
+          password: rawPassword,
+        })
+        .subscribe({
+          next: () &#x3D;&gt; {
+            this.submitting.set(false);
+            this.name.set(&#x27;&#x27;);
+            this.email.set(&#x27;&#x27;);
+            this.switchMode(&#x27;login&#x27;);
+            this.successMessage.set(&#x27;Account created! Please sign in.&#x27;);
+          },
+          error: (err) &#x3D;&gt; {
+            this.submitting.set(false);
+            this.errorMessage.set(parseApiError(err).message);
+          },
+        });
+      return;
+    }
+
+    if (!trimmedUser || !rawPassword) {
+      this.errorMessage.set(&#x27;Please enter both a username and password.&#x27;);
+      return;
+    }
+
+    this.submitting.set(true);
+    this.authService.login(trimmedUser, rawPassword).subscribe({
+      next: () &#x3D;&gt; {
+        this.submitting.set(false);
+        this.router.navigate([&#x27;/&#x27;]);
+      },
+      error: (err) &#x3D;&gt; {
+        this.submitting.set(false);
+        this.errorMessage.set(parseApiError(err).message);
+      },
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;auth-page&quot;&gt;
+  &lt;section class&#x3D;&quot;auth-panel&quot;&gt;
+    &lt;h1&gt;{{ mode() &#x3D;&#x3D;&#x3D; &#x27;login&#x27; ? &#x27;Welcome Back&#x27; : &#x27;Create an Account&#x27; }}&lt;/h1&gt;
+    &lt;p class&#x3D;&quot;auth-subtitle&quot;&gt;
+      {{
+        mode() &#x3D;&#x3D;&#x3D; &#x27;login&#x27;
+          ? &#x27;Sign in to manage movies and post reviews on Stream Ledger.&#x27;
+          : &#x27;Join Stream Ledger to rate, review, and curate movies.&#x27;
+      }}
+    &lt;/p&gt;
+
+    @if (errorMessage()) {
+      &lt;div class&#x3D;&quot;error-banner&quot; role&#x3D;&quot;alert&quot;&gt;
+        &lt;span&gt;{{ errorMessage() }}&lt;/span&gt;
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;banner-close&quot;
+          aria-label&#x3D;&quot;Dismiss error&quot;
+          (click)&#x3D;&quot;errorMessage.set(&#x27;&#x27;)&quot;
+        &gt;
+          ×
+        &lt;/button&gt;
+      &lt;/div&gt;
+    }
+
+    @if (successMessage()) {
+      &lt;div class&#x3D;&quot;auth-success&quot; role&#x3D;&quot;status&quot;&gt;
+        {{ successMessage() }}
+      &lt;/div&gt;
+    }
+
+    &lt;form class&#x3D;&quot;auth-form&quot; (ngSubmit)&#x3D;&quot;onSubmit($event)&quot;&gt;
+      @if (mode() &#x3D;&#x3D;&#x3D; &#x27;register&#x27;) {
+        &lt;div class&#x3D;&quot;form-field&quot;&gt;
+          &lt;label for&#x3D;&quot;name&quot;&gt;Full Name&lt;/label&gt;
+          &lt;input
+            id&#x3D;&quot;name&quot;
+            type&#x3D;&quot;text&quot;
+            [ngModel]&#x3D;&quot;name()&quot;
+            (ngModelChange)&#x3D;&quot;name.set($event)&quot;
+            name&#x3D;&quot;name&quot;
+            autocomplete&#x3D;&quot;name&quot;
+            required
+          /&gt;
+        &lt;/div&gt;
+      }
+
+      &lt;div class&#x3D;&quot;form-field&quot;&gt;
+        &lt;label for&#x3D;&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input
+          id&#x3D;&quot;username&quot;
+          type&#x3D;&quot;text&quot;
+          [ngModel]&#x3D;&quot;username()&quot;
+          (ngModelChange)&#x3D;&quot;username.set($event)&quot;
+          name&#x3D;&quot;username&quot;
+          autocomplete&#x3D;&quot;username&quot;
+          required
+        /&gt;
+      &lt;/div&gt;
+
+      @if (mode() &#x3D;&#x3D;&#x3D; &#x27;register&#x27;) {
+        &lt;div class&#x3D;&quot;form-field&quot;&gt;
+          &lt;label for&#x3D;&quot;email&quot;&gt;Email&lt;/label&gt;
+          &lt;input
+            id&#x3D;&quot;email&quot;
+            type&#x3D;&quot;email&quot;
+            [ngModel]&#x3D;&quot;email()&quot;
+            (ngModelChange)&#x3D;&quot;email.set($event)&quot;
+            name&#x3D;&quot;email&quot;
+            autocomplete&#x3D;&quot;email&quot;
+            required
+          /&gt;
+        &lt;/div&gt;
+      }
+
+      &lt;div class&#x3D;&quot;form-field&quot;&gt;
+        &lt;label for&#x3D;&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input
+          id&#x3D;&quot;password&quot;
+          type&#x3D;&quot;password&quot;
+          [ngModel]&#x3D;&quot;password()&quot;
+          (ngModelChange)&#x3D;&quot;password.set($event)&quot;
+          name&#x3D;&quot;password&quot;
+          [autocomplete]&#x3D;&quot;mode() &#x3D;&#x3D;&#x3D; &#x27;login&#x27; ? &#x27;current-password&#x27; : &#x27;new-password&#x27;&quot;
+          required
+        /&gt;
+      &lt;/div&gt;
+
+      @if (mode() &#x3D;&#x3D;&#x3D; &#x27;register&#x27;) {
+        &lt;div class&#x3D;&quot;form-field&quot;&gt;
+          &lt;label for&#x3D;&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+          &lt;input
+            id&#x3D;&quot;confirmPassword&quot;
+            type&#x3D;&quot;password&quot;
+            [ngModel]&#x3D;&quot;confirmPassword()&quot;
+            (ngModelChange)&#x3D;&quot;confirmPassword.set($event)&quot;
+            name&#x3D;&quot;confirmPassword&quot;
+            autocomplete&#x3D;&quot;new-password&quot;
+            required
+          /&gt;
+        &lt;/div&gt;
+      }
+
+      &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn-auth-submit&quot; [disabled]&#x3D;&quot;submitting()&quot;&gt;
+        {{ submitting() ? &#x27;Please wait...&#x27; : mode() &#x3D;&#x3D;&#x3D; &#x27;login&#x27; ? &#x27;Log In&#x27; : &#x27;Create Account&#x27; }}
+      &lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;p class&#x3D;&quot;auth-switch&quot;&gt;
+      @if (mode() &#x3D;&#x3D;&#x3D; &#x27;login&#x27;) {
+        Don&#x27;t have an account?
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-link-inline&quot; (click)&#x3D;&quot;switchMode(&#x27;register&#x27;)&quot;&gt;
+          Register
+        &lt;/button&gt;
+      } @else {
+        Already have an account?
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-link-inline&quot; (click)&#x3D;&quot;switchMode(&#x27;login&#x27;)&quot;&gt;Log In&lt;/button&gt;
+      }
+    &lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./auth.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.auth-page {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 6rem 1.25rem 3rem;
+}
+
+.auth-panel {
+  padding: 1.75rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+}
+
+.auth-panel h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2328;
+}
+
+.auth-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: #656d76;
+}
+
+.auth-success {
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.form-field input {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: #9a4c18;
+}
+
+.btn-auth-submit {
+  margin-top: 0.35rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #9a4c18;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-auth-submit:hover:not(:disabled) {
+  background-color: #7d3c11;
+}
+
+.btn-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin: 1.15rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.btn-link-inline {
+  padding: 0;
+  margin-left: 0.2rem;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  color: #9a4c18;
+  cursor: pointer;
+}
+
+.btn-link-inline:hover {
+  text-decoration: underline;
+}
+
+.auth-back {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.auth-back a {
+  color: #713e18;
+  text-decoration: none;
+}
+
+.auth-back a:hover {
+  text-decoration: underline;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="auth-page">  <section class="auth-panel">    <h1>{{ mode() === \'login\' ? \'Welcome Back\' : \'Create an Account\' }}</h1>    <p class="auth-subtitle">      {{        mode() === \'login\'          ? \'Sign in to manage movies and post reviews on Stream Ledger.\'          : \'Join Stream Ledger to rate, review, and curate movies.\'      }}    </p>    @if (errorMessage()) {      <div class="error-banner" role="alert">        <span>{{ errorMessage() }}</span>        <button          type="button"          class="banner-close"          aria-label="Dismiss error"          (click)="errorMessage.set(\'\')"        >          ×        </button>      </div>    }    @if (successMessage()) {      <div class="auth-success" role="status">        {{ successMessage() }}      </div>    }    <form class="auth-form" (ngSubmit)="onSubmit($event)">      @if (mode() === \'register\') {        <div class="form-field">          <label for="name">Full Name</label>          <input            id="name"            type="text"            [ngModel]="name()"            (ngModelChange)="name.set($event)"            name="name"            autocomplete="name"            required          />        </div>      }      <div class="form-field">        <label for="username">Username</label>        <input          id="username"          type="text"          [ngModel]="username()"          (ngModelChange)="username.set($event)"          name="username"          autocomplete="username"          required        />      </div>      @if (mode() === \'register\') {        <div class="form-field">          <label for="email">Email</label>          <input            id="email"            type="email"            [ngModel]="email()"            (ngModelChange)="email.set($event)"            name="email"            autocomplete="email"            required          />        </div>      }      <div class="form-field">        <label for="password">Password</label>        <input          id="password"          type="password"          [ngModel]="password()"          (ngModelChange)="password.set($event)"          name="password"          [autocomplete]="mode() === \'login\' ? \'current-password\' : \'new-password\'"          required        />      </div>      @if (mode() === \'register\') {        <div class="form-field">          <label for="confirmPassword">Confirm Password</label>          <input            id="confirmPassword"            type="password"            [ngModel]="confirmPassword()"            (ngModelChange)="confirmPassword.set($event)"            name="confirmPassword"            autocomplete="new-password"            required          />        </div>      }      <button type="submit" class="btn-auth-submit" [disabled]="submitting()">        {{ submitting() ? \'Please wait...\' : mode() === \'login\' ? \'Log In\' : \'Create Account\' }}      </button>    </form>    <p class="auth-switch">      @if (mode() === \'login\') {        Don\'t have an account?        <button type="button" class="btn-link-inline" (click)="switchMode(\'register\')">          Register        </button>      } @else {        Already have an account?        <button type="button" class="btn-link-inline" (click)="switchMode(\'login\')">Log In</button>      }    </p>  </section></main></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Auth', 'selector': 'app-auth'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Movie', 'selector': 'app-movie'},{'name': 'MovieForm', 'selector': 'app-movie-form'},{'name': 'Movies', 'selector': 'app-movies'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'Reviews', 'selector': 'app-reviews'},{'name': 'TestMovieService', 'selector': 'app-test-movie-service'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Auth'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Auth.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

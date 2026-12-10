@@ -1,0 +1,2079 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>movies-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">movies-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  TestMovieService</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/test-movie-service/test-movie-service.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Runs live movie and review API checks and displays their results.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-test-movie-service</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./test-movie-service.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./test-movie-service.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./test-movie-service.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#isRunning" >isRunning</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#movieService" >movieService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#reviewService" >reviewService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#test_output" >test_output</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#checkMovieList" >checkMovieList</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#createTestMovie" >createTestMovie</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getMovieId" >getMovieId</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getResults" >getResults</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getReview" >getReview</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getReviewId" >getReviewId</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#runCheck" >runCheck</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#runTests" >runTests</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#skipCheck" >skipCheck</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkMovieList"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>checkMovieList</b></span>
+                        <a href="#checkMovieList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>checkMovieList(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, request: () => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="301"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:301</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks that a movie-list endpoint returns a results array.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Label displayed for this report check.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>request</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Function that performs the movie-list request.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createTestMovie"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>createTestMovie</b></span>
+                        <a href="#createTestMovie"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createTestMovie(title: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="341"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:341</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates the temporary movie payload used by authenticated write checks.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>title</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Unique title assigned to the temporary movie.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Movie payload suitable for the create endpoint.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>errorMessage(error: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="414"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:414</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Converts an unknown check error into concise report text.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>error</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Error caught while running a check.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Human-readable error message.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMovieId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getMovieId</b></span>
+                        <a href="#getMovieId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getMovieId(movie: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="380"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:380</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extracts a movie identifier from supported API response shapes.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>movie</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Movie record to inspect.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Movie identifier, or an empty string when unavailable.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getResults"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getResults</b></span>
+                        <a href="#getResults"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getResults(response: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="368"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:368</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extracts a result list from supported API response shapes.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>response</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>API response to normalize.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Result records found in the response.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getReview"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getReview</b></span>
+                        <a href="#getReview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getReview(review: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="405"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:405</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Unwraps review data returned directly or inside a response wrapper.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>review</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Review record or wrapper to normalize.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The unwrapped review record.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getReviewId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getReviewId</b></span>
+                        <a href="#getReviewId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getReviewId(review: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="392"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:392</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extracts a review identifier from supported API response shapes.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>review</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Review record or wrapper to inspect.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Review identifier, or an empty string when unavailable.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="29"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Runs the live API report when the component initializes.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="runCheck"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>runCheck</b></span>
+                        <a href="#runCheck"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>runCheck(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, check: () => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="315"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:315</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Runs one report check and stores its pass or failure result.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Label displayed for this report check.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>check</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Asynchronous assertion to execute.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="runTests"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>runTests</b></span>
+                        <a href="#runTests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>runTests()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Runs all supported movie and review API checks and records their results.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="skipCheck"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>skipCheck</b></span>
+                        <a href="#skipCheck"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>skipCheck(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, reason: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="332"
+                                    class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:332</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds a skipped check to the report with its reason.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Label displayed for the skipped check.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>reason</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Explanation of why the check was not run.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:22</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Authentication state used to gate protected write checks.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isRunning"></a>
+                    <span class="name">
+                        <span ><b>isRunning</b></span>
+                        <a href="#isRunning"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:19</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Whether the live API report is currently running.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="movieService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>movieService</b></span>
+                        <a href="#movieService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(MovieService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:24</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie API service exercised by the report.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reviewService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>reviewService</b></span>
+                        <a href="#reviewService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ReviewService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:26</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Review API service exercised by the report.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="test_output"></a>
+                    <span class="name">
+                        <span ><b>test_output</b></span>
+                        <a href="#test_output"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/test-movie-service/test-movie-service.ts:17</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Ordered PASS, FAIL, and SKIP results rendered in the browser.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit, inject, signal } from &#x27;@angular/core&#x27;;
+import { firstValueFrom } from &#x27;rxjs&#x27;;
+import { AuthService } from &#x27;../../services/auth-service&#x27;;
+import { MovieService } from &#x27;../../services/movie-service&#x27;;
+import { ReviewService } from &#x27;../../services/review-service&#x27;;
+
+/** Runs live movie and review API checks and displays their results. */
+@Component({
+  selector: &#x27;app-test-movie-service&#x27;,
+  standalone: true,
+  templateUrl: &#x27;./test-movie-service.html&#x27;,
+  styleUrl: &#x27;./test-movie-service.css&#x27;,
+})
+export class TestMovieService implements OnInit {
+  /** @description Ordered PASS, FAIL, and SKIP results rendered in the browser. */
+  test_output &#x3D; signal&lt;string[]&gt;([]);
+  /** @description Whether the live API report is currently running. */
+  isRunning &#x3D; signal(false);
+
+  /** @description Authentication state used to gate protected write checks. */
+  private authService &#x3D; inject(AuthService);
+  /** @description Movie API service exercised by the report. */
+  private movieService &#x3D; inject(MovieService);
+  /** @description Review API service exercised by the report. */
+  private reviewService &#x3D; inject(ReviewService);
+
+  /** Runs the live API report when the component initializes. */
+  ngOnInit(): void {
+    void this.runTests();
+  }
+
+  /** Runs all supported movie and review API checks and records their results. */
+  async runTests(): Promise&lt;void&gt; {
+    if (this.isRunning()) return;
+
+    this.isRunning.set(true);
+    this.test_output.set([]);
+    let pageOneMovies: any[] &#x3D; [];
+    let movieId &#x3D; &#x27;&#x27;;
+    let reviews: any[] &#x3D; [];
+    let reviewMovieId &#x3D; &#x27;&#x27;;
+    let existingReview: any &#x3D; null;
+    let testMovieId &#x3D; &#x27;&#x27;;
+    let testReviewId &#x3D; &#x27;&#x27;;
+    const testMovieTitle &#x3D; &#x60;FE19 API test ${Date.now()}&#x60;;
+    const testReviewComment &#x3D; &#x60;FE19 test review ${Date.now()}&#x60;;
+
+    await this.runCheck(&#x27;MovieService.getMovies(1)&#x27;, async () &#x3D;&gt; {
+      const response &#x3D; await firstValueFrom(this.movieService.getMovies(1));
+      pageOneMovies &#x3D; this.getResults(response);
+      if (pageOneMovies.length !&#x3D;&#x3D; 10) {
+        throw new Error(&#x60;Expected 10 movies, received ${pageOneMovies.length}.&#x60;);
+      }
+      movieId &#x3D; this.getMovieId(pageOneMovies[0]);
+    });
+
+    await this.runCheck(&#x27;MovieService.getMovies(2)&#x27;, async () &#x3D;&gt; {
+      const pageTwoMovies &#x3D; this.getResults(await firstValueFrom(this.movieService.getMovies(2)));
+      if (!movieId || !pageTwoMovies[0]?._id || movieId &#x3D;&#x3D;&#x3D; this.getMovieId(pageTwoMovies[0])) {
+        throw new Error(&#x27;The first movie on page 2 is missing or matches page 1.&#x27;);
+      }
+    });
+
+    await this.runCheck(&#x27;MovieService.getMovieById(id)&#x27;, async () &#x3D;&gt; {
+      if (!movieId) throw new Error(&#x27;Page 1 did not include a movie ID.&#x27;);
+      const movie &#x3D; await firstValueFrom(this.movieService.getMovieById(movieId));
+      if (movie?.title !&#x3D;&#x3D; pageOneMovies[0]?.title) {
+        throw new Error(&#x60;Expected &quot;${pageOneMovies[0]?.title}&quot;, received &quot;${movie?.title}&quot;.&#x60;);
+      }
+    });
+
+    await this.runCheck(&#x27;MovieService.getMovieByTitle(title)&#x27;, async () &#x3D;&gt; {
+      if (!pageOneMovies[0]?.title) throw new Error(&#x27;Page 1 did not include a movie title.&#x27;);
+      const response &#x3D; await firstValueFrom(
+        this.movieService.getMovieByTitle(pageOneMovies[0].title),
+      );
+      if (!this.getResults(response).some((movie) &#x3D;&gt; movie.title &#x3D;&#x3D;&#x3D; pageOneMovies[0].title)) {
+        throw new Error(&#x27;The title search did not return the requested movie.&#x27;);
+      }
+    });
+
+    await this.runCheck(&#x27;MovieService.searchMovies(page, keyword, genre)&#x27;, async () &#x3D;&gt; {
+      const movies &#x3D; this.getResults(
+        await firstValueFrom(this.movieService.searchMovies(1, &#x27;&#x27;, &#x27;Action&#x27;)),
+      );
+      if (movies.length &#x3D;&#x3D;&#x3D; 0 || !movies.every((movie) &#x3D;&gt; movie.genres?.includes(&#x27;Action&#x27;))) {
+        throw new Error(&#x27;No results were returned, or a result did not include the Action genre.&#x27;);
+      }
+    });
+
+    await this.checkMovieList(&#x27;MovieService.getMoviesDescending(page)&#x27;, () &#x3D;&gt;
+      this.movieService.getMoviesDescending(1),
+    );
+    await this.checkMovieList(&#x27;MovieService.getMoviesAscending(page)&#x27;, () &#x3D;&gt;
+      this.movieService.getMoviesAscending(1),
+    );
+    await this.checkMovieList(&#x27;MovieService.getPopularMovies(page)&#x27;, () &#x3D;&gt;
+      this.movieService.getPopularMovies(1),
+    );
+    await this.checkMovieList(&#x27;MovieService.getMoviesWithReviews(page)&#x27;, () &#x3D;&gt;
+      this.movieService.getMoviesWithReviews(1),
+    );
+
+    await this.runCheck(&#x27;ReviewService.getAllReviews(movieId, page)&#x27;, async () &#x3D;&gt; {
+      if (!movieId) throw new Error(&#x27;Page 1 did not include a movie ID.&#x27;);
+      const response &#x3D; await firstValueFrom(this.reviewService.getAllReviews(movieId, 1));
+      if (!Array.isArray(response?.results)) {
+        throw new Error(&#x27;The review response does not contain a results array.&#x27;);
+      }
+      reviews &#x3D; response.results;
+      reviewMovieId &#x3D; movieId;
+      existingReview &#x3D; reviews[0] ?? null;
+    });
+
+    await this.runCheck(&#x27;ReviewService.getReview(movieId, reviewId)&#x27;, async () &#x3D;&gt; {
+      if (!existingReview) {
+        const moviesWithReviews &#x3D; this.getResults(
+          await firstValueFrom(this.movieService.getMoviesWithReviews(1)),
+        );
+        for (const movie of moviesWithReviews) {
+          const candidateMovieId &#x3D; this.getMovieId(movie);
+          if (!candidateMovieId) continue;
+          const response &#x3D; await firstValueFrom(
+            this.reviewService.getAllReviews(candidateMovieId, 1),
+          );
+          const candidateReview &#x3D; this.getResults(response)[0];
+          if (candidateReview) {
+            reviewMovieId &#x3D; candidateMovieId;
+            existingReview &#x3D; candidateReview;
+            break;
+          }
+        }
+      }
+
+      const reviewId &#x3D; this.getReviewId(existingReview);
+      if (!reviewMovieId || !reviewId) {
+        throw new Error(&#x27;No existing review with an ID was found to verify this endpoint.&#x27;);
+      }
+      const response &#x3D; await firstValueFrom(this.reviewService.getReview(reviewMovieId, reviewId));
+      const returnedReviewId &#x3D; this.getReviewId(response);
+      if (!returnedReviewId) {
+        throw new Error(&#x27;The review response did not contain a review ID.&#x27;);
+      }
+      if (returnedReviewId !&#x3D;&#x3D; reviewId) {
+        throw new Error(&#x27;The returned review ID did not match the requested ID.&#x27;);
+      }
+    });
+
+    await this.runCheck(&#x27;ReviewService.getMovieReviewStats(movieId)&#x27;, async () &#x3D;&gt; {
+      if (!movieId) throw new Error(&#x27;Page 1 did not include a movie ID.&#x27;);
+      const response &#x3D; await firstValueFrom(this.reviewService.getMovieReviewStats(movieId));
+      if (response &#x3D;&#x3D; null || typeof response !&#x3D;&#x3D; &#x27;object&#x27;) {
+        throw new Error(&#x27;The review statistics response was empty or invalid.&#x27;);
+      }
+    });
+
+    if (!this.authService.isAdmin()) {
+      this.skipCheck(&#x27;MovieService.addMovie(movie)&#x27;, &#x27;Requires an admin session.&#x27;);
+      this.skipCheck(&#x27;MovieService.editMovie(id, movie)&#x27;, &#x27;Requires an admin session.&#x27;);
+      this.skipCheck(&#x27;MovieService.deleteMovie(id)&#x27;, &#x27;Requires an admin session.&#x27;);
+    } else {
+      const testMovie &#x3D; this.createTestMovie(testMovieTitle);
+      await this.runCheck(&#x27;MovieService.addMovie(movie)&#x27;, async () &#x3D;&gt; {
+        const response &#x3D; await firstValueFrom(this.movieService.addMovie(testMovie));
+        testMovieId &#x3D; this.getMovieId(response) || this.getMovieId(response?.movie);
+        if (!testMovieId) {
+          const lookup &#x3D; await firstValueFrom(this.movieService.getMovieByTitle(testMovieTitle));
+          testMovieId &#x3D; this.getMovieId(
+            this.getResults(lookup).find((movie) &#x3D;&gt; movie.title &#x3D;&#x3D;&#x3D; testMovieTitle),
+          );
+        }
+        if (!testMovieId) {
+          throw new Error(&#x27;Movie was added but its ID was unavailable for safe cleanup.&#x27;);
+        }
+      });
+
+      await this.runCheck(&#x27;MovieService.editMovie(id, movie)&#x27;, async () &#x3D;&gt; {
+        if (!testMovieId) throw new Error(&#x27;The temporary movie was not created.&#x27;);
+        const updatedOverview &#x3D; &#x60;${testMovie.overview} Updated.&#x60;;
+        await firstValueFrom(
+          this.movieService.editMovie(testMovieId, { overview: updatedOverview }),
+        );
+        const updatedMovie &#x3D; await firstValueFrom(this.movieService.getMovieById(testMovieId));
+        if (updatedMovie?.overview !&#x3D;&#x3D; updatedOverview) {
+          throw new Error(&#x27;The temporary movie did not return the updated overview.&#x27;);
+        }
+      });
+
+      await this.runCheck(&#x27;MovieService.deleteMovie(id)&#x27;, async () &#x3D;&gt; {
+        if (!testMovieId) throw new Error(&#x27;The temporary movie was not created.&#x27;);
+        await firstValueFrom(this.movieService.deleteMovie(testMovieId));
+        try {
+          await firstValueFrom(this.movieService.getMovieById(testMovieId));
+        } catch (error) {
+          if (error instanceof HttpErrorResponse &amp;&amp; error.status &#x3D;&#x3D;&#x3D; 404) {
+            testMovieId &#x3D; &#x27;&#x27;;
+            return;
+          }
+          throw error;
+        }
+        throw new Error(&#x27;The temporary movie is still available after the delete request.&#x27;);
+      });
+    }
+
+    if (!localStorage.getItem(&#x27;token&#x27;)) {
+      await this.runCheck(
+        &#x27;ReviewService.addReview(movieId, review) rejects logged-out users&#x27;,
+        async () &#x3D;&gt; {
+          if (!movieId) throw new Error(&#x27;Page 1 did not include a movie ID.&#x27;);
+          try {
+            await firstValueFrom(
+              this.reviewService.addReview(movieId, {
+                comment: testReviewComment,
+                stars: 5,
+              }),
+            );
+          } catch (error) {
+            if (error instanceof HttpErrorResponse &amp;&amp; error.status &#x3D;&#x3D;&#x3D; 401) return;
+            throw error;
+          }
+          throw new Error(
+            &#x27;The logged-out review request was accepted instead of returning HTTP 401.&#x27;,
+          );
+        },
+      );
+      this.skipCheck(&#x27;ReviewService.editReview(movieId, reviewId, review)&#x27;, &#x27;Requires a JWT.&#x27;);
+      this.skipCheck(&#x27;ReviewService.deleteReview(movieId, reviewId)&#x27;, &#x27;Requires a JWT.&#x27;);
+    } else {
+      await this.runCheck(&#x27;ReviewService.addReview(movieId, review)&#x27;, async () &#x3D;&gt; {
+        if (!movieId) throw new Error(&#x27;Page 1 did not include a movie ID.&#x27;);
+        const created &#x3D; await firstValueFrom(
+          this.reviewService.addReview(movieId, {
+            comment: testReviewComment,
+            stars: 5,
+          }),
+        );
+        testReviewId &#x3D; this.getReviewId(created);
+        if (!testReviewId) {
+          const response &#x3D; await firstValueFrom(this.reviewService.getAllReviews(movieId, 1, 1000));
+          testReviewId &#x3D; this.getReviewId(
+            this.getResults(response).find((review) &#x3D;&gt; review.comment &#x3D;&#x3D;&#x3D; testReviewComment),
+          );
+        }
+        if (!testReviewId) {
+          throw new Error(
+            &#x27;Review was added but its ID was unavailable; manual cleanup may be needed.&#x27;,
+          );
+        }
+      });
+
+      await this.runCheck(&#x27;ReviewService.editReview(movieId, reviewId, review)&#x27;, async () &#x3D;&gt; {
+        if (!testReviewId || !movieId) throw new Error(&#x27;The temporary review was not created.&#x27;);
+        const updatedComment &#x3D; &#x60;${testReviewComment} updated&#x60;;
+        await firstValueFrom(
+          this.reviewService.editReview(movieId, testReviewId, {
+            comment: updatedComment,
+            stars: 4,
+          }),
+        );
+        const updatedReview &#x3D; await firstValueFrom(
+          this.reviewService.getReview(movieId, testReviewId),
+        );
+        if (this.getReview(updatedReview)?.comment !&#x3D;&#x3D; updatedComment) {
+          throw new Error(&#x27;The temporary review did not return the updated comment.&#x27;);
+        }
+      });
+
+      await this.runCheck(&#x27;ReviewService.deleteReview(movieId, reviewId)&#x27;, async () &#x3D;&gt; {
+        if (!testReviewId || !movieId) throw new Error(&#x27;The temporary review was not created.&#x27;);
+        await firstValueFrom(this.reviewService.deleteReview(movieId, testReviewId));
+        const response &#x3D; await firstValueFrom(this.reviewService.getAllReviews(movieId, 1, 1000));
+        if (
+          this.getResults(response).some(
+            (review) &#x3D;&gt;
+              this.getReviewId(review) &#x3D;&#x3D;&#x3D; testReviewId ||
+              review.comment &#x3D;&#x3D;&#x3D; testReviewComment ||
+              review.comment &#x3D;&#x3D;&#x3D; &#x60;${testReviewComment} updated&#x60;,
+          )
+        ) {
+          throw new Error(&#x27;The temporary review is still present after the delete request.&#x27;);
+        }
+        testReviewId &#x3D; &#x27;&#x27;;
+      });
+    }
+
+    if (testMovieId || testReviewId) {
+      this.test_output.update((results) &#x3D;&gt; [
+        ...results,
+        &#x27;FAIL: Cleanup — a temporary record may remain; review the preceding failures.&#x27;,
+      ]);
+    }
+    this.isRunning.set(false);
+  }
+
+  /**
+   * Checks that a movie-list endpoint returns a results array.
+   * @param name Label displayed for this report check.
+   * @param request Function that performs the movie-list request.
+   */
+  private async checkMovieList(name: string, request: () &#x3D;&gt; ReturnType&lt;MovieService[&#x27;getMovies&#x27;]&gt;) {
+    await this.runCheck(name, async () &#x3D;&gt; {
+      const response &#x3D; await firstValueFrom(request());
+      if (!Array.isArray(response?.results)) {
+        throw new Error(&#x27;The response does not contain a results array.&#x27;);
+      }
+    });
+  }
+
+  /**
+   * Runs one report check and stores its pass or failure result.
+   * @param name Label displayed for this report check.
+   * @param check Asynchronous assertion to execute.
+   */
+  private async runCheck(name: string, check: () &#x3D;&gt; Promise&lt;void&gt;): Promise&lt;void&gt; {
+    try {
+      await check();
+      this.test_output.update((results) &#x3D;&gt; [...results, &#x60;PASS: ${name}&#x60;]);
+    } catch (error) {
+      this.test_output.update((results) &#x3D;&gt; [
+        ...results,
+        &#x60;FAIL: ${name} — ${this.errorMessage(error)}&#x60;,
+      ]);
+    }
+  }
+
+  /**
+   * Adds a skipped check to the report with its reason.
+   * @param name Label displayed for the skipped check.
+   * @param reason Explanation of why the check was not run.
+   */
+  private skipCheck(name: string, reason: string): void {
+    this.test_output.update((results) &#x3D;&gt; [...results, &#x60;SKIP: ${name} — ${reason}&#x60;]);
+  }
+
+  /**
+   * Creates the temporary movie payload used by authenticated write checks.
+   * @param title Unique title assigned to the temporary movie.
+   * @returns Movie payload suitable for the create endpoint.
+   */
+  private createTestMovie(title: string): any {
+    return {
+      title,
+      overview: &#x27;Temporary FE19 service test movie; safe to remove.&#x27;,
+      release_year: 2020,
+      runtime: 90,
+      production_companies: [{ name: &#x27;FE19 Test Studio&#x27; }],
+      genres: [&#x27;Action&#x27;],
+      keywords: [&#x27;fe19-test&#x27;],
+      directors: [{ name: &#x27;FE19 Test Director&#x27; }],
+      cast: [{ name: &#x27;FE19 Test Actor&#x27;, character: &#x27;Test role&#x27; }],
+      statistics: {
+        budget: 0,
+        revenue: 0,
+        popularity: 0,
+        tmdb_rating: 5,
+        vote_count: 1,
+      },
+      flags: {},
+    };
+  }
+
+  /**
+   * Extracts a result list from supported API response shapes.
+   * @param response API response to normalize.
+   * @returns Result records found in the response.
+   */
+  private getResults(response: any): any[] {
+    if (Array.isArray(response)) return response;
+    if (Array.isArray(response?.results)) return response.results;
+    if (response?._id || response?.id) return [response];
+    return [];
+  }
+
+  /**
+   * Extracts a movie identifier from supported API response shapes.
+   * @param movie Movie record to inspect.
+   * @returns Movie identifier, or an empty string when unavailable.
+   */
+  private getMovieId(movie: any): string {
+    const id &#x3D; movie?._id ?? movie?.id ?? movie?.movie_id ?? movie?.inserted_id;
+    if (typeof id &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return id;
+    if (typeof id?.$oid &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return id.$oid;
+    return &#x27;&#x27;;
+  }
+
+  /**
+   * Extracts a review identifier from supported API response shapes.
+   * @param review Review record or wrapper to inspect.
+   * @returns Review identifier, or an empty string when unavailable.
+   */
+  private getReviewId(review: any): string {
+    const target &#x3D; this.getReview(review);
+    const id &#x3D; target?._id ?? target?.id ?? target?.review_id ?? target?.inserted_id;
+    if (typeof id &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return id;
+    if (typeof id?.$oid &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return id.$oid;
+    return &#x27;&#x27;;
+  }
+
+  /**
+   * Unwraps review data returned directly or inside a response wrapper.
+   * @param review Review record or wrapper to normalize.
+   * @returns The unwrapped review record.
+   */
+  private getReview(review: any): any {
+    return review?.review ?? review?.data ?? review;
+  }
+
+  /**
+   * Converts an unknown check error into concise report text.
+   * @param error Error caught while running a check.
+   * @returns Human-readable error message.
+   */
+  private errorMessage(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      return &#x60;HTTP ${error.status || &#x27;network error&#x27;}${error.statusText ? &#x60;: ${error.statusText}&#x60; : &#x27;&#x27;}&#x60;;
+    }
+    return error instanceof Error ? error.message : String(error);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;test-report&quot;&gt;
+  &lt;header class&#x3D;&quot;test-report-header&quot;&gt;
+    &lt;p class&#x3D;&quot;eyebrow&quot;&gt;LIVE API CHECKS&lt;/p&gt;
+    &lt;h1&gt;Test Report&lt;/h1&gt;
+    &lt;p&gt;Checks MovieService and ReviewService against the configured Flask API.&lt;/p&gt;
+    &lt;p&gt;
+      Movie write checks require an admin session; review write checks require a JWT. Temporary test
+      records are removed after the checks.
+    &lt;/p&gt;
+    &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;run-button&quot; [disabled]&#x3D;&quot;isRunning()&quot; (click)&#x3D;&quot;runTests()&quot;&gt;
+      {{ isRunning() ? &#x27;Running tests…&#x27; : &#x27;Run tests again&#x27; }}
+    &lt;/button&gt;
+  &lt;/header&gt;
+
+  &lt;p class&#x3D;&quot;run-status&quot; role&#x3D;&quot;status&quot; aria-live&#x3D;&quot;polite&quot;&gt;
+    {{ isRunning() ? &#x27;Tests are running…&#x27; : &#x27;Test run complete.&#x27; }}
+  &lt;/p&gt;
+
+  &lt;ol class&#x3D;&quot;test-results&quot; aria-label&#x3D;&quot;Test results&quot;&gt;
+    @for (result of test_output(); track $index) {
+      &lt;li
+        [class.pass]&#x3D;&quot;result.startsWith(&#x27;PASS:&#x27;)&quot;
+        [class.fail]&#x3D;&quot;result.startsWith(&#x27;FAIL:&#x27;)&quot;
+        [class.skip]&#x3D;&quot;result.startsWith(&#x27;SKIP:&#x27;)&quot;
+      &gt;
+        {{ result }}
+      &lt;/li&gt;
+    }
+  &lt;/ol&gt;
+&lt;/main&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./test-movie-service.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.test-report {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.test-report-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: #0d6efd;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.test-report-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.test-report-header &gt; p:not(.eyebrow) {
+  margin: 0.6rem 0 1rem;
+  color: #495057;
+}
+
+.run-button {
+  padding: 0.55rem 1rem;
+  color: #fff;
+  background: #0d6efd;
+  border: 1px solid #0d6efd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.run-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.run-status {
+  margin: 1rem 0;
+  color: #495057;
+}
+
+.test-results {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 2rem;
+}
+
+.test-results li {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.test-results li.pass {
+  color: #0f5132;
+  background: #d1e7dd;
+  border-color: #badbcc;
+}
+
+.test-results li.fail {
+  color: #842029;
+  background: #f8d7da;
+  border-color: #f5c2c7;
+}
+
+.test-results li.skip {
+  color: #664d03;
+  background: #fff3cd;
+  border-color: #ffecb5;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="test-report">  <header class="test-report-header">    <p class="eyebrow">LIVE API CHECKS</p>    <h1>Test Report</h1>    <p>Checks MovieService and ReviewService against the configured Flask API.</p>    <p>      Movie write checks require an admin session; review write checks require a JWT. Temporary test      records are removed after the checks.    </p>    <button type="button" class="run-button" [disabled]="isRunning()" (click)="runTests()">      {{ isRunning() ? \'Running tests…\' : \'Run tests again\' }}    </button>  </header>  <p class="run-status" role="status" aria-live="polite">    {{ isRunning() ? \'Tests are running…\' : \'Test run complete.\' }}  </p>  <ol class="test-results" aria-label="Test results">    @for (result of test_output(); track $index) {      <li        [class.pass]="result.startsWith(\'PASS:\')"        [class.fail]="result.startsWith(\'FAIL:\')"        [class.skip]="result.startsWith(\'SKIP:\')"      >        {{ result }}      </li>    }  </ol></main></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Auth', 'selector': 'app-auth'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Movie', 'selector': 'app-movie'},{'name': 'MovieForm', 'selector': 'app-movie-form'},{'name': 'Movies', 'selector': 'app-movies'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'Reviews', 'selector': 'app-reviews'},{'name': 'TestMovieService', 'selector': 'app-test-movie-service'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'TestMovieService'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'TestMovieService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

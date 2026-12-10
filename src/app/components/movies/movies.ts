@@ -7,6 +7,7 @@ import { PosterService } from '../../services/poster-service';
 import { MovieForm } from '../movie-form/movie-form';
 import { AuthService } from '../../services/auth-service';
 
+/** Displays, searches, filters, and paginates the movie directory. */
 @Component({
   imports: [FormsModule, RouterModule, MovieForm],
   providers: [MovieService, PosterService],
@@ -15,16 +16,25 @@ import { AuthService } from '../../services/auth-service';
   templateUrl: './movies.html',
 })
 export class Movies {
+  /** @description Runtime formatter exposed to the movie list template. */
   readonly formatRuntime = formatRuntime;
 
+  /** @description Movies currently shown in the directory. */
   movie_list: any[] = [];
+  /** @description Current one-based page number. */
   page: number = 1;
+  /** @description Total pages available for the active query. */
   totalPages: number = 1;
+  /** @description Total number of movies matching the active query. */
   totalItems: number = 0;
 
+  /** @description Active directory mode such as all, search, or popular. */
   activeMode: string = 'all';
+  /** @description Text entered for movie search. */
   searchQuery: string = '';
+  /** @description Selected genre filter. */
   selectedGenre: string = '';
+  /** @description Genres available in the filter menu. */
   genres: string[] = [
     'Action',
     'Adventure',
@@ -44,6 +54,13 @@ export class Movies {
     'History',
   ];
 
+  /**
+   * Creates the movie directory component.
+   * @param movieService Service used to retrieve movies.
+   * @param posterService Service used to retrieve poster URLs.
+   * @param changeDetector Change detector notified after asynchronous poster updates.
+   * @param authService Authentication state used by administrative controls.
+   */
   constructor(
     protected movieService: MovieService,
     private posterService: PosterService,
@@ -51,6 +68,7 @@ export class Movies {
     protected authService: AuthService,
   ) {}
 
+  /** Restores the saved page and loads the active movie list. */
   ngOnInit(): void {
     if (sessionStorage['page']) {
       this.page = Number(sessionStorage['page']);
@@ -58,6 +76,7 @@ export class Movies {
     this.loadMovies();
   }
 
+  /** Loads movies for the current mode, page, and search filters. */
   loadMovies(): void {
     sessionStorage['page'] = this.page;
     let request;
@@ -103,13 +122,16 @@ export class Movies {
     });
   }
 
+  /** Whether the add-movie form is currently visible. */
   isAdding = signal(false);
 
+  /** Closes the add form and reloads the movie list after a successful save. */
   onMovieAdded() {
     this.isAdding.set(false);
     this.loadMovies();
   }
 
+  /** Applies the current search and genre filters, or resets to all movies. */
   applySearchAndFilter(): void {
     if (!this.searchQuery.trim() && !this.selectedGenre.trim()) {
       this.setMode('all');
@@ -120,6 +142,10 @@ export class Movies {
     this.loadMovies();
   }
 
+  /**
+   * Selects a movie-list mode and loads its first page.
+   * @param mode List mode to activate.
+   */
   setMode(mode: string): void {
     this.activeMode = mode;
     if (mode !== 'search') {
@@ -130,6 +156,7 @@ export class Movies {
     this.loadMovies();
   }
 
+  /** Moves to the previous page when one is available. */
   previousPage(): void {
     if (this.page > 1) {
       this.page = this.page - 1;
@@ -137,6 +164,7 @@ export class Movies {
     }
   }
 
+  /** Moves to the next page and smoothly scrolls to the top. */
   nextPage(): void {
     if (this.page < this.totalPages) {
       this.page = this.page + 1;

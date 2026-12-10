@@ -1,3 +1,8 @@
+/**
+ * Formats a runtime in minutes as hours and minutes.
+ * @param runtime Runtime length in minutes, or null when it is unavailable.
+ * @returns A human-readable runtime or "Not listed" for unavailable values.
+ */
 export function formatRuntime(runtime: number | null | undefined): string {
   if (runtime == null || !Number.isFinite(runtime)) {
     return 'Not listed';

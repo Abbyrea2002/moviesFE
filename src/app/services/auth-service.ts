@@ -3,18 +3,33 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { tap } from 'rxjs';
 import { API_HOST } from '../utils/constants';
 
+/** Authentication state and HTTP operations for user sessions. */
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
+  /** @description Base URL for authentication API routes. */
   private baseUrl = API_HOST + '/api/v1.0';
 
+  /** @description Whether the current browser session has a token. */
   isLoggedIn = signal<boolean>(!!localStorage.getItem('token'));
+  /** @description Username associated with the current browser session. */
   currentUser = signal<string>(localStorage.getItem('username') || '');
+  /** @description Whether the current session belongs to an administrator. */
   isAdmin = signal<boolean>(this.readAdminFromToken());
 
+  /**
+   * Creates the authentication service.
+   * @param http Angular HTTP client used for authentication requests.
+   */
   constructor(private http: HttpClient) {}
 
+  /**
+   * Authenticates a user and stores the returned session details.
+   * @param username Account username.
+   * @param password Account password.
+   * @returns Observable containing the login response.
+   */
   login(username: string, password: string) {
     const credentials = btoa(username + ':' + password);
     const headers = new HttpHeaders({
@@ -36,10 +51,19 @@ export class AuthService {
     );
   }
 
+  /**
+   * Creates a new user account.
+   * @param userData Name, username, email, and password for the new account.
+   * @returns Observable containing the registration response.
+   */
   register(userData: { name: string; username: string; email: string; password: string }) {
     return this.http.post<any>(this.baseUrl + '/register', userData);
   }
 
+  /**
+   * Ends the current session and clears local session state on either outcome.
+   * @returns Observable containing the logout response.
+   */
   logout() {
     const token = localStorage.getItem('token') || '';
     const headers = new HttpHeaders({
@@ -54,6 +78,10 @@ export class AuthService {
     );
   }
 
+  /**
+   * Reads the administrator claim from the stored token, with a legacy fallback.
+   * @returns Whether the stored session is marked as an administrator.
+   */
   private readAdminFromToken(): boolean {
     const token = localStorage.getItem('token');
     if (!token) return false;
@@ -65,6 +93,7 @@ export class AuthService {
     }
   }
 
+  /** Clears the stored token, username, and authentication signals. */
   clearSession(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('username');

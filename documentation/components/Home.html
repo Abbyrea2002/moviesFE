@@ -1,0 +1,1672 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>movies-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">movies-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Home</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/home/home.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Displays featured titles and curated movie collections on the home page.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                                <code><a href="../injectables/PosterService.html" target="_self" >PosterService</a></code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-home</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./home.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./home.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./home.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/PosterService.html" target="_self" >PosterService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#changeDetector" >changeDetector</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#featuredMovie" >featuredMovie</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#movieService" >movieService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#posterService" >posterService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#rows" >rows</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#attachPosters" >attachPosters</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#clearError" >clearError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#extractMovies" >extractMovies</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadHomeRows" >loadHomeRows</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#scrollRow" >scrollRow</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="attachPosters"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>attachPosters</b></span>
+                        <a href="#attachPosters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>attachPosters(movies: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/app/components/home/home.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Loads and attaches poster URLs to movies that do not already have one.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>movies</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Movies to enrich with poster URLs.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearError"></a>
+                    <span class="name">
+                        <span ><b>clearError</b></span>
+                        <a href="#clearError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>clearError()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="156"
+                                    class="link-to-prism">src/app/components/home/home.ts:156</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Clears the home-page error message.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="extractMovies"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>extractMovies</b></span>
+                        <a href="#extractMovies"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>extractMovies(response: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="55"
+                                    class="link-to-prism">src/app/components/home/home.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Normalizes supported API response shapes into a movie list.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>response</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Response from a movie-list endpoint.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Movies found in the response.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadHomeRows"></a>
+                    <span class="name">
+                        <span ><b>loadHomeRows</b></span>
+                        <a href="#loadHomeRows"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadHomeRows()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="86"
+                                    class="link-to-prism">src/app/components/home/home.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Loads the featured movie and available home-page collections.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/app/components/home/home.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Loads home-page movie collections when the component initializes.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="scrollRow"></a>
+                    <span class="name">
+                        <span ><b>scrollRow</b></span>
+                        <a href="#scrollRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>scrollRow(container: HTMLElement, direction: "left" | "right")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="165"
+                                    class="link-to-prism">src/app/components/home/home.ts:165</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Scrolls a horizontal movie row in the requested direction.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>container</td>
+                                            <td>
+                                                        <code>HTMLElement</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Scrollable row element.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>direction</td>
+                                            <td>
+                                                        <code>&quot;left&quot; | &quot;right&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Direction in which to scroll.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="changeDetector"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>changeDetector</b></span>
+                        <a href="#changeDetector"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/home/home.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Change detector notified when poster URLs are attached.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string&gt;(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/home/home.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error message from the most recent collection request.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="featuredMovie"></a>
+                    <span class="name">
+                        <span ><b>featuredMovie</b></span>
+                        <a href="#featuredMovie"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;any | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/home/home.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Leading popular movie displayed in the featured area.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;boolean&gt;(true)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/home/home.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Whether home-page collections are being loaded.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="movieService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>movieService</b></span>
+                        <a href="#movieService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(MovieService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/home/home.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to load movie collections.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="posterService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>posterService</b></span>
+                        <a href="#posterService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(PosterService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/home/home.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to resolve poster images.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rows"></a>
+                    <span class="name">
+                        <span ><b>rows</b></span>
+                        <a href="#rows"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;MovieRow[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/home/home.ts:30</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie collections rendered on the home page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, OnInit, inject, signal } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { forkJoin } from &#x27;rxjs&#x27;;
+import { MovieService } from &#x27;../../services/movie-service&#x27;;
+import { PosterService } from &#x27;../../services/poster-service&#x27;;
+import { parseApiError } from &#x27;../../utils/api-error&#x27;;
+
+/** Data displayed for one titled collection on the home page. */
+interface MovieRow {
+  /** @description Heading displayed above the row. */
+  title: string;
+  /** @description Supporting text displayed with the heading. */
+  subtitle: string;
+  /** @description Movies displayed in the row. */
+  movies: any[];
+}
+
+/** Displays featured titles and curated movie collections on the home page. */
+@Component({
+  selector: &#x27;app-home&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  providers: [PosterService],
+  templateUrl: &#x27;./home.html&#x27;,
+  styleUrl: &#x27;./home.css&#x27;,
+})
+export class Home implements OnInit {
+  /** @description Movie collections rendered on the home page. */
+  rows &#x3D; signal&lt;MovieRow[]&gt;([]);
+  /** @description Leading popular movie displayed in the featured area. */
+  featuredMovie &#x3D; signal&lt;any | null&gt;(null);
+  /** @description Whether home-page collections are being loaded. */
+  loading &#x3D; signal&lt;boolean&gt;(true);
+  /** @description Error message from the most recent collection request. */
+  errorMessage &#x3D; signal&lt;string&gt;(&#x27;&#x27;);
+
+  /** @description Service used to load movie collections. */
+  private movieService &#x3D; inject(MovieService);
+  /** @description Service used to resolve poster images. */
+  private posterService &#x3D; inject(PosterService);
+  /** @description Change detector notified when poster URLs are attached. */
+  private changeDetector &#x3D; inject(ChangeDetectorRef);
+
+  /** Loads home-page movie collections when the component initializes. */
+  ngOnInit(): void {
+    this.loadHomeRows();
+  }
+
+  /**
+   * Normalizes supported API response shapes into a movie list.
+   * @param response Response from a movie-list endpoint.
+   * @returns Movies found in the response.
+   */
+  private extractMovies(response: any): any[] {
+    if (Array.isArray(response)) {
+      return response;
+    }
+    return response?.movies || response?.results || [];
+  }
+
+  /**
+   * Loads and attaches poster URLs to movies that do not already have one.
+   * @param movies Movies to enrich with poster URLs.
+   */
+  private attachPosters(movies: any[]): void {
+    movies.forEach((movie) &#x3D;&gt; {
+      if (movie.posterUrl) {
+        return;
+      }
+      this.posterService.getPosterUrl(movie.title, movie.release_year).subscribe({
+        next: (url) &#x3D;&gt; {
+          if (url) {
+            movie.posterUrl &#x3D; url;
+            this.rows.update((r) &#x3D;&gt; [...r]);
+            if (this.featuredMovie()?._id &#x3D;&#x3D;&#x3D; movie._id) {
+              this.featuredMovie.set({ ...movie });
+            }
+          }
+        },
+      });
+    });
+  }
+
+  /** Loads the featured movie and available home-page collections. */
+  loadHomeRows(): void {
+    this.loading.set(true);
+    this.errorMessage.set(&#x27;&#x27;);
+
+    forkJoin({
+      popular: this.movieService.getPopularMovies(1),
+      newest: this.movieService.getMoviesDescending(1),
+      family: this.movieService.searchMovies(1, &#x27;&#x27;, &#x27;Family&#x27;),
+      horror: this.movieService.searchMovies(1, &#x27;&#x27;, &#x27;Horror&#x27;),
+      sciFi: this.movieService.searchMovies(1, &#x27;&#x27;, &#x27;Science Fiction&#x27;),
+      action: this.movieService.searchMovies(1, &#x27;&#x27;, &#x27;Action&#x27;),
+    }).subscribe({
+      next: (response) &#x3D;&gt; {
+        const popularMovies &#x3D; this.extractMovies(response.popular);
+        const newestMovies &#x3D; this.extractMovies(response.newest);
+        const familyMovies &#x3D; this.extractMovies(response.family);
+        const horrorMovies &#x3D; this.extractMovies(response.horror);
+        const sciFiMovies &#x3D; this.extractMovies(response.sciFi);
+        const actionMovies &#x3D; this.extractMovies(response.action);
+
+        const builtRows: MovieRow[] &#x3D; [
+          {
+            title: &#x27;Most Popular&#x27;,
+            subtitle: &#x27;Trending titles across Stream Ledger&#x27;,
+            movies: popularMovies,
+          },
+          {
+            title: &#x27;Newest Releases&#x27;,
+            subtitle: &#x27;Sorted from newest to oldest&#x27;,
+            movies: newestMovies,
+          },
+          {
+            title: &#x27;Family Favourites&#x27;,
+            subtitle: &#x27;Great picks for all ages&#x27;,
+            movies: familyMovies,
+          },
+          {
+            title: &#x27;Horror&#x27;,
+            subtitle: &#x27;Thrills, chills &amp; late-night scares&#x27;,
+            movies: horrorMovies,
+          },
+          {
+            title: &#x27;Sci-Fi Spotlight&#x27;,
+            subtitle: &#x27;Future worlds &amp; space epics&#x27;,
+            movies: sciFiMovies,
+          },
+          {
+            title: &#x27;Action &amp; Adventure&#x27;,
+            subtitle: &#x27;High-energy picks&#x27;,
+            movies: actionMovies,
+          },
+        ].filter((row) &#x3D;&gt; row.movies.length &gt; 0);
+
+        builtRows.forEach((row) &#x3D;&gt; this.attachPosters(row.movies));
+
+        if (popularMovies.length &gt; 0) {
+          this.featuredMovie.set(popularMovies[0]);
+        }
+
+        this.rows.set(builtRows);
+        this.loading.set(false);
+      },
+      error: (err) &#x3D;&gt; {
+        this.loading.set(false);
+        this.errorMessage.set(parseApiError(err).message);
+      },
+    });
+  }
+
+  /** Clears the home-page error message. */
+  clearError(): void {
+    this.errorMessage.set(&#x27;&#x27;);
+  }
+
+  /**
+   * Scrolls a horizontal movie row in the requested direction.
+   * @param container Scrollable row element.
+   * @param direction Direction in which to scroll.
+   */
+  scrollRow(container: HTMLElement, direction: &#x27;left&#x27; | &#x27;right&#x27;): void {
+    const distance &#x3D; direction &#x3D;&#x3D;&#x3D; &#x27;left&#x27; ? -560 : 560;
+    container.scrollBy({ left: distance, behavior: &#x27;smooth&#x27; });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;home-page&quot;&gt;
+  @if (errorMessage()) {
+    &lt;div class&#x3D;&quot;error-banner&quot; role&#x3D;&quot;alert&quot;&gt;
+      &lt;span&gt;{{ errorMessage() }}&lt;/span&gt;
+      &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;banner-close&quot; aria-label&#x3D;&quot;Dismiss error&quot; (click)&#x3D;&quot;clearError()&quot;&gt;
+        ×
+      &lt;/button&gt;
+    &lt;/div&gt;
+  }
+
+  @if (loading()) {
+    &lt;p class&#x3D;&quot;home-status&quot;&gt;Loading movie collections...&lt;/p&gt;
+  } @else {
+    @if (featuredMovie(); as hero) {
+      &lt;section class&#x3D;&quot;home-hero&quot;&gt;
+        @if (hero.posterUrl) {
+          &lt;img [src]&#x3D;&quot;hero.posterUrl&quot; [alt]&#x3D;&quot;hero.title + &#x27; poster&#x27;&quot; class&#x3D;&quot;hero-poster&quot; /&gt;
+        }
+        &lt;div class&#x3D;&quot;hero-content&quot;&gt;
+          &lt;span class&#x3D;&quot;hero-badge&quot;&gt;Featured Spotlight&lt;/span&gt;
+          &lt;h1&gt;{{ hero.title }}&lt;/h1&gt;
+          &lt;p class&#x3D;&quot;hero-meta&quot;&gt;
+            {{ hero.release_year }}
+            @if (hero.runtime) {
+              · {{ hero.runtime }} mins
+            }
+            @if (hero.statistics?.tmdb_rating !&#x3D; null) {
+              · ★ {{ hero.statistics.tmdb_rating | number: &#x27;1.1-1&#x27; }}
+            }
+          &lt;/p&gt;
+          @if (hero.overview || hero.synopsis) {
+            &lt;p class&#x3D;&quot;hero-overview&quot;&gt;{{ hero.overview || hero.synopsis }}&lt;/p&gt;
+          }
+          &lt;div class&#x3D;&quot;hero-actions&quot;&gt;
+            &lt;a [routerLink]&#x3D;&quot;[&#x27;/movies&#x27;, hero._id]&quot; class&#x3D;&quot;btn-hero-primary&quot;&gt;
+              View Movie Details
+            &lt;/a&gt;
+            &lt;a [routerLink]&#x3D;&quot;[&#x27;/movies&#x27;]&quot; class&#x3D;&quot;btn-hero-secondary&quot;&gt; Browse Full Directory &lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    }
+
+    @for (row of rows(); track row.title) {
+      &lt;section class&#x3D;&quot;shelf-section&quot;&gt;
+        &lt;div class&#x3D;&quot;shelf-header&quot;&gt;
+          &lt;div&gt;
+            &lt;h2&gt;{{ row.title }}&lt;/h2&gt;
+            &lt;p class&#x3D;&quot;shelf-subtitle&quot;&gt;{{ row.subtitle }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;shelf-controls&quot;&gt;
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              class&#x3D;&quot;shelf-arrow&quot;
+              aria-label&#x3D;&quot;Scroll left&quot;
+              (click)&#x3D;&quot;scrollRow(track, &#x27;left&#x27;)&quot;
+            &gt;
+              ‹
+            &lt;/button&gt;
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              class&#x3D;&quot;shelf-arrow&quot;
+              aria-label&#x3D;&quot;Scroll right&quot;
+              (click)&#x3D;&quot;scrollRow(track, &#x27;right&#x27;)&quot;
+            &gt;
+              ›
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;shelf-track&quot; #track&gt;
+          @for (movie of row.movies; track movie._id) {
+            &lt;a [routerLink]&#x3D;&quot;[&#x27;/movies&#x27;, movie._id]&quot; class&#x3D;&quot;poster-item&quot;&gt;
+              &lt;div class&#x3D;&quot;poster-frame&quot;&gt;
+                @if (movie.posterUrl) {
+                  &lt;img [src]&#x3D;&quot;movie.posterUrl&quot; [alt]&#x3D;&quot;movie.title&quot; loading&#x3D;&quot;lazy&quot; /&gt;
+                } @else {
+                  &lt;div class&#x3D;&quot;poster-fallback&quot;&gt;{{ movie.title }}&lt;/div&gt;
+                }
+              &lt;/div&gt;
+              &lt;h3 class&#x3D;&quot;poster-title&quot;&gt;{{ movie.title }}&lt;/h3&gt;
+              &lt;span class&#x3D;&quot;poster-meta&quot;&gt;
+                {{ movie.release_year }}
+                @if (movie.statistics?.tmdb_rating !&#x3D; null) {
+                  · ★ {{ movie.statistics.tmdb_rating | number: &#x27;1.1-1&#x27; }}
+                }
+              &lt;/span&gt;
+            &lt;/a&gt;
+          }
+        &lt;/div&gt;
+      &lt;/section&gt;
+    }
+  }
+&lt;/main&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./home.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.home-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 5rem 1.25rem 3rem;
+}
+
+.home-status {
+  padding: 2rem 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  margin-bottom: 2.25rem;
+  background-color: #fdf6ef;
+  border: 1px solid #e6cdb5;
+  border-radius: 10px;
+}
+
+.hero-poster {
+  width: 145px;
+  height: 218px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hero-badge {
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #713e18;
+  background-color: #ffffff;
+  border: 1px solid #d5a77d;
+  border-radius: 999px;
+}
+
+.hero-content h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2328;
+}
+
+.hero-meta {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #713e18;
+}
+
+.hero-overview {
+  margin: 0.25rem 0 0.5rem;
+  color: #3d3d3d;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-hero-primary {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #9a4c18;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-hero-primary:hover {
+  background-color: #7d3c11;
+}
+
+.btn-hero-secondary {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #713e18;
+  background-color: #ffffff;
+  border: 1px solid #d5a77d;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-hero-secondary:hover {
+  background-color: #f8ece0;
+}
+
+.shelf-section {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.shelf-section:last-child {
+  border-bottom: none;
+}
+
+.shelf-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.shelf-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2328;
+}
+
+.shelf-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: #656d76;
+}
+
+.shelf-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.shelf-arrow {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #333;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.shelf-arrow:hover {
+  border-color: #9a4c18;
+  color: #9a4c18;
+}
+
+.shelf-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.65rem;
+  scroll-snap-type: x mandatory;
+}
+
+.poster-item {
+  flex: 0 0 165px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  scroll-snap-align: start;
+}
+
+.poster-frame {
+  width: 165px;
+  height: 245px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  border: 1px solid #e2e2e2;
+  margin-bottom: 0.5rem;
+}
+
+.poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.18s ease;
+}
+
+.poster-item:hover .poster-frame img {
+  transform: scale(1.03);
+}
+
+.poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.poster-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1f2328;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poster-item:hover .poster-title {
+  color: #9a4c18;
+}
+
+.poster-meta {
+  font-size: 0.8rem;
+  color: #656d76;
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="home-page">  @if (errorMessage()) {    <div class="error-banner" role="alert">      <span>{{ errorMessage() }}</span>      <button type="button" class="banner-close" aria-label="Dismiss error" (click)="clearError()">        ×      </button>    </div>  }  @if (loading()) {    <p class="home-status">Loading movie collections...</p>  } @else {    @if (featuredMovie(); as hero) {      <section class="home-hero">        @if (hero.posterUrl) {          <img [src]="hero.posterUrl" [alt]="hero.title + \' poster\'" class="hero-poster" />        }        <div class="hero-content">          <span class="hero-badge">Featured Spotlight</span>          <h1>{{ hero.title }}</h1>          <p class="hero-meta">            {{ hero.release_year }}            @if (hero.runtime) {              · {{ hero.runtime }} mins            }            @if (hero.statistics?.tmdb_rating != null) {              · ★ {{ hero.statistics.tmdb_rating | number: \'1.1-1\' }}            }          </p>          @if (hero.overview || hero.synopsis) {            <p class="hero-overview">{{ hero.overview || hero.synopsis }}</p>          }          <div class="hero-actions">            <a [routerLink]="[\'/movies\', hero._id]" class="btn-hero-primary">              View Movie Details            </a>            <a [routerLink]="[\'/movies\']" class="btn-hero-secondary"> Browse Full Directory </a>          </div>        </div>      </section>    }    @for (row of rows(); track row.title) {      <section class="shelf-section">        <div class="shelf-header">          <div>            <h2>{{ row.title }}</h2>            <p class="shelf-subtitle">{{ row.subtitle }}</p>          </div>          <div class="shelf-controls">            <button              type="button"              class="shelf-arrow"              aria-label="Scroll left"              (click)="scrollRow(track, \'left\')"            >              ‹            </button>            <button              type="button"              class="shelf-arrow"              aria-label="Scroll right"              (click)="scrollRow(track, \'right\')"            >              ›            </button>          </div>        </div>        <div class="shelf-track" #track>          @for (movie of row.movies; track movie._id) {            <a [routerLink]="[\'/movies\', movie._id]" class="poster-item">              <div class="poster-frame">                @if (movie.posterUrl) {                  <img [src]="movie.posterUrl" [alt]="movie.title" loading="lazy" />                } @else {                  <div class="poster-fallback">{{ movie.title }}</div>                }              </div>              <h3 class="poster-title">{{ movie.title }}</h3>              <span class="poster-meta">                {{ movie.release_year }}                @if (movie.statistics?.tmdb_rating != null) {                  · ★ {{ movie.statistics.tmdb_rating | number: \'1.1-1\' }}                }              </span>            </a>          }        </div>      </section>    }  }</main></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Auth', 'selector': 'app-auth'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Movie', 'selector': 'app-movie'},{'name': 'MovieForm', 'selector': 'app-movie-form'},{'name': 'Movies', 'selector': 'app-movies'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'Reviews', 'selector': 'app-reviews'},{'name': 'TestMovieService', 'selector': 'app-test-movie-service'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Home'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Home.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

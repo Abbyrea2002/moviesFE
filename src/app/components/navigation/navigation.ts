@@ -7,6 +7,7 @@ import { MovieService } from '../../services/movie-service';
 import { parseApiError } from '../../utils/api-error';
 import { AuthService } from '../../services/auth-service';
 
+/** Renders global navigation, title search, and authentication controls. */
 @Component({
   imports: [CommonModule, FormsModule, RouterModule, RouterLink],
   selector: 'app-navigation',
@@ -14,23 +15,37 @@ import { AuthService } from '../../services/auth-service';
   templateUrl: './navigation.html',
 })
 export class Navigation {
+  /** @description Search text entered in the navigation bar. */
   searchQuery = signal<string>('');
+  /** @description Movies returned by the latest title search. */
   searchResults = signal<any[]>([]);
+  /** @description Whether a title search request is in progress. */
   searching = signal<boolean>(false);
+  /** @description Search error or empty-result message. */
   searchError = signal<string>('');
+  /** @description Whether the search results dropdown is visible. */
   dropdownOpen = signal<boolean>(false);
 
+  /** @description Service used to search movies by title. */
   private movieService = inject(MovieService);
+  /** @description Router used to navigate to a selected movie. */
   private router = inject(Router);
+  /** @description Navigation element used to detect outside clicks. */
   private elementRef = inject(ElementRef);
+  /** @description Authentication state used by navigation controls. */
   authService = inject(AuthService);
 
+  /** Logs out the current user and navigates to the home page. */
   logout(): void {
     this.authService.logout().subscribe(() => {
       this.router.navigate(['/']);
     });
   }
 
+  /**
+   * Updates the search input and clears results for blank text.
+   * @param value Current search input value.
+   */
   onSearchInput(value: string): void {
     this.searchQuery.set(value);
     if (!value.trim()) {
@@ -38,6 +53,10 @@ export class Navigation {
     }
   }
 
+  /**
+   * Searches for a movie title and opens the results dropdown.
+   * @param event Search form submission event.
+   */
   onSearchSubmit(event: Event): void {
     event.preventDefault();
     const trimmed = this.searchQuery().trim();
@@ -73,6 +92,7 @@ export class Navigation {
     });
   }
 
+  /** Clears search text, results, errors, and dropdown state. */
   clearSearch(): void {
     this.searchQuery.set('');
     this.searchResults.set([]);
@@ -81,6 +101,11 @@ export class Navigation {
     this.dropdownOpen.set(false);
   }
 
+  /**
+   * Extracts a movie identifier from supported API response shapes.
+   * @param movie Movie record to inspect.
+   * @returns The movie identifier, or an empty string when unavailable.
+   */
   getMovieId(movie: any): string {
     if (!movie) return '';
     if (typeof movie._id === 'string') return movie._id;
@@ -88,6 +113,10 @@ export class Navigation {
     return movie.id || '';
   }
 
+  /**
+   * Clears search state and navigates to the selected movie when it has an ID.
+   * @param movie Selected movie record.
+   */
   selectMovie(movie: any): void {
     const id = this.getMovieId(movie);
     this.clearSearch();
@@ -96,6 +125,10 @@ export class Navigation {
     }
   }
 
+  /**
+   * Closes the results dropdown when a click occurs outside navigation.
+   * @param event Document click event.
+   */
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as Node | null;

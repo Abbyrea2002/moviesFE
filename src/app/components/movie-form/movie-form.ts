@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { MovieService } from '../../services/movie-service';
 import { parseApiError } from '../../utils/api-error';
 
+/** Collects and validates the fields needed to create or edit a movie. */
 @Component({
   selector: 'app-movie-form',
   standalone: true,
@@ -21,43 +22,72 @@ import { parseApiError } from '../../utils/api-error';
   styleUrl: './movie-form.css',
 })
 export class MovieForm {
+  /** @description Service used to create or update movie records. */
   private movieService = inject(MovieService);
 
+  /** @description Movie being edited, or null when creating a movie. */
   movie = input<any>(null);
+  /** @description Emits after a movie has been saved successfully. */
   saved = output<void>();
+  /** @description Emits when the user cancels the form. */
   cancelled = output<void>();
 
+  /** @description Whether the form is editing an existing movie. */
   isEditMode = computed(() => !!this.movie()?._id);
+  /** @description General validation or API error message. */
   errorMessage = signal('');
+  /** @description Validation errors associated with the form. */
   fieldErrors = signal<string[]>([]);
 
+  /** @description Movie title entered in the form. */
   title = '';
+  /** @description Movie overview entered in the form. */
   overview = '';
+  /** @description Movie release year entered in the form. */
   release_year: number | null = null;
+  /** @description Movie runtime in minutes entered in the form. */
   runtime: number | null = null;
 
+  /** @description Movie budget value. */
   budget: number | null = 0;
+  /** @description Movie revenue value. */
   revenue: number | null = 0;
+  /** @description Movie popularity value. */
   popularity: number | null = 0;
+  /** @description TMDB rating value. */
   tmdb_rating: number | null = 0;
+  /** @description Number of votes associated with the rating. */
   vote_count: number | null = 0;
 
+  /** @description Movie genres entered in the form. */
   genres = signal<string[]>([]);
+  /** @description Movie keywords entered in the form. */
   keywords = signal<string[]>([]);
+  /** @description Production company names entered in the form. */
   productionCompanies = signal<string[]>([]);
+  /** @description Director names entered in the form. */
   directors = signal<string[]>([]);
 
+  /** @description Cast members entered in the form. */
   cast = signal<{ name: string; character: string }[]>([]);
 
+  /** @description Existing movie flags preserved when editing. */
   private existingFlags: any = {};
 
+  /** @description New genre input value. */
   newGenre = '';
+  /** @description New keyword input value. */
   newKeyword = '';
+  /** @description New production company input value. */
   newCompany = '';
+  /** @description New director input value. */
   newDirector = '';
+  /** @description New actor name input value. */
   newActorName = '';
+  /** @description New actor character input value. */
   newCharacterName = '';
 
+  /** Initializes form fields from the current movie input when it changes. */
   constructor() {
     effect(() => {
       const m = this.movie();
@@ -93,6 +123,10 @@ export class MovieForm {
     });
   }
 
+  /**
+   * Adds a trimmed tag to the selected list and clears its input.
+   * @param field Tag category to update.
+   */
   addTag(field: 'genre' | 'keyword' | 'company' | 'director') {
     if (field === 'genre') {
       this.addItem(this.genres, this.newGenre, () => (this.newGenre = ''));
@@ -105,6 +139,12 @@ export class MovieForm {
     }
   }
 
+  /**
+   * Adds a unique non-empty value to a signal-backed list.
+   * @param list List to update.
+   * @param value Candidate value to add.
+   * @param clearFn Callback that clears the input value.
+   */
   private addItem(list: WritableSignal<string[]>, value: string, clearFn: () => void) {
     const trimmed = value.trim();
     if (trimmed && !list().includes(trimmed)) {
@@ -113,10 +153,16 @@ export class MovieForm {
     clearFn();
   }
 
+  /**
+   * Removes an item from a signal-backed list by index.
+   * @param list List to update.
+   * @param index Index of the item to remove.
+   */
   removeItem(list: WritableSignal<any[]>, index: number) {
     list.update((items) => items.filter((_, i) => i !== index));
   }
 
+  /** Adds an actor when both the actor name and character are provided. */
   addCastMember() {
     const name = this.newActorName.trim();
     const character = this.newCharacterName.trim();
@@ -127,10 +173,12 @@ export class MovieForm {
     }
   }
 
+  /** Emits the cancellation event to the parent component. */
   onCancel() {
     this.cancelled.emit();
   }
 
+  /** Validates the form and submits a create or update request. */
   onSubmit() {
     this.errorMessage.set('');
     this.fieldErrors.set([]);
@@ -228,6 +276,10 @@ export class MovieForm {
     }
   }
 
+  /**
+   * Converts an API error into form-level and field-level messages.
+   * @param err Error returned by the movie API.
+   */
   private handleApiError(err: any) {
     const parsed = parseApiError(err);
     this.errorMessage.set(parsed.message);

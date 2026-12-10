@@ -1,0 +1,2870 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>movies-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">movies-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  MovieForm</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/movie-form/movie-form.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Collects and validates the fields needed to create or edit a movie.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-movie-form</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./movie-form.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./movie-form.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./movie-form.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/Movie.html" target="_self" >Movie</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/Movies.html" target="_self" >Movies</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#budget" >budget</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#cast" >cast</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#directors" >directors</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#existingFlags" >existingFlags</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#fieldErrors" >fieldErrors</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#genres" >genres</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#isEditMode" >isEditMode</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#keywords" >keywords</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#movieService" >movieService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#newActorName" >newActorName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#newCharacterName" >newCharacterName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#newCompany" >newCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#newDirector" >newDirector</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#newGenre" >newGenre</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#newKeyword" >newKeyword</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#overview" >overview</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#popularity" >popularity</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#productionCompanies" >productionCompanies</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#release_year" >release_year</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#revenue" >revenue</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#runtime" >runtime</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#title" >title</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#tmdb_rating" >tmdb_rating</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#vote_count" >vote_count</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#addCastMember" >addCastMember</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#addItem" >addItem</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#addTag" >addTag</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#handleApiError" >handleApiError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onCancel" >onCancel</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#removeItem" >removeItem</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#movie" >movie</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#cancelled" >cancelled</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#saved" >saved</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/components/movie-form/movie-form.ts:88</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Initializes form fields from the current movie input when it changes.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="movie"></a>
+                        <b>movie</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/movie-form/movie-form.ts:29</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Movie being edited, or null when creating a movie.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="cancelled"></a>
+                        <b>cancelled</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/movie-form/movie-form.ts:33</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Emits when the user cancels the form.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="saved"></a>
+                        <b>saved</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/movie-form/movie-form.ts:31</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Emits after a movie has been saved successfully.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addCastMember"></a>
+                    <span class="name">
+                        <span ><b>addCastMember</b></span>
+                        <a href="#addCastMember"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addCastMember()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="166"
+                                    class="link-to-prism">src/app/components/movie-form/movie-form.ts:166</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds an actor when both the actor name and character are provided.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addItem"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>addItem</b></span>
+                        <a href="#addItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>addItem(list: WritableSignal<string[]>, value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, clearFn: () => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="148"
+                                    class="link-to-prism">src/app/components/movie-form/movie-form.ts:148</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds a unique non-empty value to a signal-backed list.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>list</td>
+                                            <td>
+                                                        <code>WritableSignal&lt;string[]&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>List to update.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Candidate value to add.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>clearFn</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Callback that clears the input value.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addTag"></a>
+                    <span class="name">
+                        <span ><b>addTag</b></span>
+                        <a href="#addTag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addTag(field: "genre" | "keyword" | "company" | "director")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">src/app/components/movie-form/movie-form.ts:130</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds a trimmed tag to the selected list and clears its input.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>field</td>
+                                            <td>
+                                                        <code>&quot;genre&quot; | &quot;keyword&quot; | &quot;company&quot; | &quot;director&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Tag category to update.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleApiError"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>handleApiError</b></span>
+                        <a href="#handleApiError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>handleApiError(err: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="283"
+                                    class="link-to-prism">src/app/components/movie-form/movie-form.ts:283</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Converts an API error into form-level and field-level messages.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>err</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Error returned by the movie API.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onCancel"></a>
+                    <span class="name">
+                        <span ><b>onCancel</b></span>
+                        <a href="#onCancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onCancel()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="177"
+                                    class="link-to-prism">src/app/components/movie-form/movie-form.ts:177</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Emits the cancellation event to the parent component.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSubmit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">src/app/components/movie-form/movie-form.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Validates the form and submits a create or update request.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeItem"></a>
+                    <span class="name">
+                        <span ><b>removeItem</b></span>
+                        <a href="#removeItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeItem(list: WritableSignal<any[]>, index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="161"
+                                    class="link-to-prism">src/app/components/movie-form/movie-form.ts:161</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Removes an item from a signal-backed list by index.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>list</td>
+                                            <td>
+                                                        <code>WritableSignal&lt;any[]&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>List to update.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Index of the item to remove.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="budget"></a>
+                    <span class="name">
+                        <span ><b>budget</b></span>
+                        <a href="#budget"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/movie-form/movie-form.ts:52</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie budget value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cast"></a>
+                    <span class="name">
+                        <span ><b>cast</b></span>
+                        <a href="#cast"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;{ name: string; character: string }[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/components/movie-form/movie-form.ts:72</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Cast members entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="directors"></a>
+                    <span class="name">
+                        <span ><b>directors</b></span>
+                        <a href="#directors"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/components/movie-form/movie-form.ts:69</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Director names entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/movie-form/movie-form.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>General validation or API error message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="existingFlags"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>existingFlags</b></span>
+                        <a href="#existingFlags"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/components/movie-form/movie-form.ts:75</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Existing movie flags preserved when editing.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fieldErrors"></a>
+                    <span class="name">
+                        <span ><b>fieldErrors</b></span>
+                        <a href="#fieldErrors"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/movie-form/movie-form.ts:40</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Validation errors associated with the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="genres"></a>
+                    <span class="name">
+                        <span ><b>genres</b></span>
+                        <a href="#genres"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/components/movie-form/movie-form.ts:63</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie genres entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isEditMode"></a>
+                    <span class="name">
+                        <span ><b>isEditMode</b></span>
+                        <a href="#isEditMode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; !!this.movie()?._id)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/movie-form/movie-form.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Whether the form is editing an existing movie.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="keywords"></a>
+                    <span class="name">
+                        <span ><b>keywords</b></span>
+                        <a href="#keywords"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/components/movie-form/movie-form.ts:65</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie keywords entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="movieService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>movieService</b></span>
+                        <a href="#movieService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(MovieService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/movie-form/movie-form.ts:26</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to create or update movie records.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newActorName"></a>
+                    <span class="name">
+                        <span ><b>newActorName</b></span>
+                        <a href="#newActorName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/components/movie-form/movie-form.ts:86</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New actor name input value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newCharacterName"></a>
+                    <span class="name">
+                        <span ><b>newCharacterName</b></span>
+                        <a href="#newCharacterName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/components/movie-form/movie-form.ts:88</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New actor character input value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newCompany"></a>
+                    <span class="name">
+                        <span ><b>newCompany</b></span>
+                        <a href="#newCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/components/movie-form/movie-form.ts:82</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New production company input value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newDirector"></a>
+                    <span class="name">
+                        <span ><b>newDirector</b></span>
+                        <a href="#newDirector"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/components/movie-form/movie-form.ts:84</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New director input value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newGenre"></a>
+                    <span class="name">
+                        <span ><b>newGenre</b></span>
+                        <a href="#newGenre"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/components/movie-form/movie-form.ts:78</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New genre input value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newKeyword"></a>
+                    <span class="name">
+                        <span ><b>newKeyword</b></span>
+                        <a href="#newKeyword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/components/movie-form/movie-form.ts:80</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New keyword input value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="overview"></a>
+                    <span class="name">
+                        <span ><b>overview</b></span>
+                        <a href="#overview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/movie-form/movie-form.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie overview entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="popularity"></a>
+                    <span class="name">
+                        <span ><b>popularity</b></span>
+                        <a href="#popularity"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/components/movie-form/movie-form.ts:56</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie popularity value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="productionCompanies"></a>
+                    <span class="name">
+                        <span ><b>productionCompanies</b></span>
+                        <a href="#productionCompanies"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/components/movie-form/movie-form.ts:67</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Production company names entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="release_year"></a>
+                    <span class="name">
+                        <span ><b>release_year</b></span>
+                        <a href="#release_year"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/movie-form/movie-form.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie release year entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="revenue"></a>
+                    <span class="name">
+                        <span ><b>revenue</b></span>
+                        <a href="#revenue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/components/movie-form/movie-form.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie revenue value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="runtime"></a>
+                    <span class="name">
+                        <span ><b>runtime</b></span>
+                        <a href="#runtime"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/movie-form/movie-form.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie runtime in minutes entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="title"></a>
+                    <span class="name">
+                        <span ><b>title</b></span>
+                        <a href="#title"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/movie-form/movie-form.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Movie title entered in the form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tmdb_rating"></a>
+                    <span class="name">
+                        <span ><b>tmdb_rating</b></span>
+                        <a href="#tmdb_rating"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/components/movie-form/movie-form.ts:58</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>TMDB rating value.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="vote_count"></a>
+                    <span class="name">
+                        <span ><b>vote_count</b></span>
+                        <a href="#vote_count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/components/movie-form/movie-form.ts:60</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of votes associated with the rating.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Component,
+  WritableSignal,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { MovieService } from &#x27;../../services/movie-service&#x27;;
+import { parseApiError } from &#x27;../../utils/api-error&#x27;;
+
+/** Collects and validates the fields needed to create or edit a movie. */
+@Component({
+  selector: &#x27;app-movie-form&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: &#x27;./movie-form.html&#x27;,
+  styleUrl: &#x27;./movie-form.css&#x27;,
+})
+export class MovieForm {
+  /** @description Service used to create or update movie records. */
+  private movieService &#x3D; inject(MovieService);
+
+  /** @description Movie being edited, or null when creating a movie. */
+  movie &#x3D; input&lt;any&gt;(null);
+  /** @description Emits after a movie has been saved successfully. */
+  saved &#x3D; output&lt;void&gt;();
+  /** @description Emits when the user cancels the form. */
+  cancelled &#x3D; output&lt;void&gt;();
+
+  /** @description Whether the form is editing an existing movie. */
+  isEditMode &#x3D; computed(() &#x3D;&gt; !!this.movie()?._id);
+  /** @description General validation or API error message. */
+  errorMessage &#x3D; signal(&#x27;&#x27;);
+  /** @description Validation errors associated with the form. */
+  fieldErrors &#x3D; signal&lt;string[]&gt;([]);
+
+  /** @description Movie title entered in the form. */
+  title &#x3D; &#x27;&#x27;;
+  /** @description Movie overview entered in the form. */
+  overview &#x3D; &#x27;&#x27;;
+  /** @description Movie release year entered in the form. */
+  release_year: number | null &#x3D; null;
+  /** @description Movie runtime in minutes entered in the form. */
+  runtime: number | null &#x3D; null;
+
+  /** @description Movie budget value. */
+  budget: number | null &#x3D; 0;
+  /** @description Movie revenue value. */
+  revenue: number | null &#x3D; 0;
+  /** @description Movie popularity value. */
+  popularity: number | null &#x3D; 0;
+  /** @description TMDB rating value. */
+  tmdb_rating: number | null &#x3D; 0;
+  /** @description Number of votes associated with the rating. */
+  vote_count: number | null &#x3D; 0;
+
+  /** @description Movie genres entered in the form. */
+  genres &#x3D; signal&lt;string[]&gt;([]);
+  /** @description Movie keywords entered in the form. */
+  keywords &#x3D; signal&lt;string[]&gt;([]);
+  /** @description Production company names entered in the form. */
+  productionCompanies &#x3D; signal&lt;string[]&gt;([]);
+  /** @description Director names entered in the form. */
+  directors &#x3D; signal&lt;string[]&gt;([]);
+
+  /** @description Cast members entered in the form. */
+  cast &#x3D; signal&lt;{ name: string; character: string }[]&gt;([]);
+
+  /** @description Existing movie flags preserved when editing. */
+  private existingFlags: any &#x3D; {};
+
+  /** @description New genre input value. */
+  newGenre &#x3D; &#x27;&#x27;;
+  /** @description New keyword input value. */
+  newKeyword &#x3D; &#x27;&#x27;;
+  /** @description New production company input value. */
+  newCompany &#x3D; &#x27;&#x27;;
+  /** @description New director input value. */
+  newDirector &#x3D; &#x27;&#x27;;
+  /** @description New actor name input value. */
+  newActorName &#x3D; &#x27;&#x27;;
+  /** @description New actor character input value. */
+  newCharacterName &#x3D; &#x27;&#x27;;
+
+  /** Initializes form fields from the current movie input when it changes. */
+  constructor() {
+    effect(() &#x3D;&gt; {
+      const m &#x3D; this.movie();
+      if (m) {
+        this.title &#x3D; m.title || &#x27;&#x27;;
+        this.overview &#x3D; m.overview || &#x27;&#x27;;
+        this.release_year &#x3D; m.release_year ?? null;
+        this.runtime &#x3D; m.runtime ?? null;
+
+        this.budget &#x3D; m.statistics?.budget ?? 0;
+        this.revenue &#x3D; m.statistics?.revenue ?? 0;
+        this.popularity &#x3D; m.statistics?.popularity ?? 0;
+        this.tmdb_rating &#x3D; m.statistics?.tmdb_rating ?? 0;
+        this.vote_count &#x3D; m.statistics?.vote_count ?? 0;
+
+        this.genres.set([...(m.genres || [])]);
+        this.keywords.set([...(m.keywords || [])]);
+        this.directors.set(
+          (m.directors || []).map((d: any) &#x3D;&gt; (typeof d &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? d : d.name)),
+        );
+        this.productionCompanies.set(
+          (m.production_companies || []).map((c: any) &#x3D;&gt; (typeof c &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? c : c.name)),
+        );
+        this.cast.set(
+          (m.cast || []).map((member: any) &#x3D;&gt; ({
+            name: member.name || &#x27;&#x27;,
+            character: member.character || &#x27;&#x27;,
+          })),
+        );
+
+        this.existingFlags &#x3D; m.flags || {};
+      }
+    });
+  }
+
+  /**
+   * Adds a trimmed tag to the selected list and clears its input.
+   * @param field Tag category to update.
+   */
+  addTag(field: &#x27;genre&#x27; | &#x27;keyword&#x27; | &#x27;company&#x27; | &#x27;director&#x27;) {
+    if (field &#x3D;&#x3D;&#x3D; &#x27;genre&#x27;) {
+      this.addItem(this.genres, this.newGenre, () &#x3D;&gt; (this.newGenre &#x3D; &#x27;&#x27;));
+    } else if (field &#x3D;&#x3D;&#x3D; &#x27;keyword&#x27;) {
+      this.addItem(this.keywords, this.newKeyword, () &#x3D;&gt; (this.newKeyword &#x3D; &#x27;&#x27;));
+    } else if (field &#x3D;&#x3D;&#x3D; &#x27;company&#x27;) {
+      this.addItem(this.productionCompanies, this.newCompany, () &#x3D;&gt; (this.newCompany &#x3D; &#x27;&#x27;));
+    } else if (field &#x3D;&#x3D;&#x3D; &#x27;director&#x27;) {
+      this.addItem(this.directors, this.newDirector, () &#x3D;&gt; (this.newDirector &#x3D; &#x27;&#x27;));
+    }
+  }
+
+  /**
+   * Adds a unique non-empty value to a signal-backed list.
+   * @param list List to update.
+   * @param value Candidate value to add.
+   * @param clearFn Callback that clears the input value.
+   */
+  private addItem(list: WritableSignal&lt;string[]&gt;, value: string, clearFn: () &#x3D;&gt; void) {
+    const trimmed &#x3D; value.trim();
+    if (trimmed &amp;&amp; !list().includes(trimmed)) {
+      list.update((items) &#x3D;&gt; [...items, trimmed]);
+    }
+    clearFn();
+  }
+
+  /**
+   * Removes an item from a signal-backed list by index.
+   * @param list List to update.
+   * @param index Index of the item to remove.
+   */
+  removeItem(list: WritableSignal&lt;any[]&gt;, index: number) {
+    list.update((items) &#x3D;&gt; items.filter((_, i) &#x3D;&gt; i !&#x3D;&#x3D; index));
+  }
+
+  /** Adds an actor when both the actor name and character are provided. */
+  addCastMember() {
+    const name &#x3D; this.newActorName.trim();
+    const character &#x3D; this.newCharacterName.trim();
+    if (name &amp;&amp; character) {
+      this.cast.update((items) &#x3D;&gt; [...items, { name, character }]);
+      this.newActorName &#x3D; &#x27;&#x27;;
+      this.newCharacterName &#x3D; &#x27;&#x27;;
+    }
+  }
+
+  /** Emits the cancellation event to the parent component. */
+  onCancel() {
+    this.cancelled.emit();
+  }
+
+  /** Validates the form and submits a create or update request. */
+  onSubmit() {
+    this.errorMessage.set(&#x27;&#x27;);
+    this.fieldErrors.set([]);
+
+    const errors: string[] &#x3D; [];
+
+    if (!this.title.trim()) {
+      errors.push(&#x27;Title is required.&#x27;);
+    }
+    if (!this.overview.trim()) {
+      errors.push(&#x27;Overview is required.&#x27;);
+    }
+    if (
+      this.release_year &#x3D;&#x3D;&#x3D; null ||
+      this.release_year &#x3D;&#x3D;&#x3D; undefined ||
+      Number.isNaN(Number(this.release_year)) ||
+      Number(this.release_year) &lt; 1888
+    ) {
+      errors.push(&#x27;Please enter a valid release year (1888 or later).&#x27;);
+    }
+    if (
+      this.runtime &#x3D;&#x3D;&#x3D; null ||
+      this.runtime &#x3D;&#x3D;&#x3D; undefined ||
+      Number.isNaN(Number(this.runtime)) ||
+      Number(this.runtime) &lt;&#x3D; 0
+    ) {
+      errors.push(&#x27;Runtime must be greater than 0 minutes.&#x27;);
+    }
+    if (this.genres().length &#x3D;&#x3D;&#x3D; 0) {
+      errors.push(&#x27;Please add at least one genre.&#x27;);
+    }
+    if (this.keywords().length &#x3D;&#x3D;&#x3D; 0) {
+      errors.push(&#x27;Please add at least one keyword.&#x27;);
+    }
+    if (this.productionCompanies().length &#x3D;&#x3D;&#x3D; 0) {
+      errors.push(&#x27;Please add at least one production company.&#x27;);
+    }
+    if (this.directors().length &#x3D;&#x3D;&#x3D; 0) {
+      errors.push(&#x27;Please add at least one director.&#x27;);
+    }
+    if (this.cast().length &#x3D;&#x3D;&#x3D; 0) {
+      errors.push(&#x27;Please add at least one cast member.&#x27;);
+    }
+
+    const toZero &#x3D; (val: number | null) &#x3D;&gt; Number(val ?? 0);
+    const budget &#x3D; toZero(this.budget);
+    const revenue &#x3D; toZero(this.revenue);
+    const popularity &#x3D; toZero(this.popularity);
+    const tmdbRating &#x3D; toZero(this.tmdb_rating);
+    const voteCount &#x3D; toZero(this.vote_count);
+
+    if (budget &lt; 0 || revenue &lt; 0 || popularity &lt; 0 || voteCount &lt; 0) {
+      errors.push(&#x27;Budget, revenue, popularity, and vote count cannot be negative.&#x27;);
+    }
+    if (tmdbRating &lt; 0 || tmdbRating &gt; 10) {
+      errors.push(&#x27;TMDB rating must be between 0 and 10.&#x27;);
+    }
+
+    if (errors.length &gt; 0) {
+      this.errorMessage.set(&#x27;Please fix the following errors before saving:&#x27;);
+      this.fieldErrors.set(errors);
+      return;
+    }
+
+    const payload: any &#x3D; {
+      title: this.title.trim(),
+      overview: this.overview.trim(),
+      release_year: Number(this.release_year),
+      runtime: Number(this.runtime),
+      production_companies: this.productionCompanies().map((name) &#x3D;&gt; ({ name })),
+      genres: this.genres(),
+      keywords: this.keywords(),
+      directors: this.directors().map((name) &#x3D;&gt; ({ name })),
+      cast: this.cast(),
+      statistics: {
+        budget,
+        revenue,
+        popularity,
+        tmdb_rating: tmdbRating,
+        vote_count: voteCount,
+      },
+      flags: this.existingFlags,
+    };
+
+    if (this.isEditMode()) {
+      this.movieService.editMovie(this.movie()._id, payload).subscribe({
+        next: () &#x3D;&gt; this.saved.emit(),
+        error: (err) &#x3D;&gt; this.handleApiError(err),
+      });
+    } else {
+      this.movieService.addMovie(payload).subscribe({
+        next: () &#x3D;&gt; this.saved.emit(),
+        error: (err) &#x3D;&gt; this.handleApiError(err),
+      });
+    }
+  }
+
+  /**
+   * Converts an API error into form-level and field-level messages.
+   * @param err Error returned by the movie API.
+   */
+  private handleApiError(err: any) {
+    const parsed &#x3D; parseApiError(err);
+    this.errorMessage.set(parsed.message);
+    this.fieldErrors.set(parsed.fields);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;form-container&quot;&gt;
+  &lt;header class&#x3D;&quot;form-header&quot;&gt;
+    &lt;p class&#x3D;&quot;page-title&quot;&gt;{{ isEditMode() ? &#x27;EDIT MOVIE&#x27; : &#x27;ADD MOVIE&#x27; }}&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;form (ngSubmit)&#x3D;&quot;onSubmit()&quot;&gt;
+    &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+      &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        &lt;label for&#x3D;&quot;title&quot;&gt;Title&lt;/label&gt;
+        &lt;input id&#x3D;&quot;title&quot; type&#x3D;&quot;text&quot; name&#x3D;&quot;title&quot; [(ngModel)]&#x3D;&quot;title&quot; required /&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        &lt;label for&#x3D;&quot;release_year&quot;&gt;Release Year&lt;/label&gt;
+        &lt;input
+          id&#x3D;&quot;release_year&quot;
+          type&#x3D;&quot;number&quot;
+          name&#x3D;&quot;release_year&quot;
+          [(ngModel)]&#x3D;&quot;release_year&quot;
+          required
+        /&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        &lt;label for&#x3D;&quot;runtime&quot;&gt;Runtime (mins)&lt;/label&gt;
+        &lt;input
+          id&#x3D;&quot;runtime&quot;
+          type&#x3D;&quot;number&quot;
+          step&#x3D;&quot;0.1&quot;
+          name&#x3D;&quot;runtime&quot;
+          [(ngModel)]&#x3D;&quot;runtime&quot;
+          required
+        /&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-group form-group-full&quot;&gt;
+        &lt;label for&#x3D;&quot;overview&quot;&gt;Overview&lt;/label&gt;
+        &lt;textarea id&#x3D;&quot;overview&quot; name&#x3D;&quot;overview&quot; rows&#x3D;&quot;4&quot; [(ngModel)]&#x3D;&quot;overview&quot; required&gt;&lt;/textarea&gt;
+      &lt;/div&gt;
+
+      &lt;fieldset class&#x3D;&quot;form-section form-group-full&quot;&gt;
+        &lt;legend&gt;Statistics&lt;/legend&gt;
+        &lt;div class&#x3D;&quot;stats-grid&quot;&gt;
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+            &lt;label for&#x3D;&quot;budget&quot;&gt;Budget ($)&lt;/label&gt;
+            &lt;input id&#x3D;&quot;budget&quot; type&#x3D;&quot;number&quot; name&#x3D;&quot;budget&quot; [(ngModel)]&#x3D;&quot;budget&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+            &lt;label for&#x3D;&quot;revenue&quot;&gt;Revenue ($)&lt;/label&gt;
+            &lt;input id&#x3D;&quot;revenue&quot; type&#x3D;&quot;number&quot; name&#x3D;&quot;revenue&quot; [(ngModel)]&#x3D;&quot;revenue&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+            &lt;label for&#x3D;&quot;popularity&quot;&gt;Popularity&lt;/label&gt;
+            &lt;input
+              id&#x3D;&quot;popularity&quot;
+              type&#x3D;&quot;number&quot;
+              step&#x3D;&quot;0.01&quot;
+              name&#x3D;&quot;popularity&quot;
+              [(ngModel)]&#x3D;&quot;popularity&quot;
+            /&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+            &lt;label for&#x3D;&quot;tmdb_rating&quot;&gt;TMDb Rating&lt;/label&gt;
+            &lt;input
+              id&#x3D;&quot;tmdb_rating&quot;
+              type&#x3D;&quot;number&quot;
+              step&#x3D;&quot;0.1&quot;
+              min&#x3D;&quot;0&quot;
+              max&#x3D;&quot;10&quot;
+              name&#x3D;&quot;tmdb_rating&quot;
+              [(ngModel)]&#x3D;&quot;tmdb_rating&quot;
+            /&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+            &lt;label for&#x3D;&quot;vote_count&quot;&gt;Vote Count&lt;/label&gt;
+            &lt;input id&#x3D;&quot;vote_count&quot; type&#x3D;&quot;number&quot; name&#x3D;&quot;vote_count&quot; [(ngModel)]&#x3D;&quot;vote_count&quot; /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+
+      &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        &lt;label&gt;Genres&lt;/label&gt;
+        &lt;div class&#x3D;&quot;tag-list&quot;&gt;
+          @for (genre of genres(); track $index) {
+            &lt;span class&#x3D;&quot;tag-pill&quot;&gt;
+              {{ genre }}
+              &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;removeItem(genres, $index)&quot;&gt;×&lt;/button&gt;
+            &lt;/span&gt;
+          }
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;tag-input-row&quot;&gt;
+          &lt;input
+            type&#x3D;&quot;text&quot;
+            name&#x3D;&quot;newGenre&quot;
+            [(ngModel)]&#x3D;&quot;newGenre&quot;
+            placeholder&#x3D;&quot;Add genre...&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault(); addTag(&#x27;genre&#x27;)&quot;
+          /&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;addTag(&#x27;genre&#x27;)&quot;&gt;Add&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        &lt;label&gt;Directors&lt;/label&gt;
+        &lt;div class&#x3D;&quot;tag-list&quot;&gt;
+          @for (director of directors(); track $index) {
+            &lt;span class&#x3D;&quot;tag-pill&quot;&gt;
+              {{ director }}
+              &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;removeItem(directors, $index)&quot;&gt;×&lt;/button&gt;
+            &lt;/span&gt;
+          }
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;tag-input-row&quot;&gt;
+          &lt;input
+            type&#x3D;&quot;text&quot;
+            name&#x3D;&quot;newDirector&quot;
+            [(ngModel)]&#x3D;&quot;newDirector&quot;
+            placeholder&#x3D;&quot;Add director...&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault(); addTag(&#x27;director&#x27;)&quot;
+          /&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;addTag(&#x27;director&#x27;)&quot;&gt;Add&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        &lt;label&gt;Production Companies&lt;/label&gt;
+        &lt;div class&#x3D;&quot;tag-list&quot;&gt;
+          @for (company of productionCompanies(); track $index) {
+            &lt;span class&#x3D;&quot;tag-pill&quot;&gt;
+              {{ company }}
+              &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;removeItem(productionCompanies, $index)&quot;&gt;×&lt;/button&gt;
+            &lt;/span&gt;
+          }
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;tag-input-row&quot;&gt;
+          &lt;input
+            type&#x3D;&quot;text&quot;
+            name&#x3D;&quot;newCompany&quot;
+            [(ngModel)]&#x3D;&quot;newCompany&quot;
+            placeholder&#x3D;&quot;Add production company...&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault(); addTag(&#x27;company&#x27;)&quot;
+          /&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;addTag(&#x27;company&#x27;)&quot;&gt;Add&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        &lt;label&gt;Keywords&lt;/label&gt;
+        &lt;div class&#x3D;&quot;tag-list&quot;&gt;
+          @for (keyword of keywords(); track $index) {
+            &lt;span class&#x3D;&quot;tag-pill&quot;&gt;
+              {{ keyword }}
+              &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;removeItem(keywords, $index)&quot;&gt;×&lt;/button&gt;
+            &lt;/span&gt;
+          }
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;tag-input-row&quot;&gt;
+          &lt;input
+            type&#x3D;&quot;text&quot;
+            name&#x3D;&quot;newKeyword&quot;
+            [(ngModel)]&#x3D;&quot;newKeyword&quot;
+            placeholder&#x3D;&quot;Add keyword...&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault(); addTag(&#x27;keyword&#x27;)&quot;
+          /&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;addTag(&#x27;keyword&#x27;)&quot;&gt;Add&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-group form-group-full&quot;&gt;
+        &lt;label&gt;Cast&lt;/label&gt;
+        &lt;div class&#x3D;&quot;tag-list&quot;&gt;
+          @for (member of cast(); track $index) {
+            &lt;span class&#x3D;&quot;tag-pill&quot;&gt;
+              &lt;strong&gt;{{ member.name }}&lt;/strong&gt; as {{ member.character }}
+              &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;removeItem(cast, $index)&quot;&gt;×&lt;/button&gt;
+            &lt;/span&gt;
+          }
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;tag-input-row&quot;&gt;
+          &lt;input
+            type&#x3D;&quot;text&quot;
+            name&#x3D;&quot;newActorName&quot;
+            [(ngModel)]&#x3D;&quot;newActorName&quot;
+            placeholder&#x3D;&quot;Actor name...&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault(); addCastMember()&quot;
+          /&gt;
+          &lt;input
+            type&#x3D;&quot;text&quot;
+            name&#x3D;&quot;newCharacterName&quot;
+            [(ngModel)]&#x3D;&quot;newCharacterName&quot;
+            placeholder&#x3D;&quot;Character name...&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault(); addCastMember()&quot;
+          /&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;addCastMember()&quot;&gt;Add&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    @if (errorMessage()) {
+      &lt;div class&#x3D;&quot;error-banner&quot; role&#x3D;&quot;alert&quot;&gt;
+        &lt;p&gt;{{ errorMessage() }}&lt;/p&gt;
+        @if (fieldErrors().length &gt; 0) {
+          &lt;ul&gt;
+            @for (field of fieldErrors(); track field) {
+              &lt;li&gt;{{ field }}&lt;/li&gt;
+            }
+          &lt;/ul&gt;
+        }
+      &lt;/div&gt;
+    }
+    &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn-save&quot;&gt;
+      {{ isEditMode() ? &#x27;Save Changes&#x27; : &#x27;Create Movie&#x27; }}
+    &lt;/button&gt;
+
+    &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-cancel&quot; (click)&#x3D;&quot;onCancel()&quot;&gt;Cancel&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./movie-form.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.form-container {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0.5rem 0;
+}
+
+.form-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.page-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d6efd;
+}
+
+.error-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.error-banner ul {
+  margin: 0.4rem 0 0 1.25rem;
+  padding: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-section {
+  margin: 0;
+  padding: 1rem 0;
+  border: none;
+  border-top: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.form-section legend {
+  padding: 0 0.5rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #343a40;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.form-group label {
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #343a40;
+}
+
+.stats-grid .form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #495057;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  color: #212529;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group input[type&#x3D;&#x27;number&#x27;]::-webkit-outer-spin-button,
+.form-group input[type&#x3D;&#x27;number&#x27;]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form-group input[type&#x3D;&#x27;number&#x27;] {
+  appearance: textfield;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  min-height: 1.85rem;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #084298;
+  background-color: #cfe2ff;
+  border: 1px solid #b6d4fe;
+  border-radius: 999px;
+}
+
+.tag-pill button {
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  color: #084298;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.tag-pill button:hover {
+  color: #dc3545;
+}
+
+.tag-input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.tag-input-row input {
+  flex: 1;
+}
+
+.tag-input-row button {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0d6efd;
+  background-color: #ffffff;
+  border: 1px solid #0d6efd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.tag-input-row button:hover {
+  color: #ffffff;
+  background-color: #0d6efd;
+}
+
+.btn-save,
+.btn-cancel {
+  padding: 0.6rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn-save {
+  color: #ffffff;
+  background-color: #0d6efd;
+  border: 1px solid #0d6efd;
+}
+
+.btn-save:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.btn-cancel {
+  color: #495057;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+}
+
+.btn-cancel:hover {
+  background-color: #e9ecef;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="form-container">  <header class="form-header">    <p class="page-title">{{ isEditMode() ? \'EDIT MOVIE\' : \'ADD MOVIE\' }}</p>  </header>  <form (ngSubmit)="onSubmit()">    <div class="form-grid">      <div class="form-group">        <label for="title">Title</label>        <input id="title" type="text" name="title" [(ngModel)]="title" required />      </div>      <div class="form-group">        <label for="release_year">Release Year</label>        <input          id="release_year"          type="number"          name="release_year"          [(ngModel)]="release_year"          required        />      </div>      <div class="form-group">        <label for="runtime">Runtime (mins)</label>        <input          id="runtime"          type="number"          step="0.1"          name="runtime"          [(ngModel)]="runtime"          required        />      </div>      <div class="form-group form-group-full">        <label for="overview">Overview</label>        <textarea id="overview" name="overview" rows="4" [(ngModel)]="overview" required></textarea>      </div>      <fieldset class="form-section form-group-full">        <legend>Statistics</legend>        <div class="stats-grid">          <div class="form-group">            <label for="budget">Budget ($)</label>            <input id="budget" type="number" name="budget" [(ngModel)]="budget" />          </div>          <div class="form-group">            <label for="revenue">Revenue ($)</label>            <input id="revenue" type="number" name="revenue" [(ngModel)]="revenue" />          </div>          <div class="form-group">            <label for="popularity">Popularity</label>            <input              id="popularity"              type="number"              step="0.01"              name="popularity"              [(ngModel)]="popularity"            />          </div>          <div class="form-group">            <label for="tmdb_rating">TMDb Rating</label>            <input              id="tmdb_rating"              type="number"              step="0.1"              min="0"              max="10"              name="tmdb_rating"              [(ngModel)]="tmdb_rating"            />          </div>          <div class="form-group">            <label for="vote_count">Vote Count</label>            <input id="vote_count" type="number" name="vote_count" [(ngModel)]="vote_count" />          </div>        </div>      </fieldset>      <div class="form-group">        <label>Genres</label>        <div class="tag-list">          @for (genre of genres(); track $index) {            <span class="tag-pill">              {{ genre }}              <button type="button" (click)="removeItem(genres, $index)">×</button>            </span>          }        </div>        <div class="tag-input-row">          <input            type="text"            name="newGenre"            [(ngModel)]="newGenre"            placeholder="Add genre..."            (keydown.enter)="$event.preventDefault(); addTag(\'genre\')"          />          <button type="button" (click)="addTag(\'genre\')">Add</button>        </div>      </div>      <div class="form-group">        <label>Directors</label>        <div class="tag-list">          @for (director of directors(); track $index) {            <span class="tag-pill">              {{ director }}              <button type="button" (click)="removeItem(directors, $index)">×</button>            </span>          }        </div>        <div class="tag-input-row">          <input            type="text"            name="newDirector"            [(ngModel)]="newDirector"            placeholder="Add director..."            (keydown.enter)="$event.preventDefault(); addTag(\'director\')"          />          <button type="button" (click)="addTag(\'director\')">Add</button>        </div>      </div>      <div class="form-group">        <label>Production Companies</label>        <div class="tag-list">          @for (company of productionCompanies(); track $index) {            <span class="tag-pill">              {{ company }}              <button type="button" (click)="removeItem(productionCompanies, $index)">×</button>            </span>          }        </div>        <div class="tag-input-row">          <input            type="text"            name="newCompany"            [(ngModel)]="newCompany"            placeholder="Add production company..."            (keydown.enter)="$event.preventDefault(); addTag(\'company\')"          />          <button type="button" (click)="addTag(\'company\')">Add</button>        </div>      </div>      <div class="form-group">        <label>Keywords</label>        <div class="tag-list">          @for (keyword of keywords(); track $index) {            <span class="tag-pill">              {{ keyword }}              <button type="button" (click)="removeItem(keywords, $index)">×</button>            </span>          }        </div>        <div class="tag-input-row">          <input            type="text"            name="newKeyword"            [(ngModel)]="newKeyword"            placeholder="Add keyword..."            (keydown.enter)="$event.preventDefault(); addTag(\'keyword\')"          />          <button type="button" (click)="addTag(\'keyword\')">Add</button>        </div>      </div>      <div class="form-group form-group-full">        <label>Cast</label>        <div class="tag-list">          @for (member of cast(); track $index) {            <span class="tag-pill">              <strong>{{ member.name }}</strong> as {{ member.character }}              <button type="button" (click)="removeItem(cast, $index)">×</button>            </span>          }        </div>        <div class="tag-input-row">          <input            type="text"            name="newActorName"            [(ngModel)]="newActorName"            placeholder="Actor name..."            (keydown.enter)="$event.preventDefault(); addCastMember()"          />          <input            type="text"            name="newCharacterName"            [(ngModel)]="newCharacterName"            placeholder="Character name..."            (keydown.enter)="$event.preventDefault(); addCastMember()"          />          <button type="button" (click)="addCastMember()">Add</button>        </div>      </div>    </div>    @if (errorMessage()) {      <div class="error-banner" role="alert">        <p>{{ errorMessage() }}</p>        @if (fieldErrors().length > 0) {          <ul>            @for (field of fieldErrors(); track field) {              <li>{{ field }}</li>            }          </ul>        }      </div>    }    <button type="submit" class="btn-save">      {{ isEditMode() ? \'Save Changes\' : \'Create Movie\' }}    </button>    <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>  </form></section></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Auth', 'selector': 'app-auth'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Movie', 'selector': 'app-movie'},{'name': 'MovieForm', 'selector': 'app-movie-form'},{'name': 'Movies', 'selector': 'app-movies'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'Reviews', 'selector': 'app-reviews'},{'name': 'TestMovieService', 'selector': 'app-test-movie-service'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'MovieForm'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'MovieForm.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,30 @@
+<main class="test-report">
+  <header class="test-report-header">
+    <p class="eyebrow">LIVE API CHECKS</p>
+    <h1>Test Report</h1>
+    <p>Checks MovieService and ReviewService against the configured Flask API.</p>
+    <p>
+      Movie write checks require an admin session; review write checks require a JWT. Temporary test
+      records are removed after the checks.
+    </p>
+    <button type="button" class="run-button" [disabled]="isRunning()" (click)="runTests()">
+      {{ isRunning() ? 'Running tests…' : 'Run tests again' }}
+    </button>
+  </header>
+
+  <p class="run-status" role="status" aria-live="polite">
+    {{ isRunning() ? 'Tests are running…' : 'Test run complete.' }}
+  </p>
+
+  <ol class="test-results" aria-label="Test results">
+    @for (result of test_output(); track $index) {
+      <li
+        [class.pass]="result.startsWith('PASS:')"
+        [class.fail]="result.startsWith('FAIL:')"
+        [class.skip]="result.startsWith('SKIP:')"
+      >
+        {{ result }}
+      </li>
+    }
+  </ol>
+</main>
